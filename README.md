@@ -1,63 +1,153 @@
-# A51 hackathon: predicting rscore from an RNA hairpin and a coat protein (PP7, MS2, Qb)
+<div align="center">
 
-Question: can outside information (pretrained RNA-protein models, external affinity data, folding software) improve assay-specific function prediction beyond models trained on the hackathon data alone? Answer, within what was tested: no reliable improvement; the gains came from target handling and a structure-aware graph model.
+# 🧬 Predicting RNA–Protein Binding
+### A51 Hackathon · Protein–RNA track · PP7 / MS2 / Qβ coat proteins
 
-Start here: `MODEL/RESULTS/EXECUTIVE_SUMMARY.md` (1 to 2 pages), then `MODEL/RESULTS/FINAL_RESEARCH_REPORT.md` (full report with confidence intervals, errata and reproduction), `MODEL/RESULTS/limitations.md`, and the plain-language `MODEL/RESULTS/FINAL_RESEARCH_REPORT.md (Appendix A)`. Splits and leakage guide: `Splitdata/SPLIT_AND_LEAKAGE_GUIDE.md`.
+![data](https://img.shields.io/badge/data-25%2C063%20measurements-blue)
+![rna](https://img.shields.io/badge/RNA%20hairpins-9%2C850-blue)
+![splits](https://img.shields.io/badge/leakage--audited%20splits-5-green)
+![seeds](https://img.shields.io/badge/seeds-42%20%7C%20123%20%7C%202026-orange)
+![best](https://img.shields.io/badge/best%20model-GNN__prior-purple)
 
-## Strongest verified results (held-out TEST; macro per-protein Spearman; 95% paired grouped-bootstrap CIs)
+</div>
 
-| result | value |
+> **Problem.** Given an RNA hairpin (sequence + secondary structure) and a phage coat protein (PP7, MS2 or Qβ), predict how strongly they bind (`rscore`), and test whether **outside information** (pretrained foundation models, external affinity data, folding software) beats models trained on the hackathon data alone.
+>
+> **Answer.** A **structure-aware graph neural network** trained on the hackathon data wins. Pretrained foundation models and external data did **not** reliably help.
+
+<p align="center">
+  <img src="MODEL/PRESENTATION/deck_v2/figures/final.png" width="100%" alt="All model families on the locked test set">
+</p>
+<p align="center"><sub><b>Left:</b> every model family on the locked held-out test set (split B, macro per-protein Spearman, 95% CI). <b>Right:</b> how each GNN design step adds performance (split B validation).</sub></p>
+
+---
+
+## 🔀 Data splits
+
+Naive random splits leak: 97% of rows share their RNA with another row. We built **five leakage-audited protocols** from the raw data (seed 42, frozen as `v1`). Each test partition was opened **once**, in a locked final evaluation.
+
+<p align="center">
+  <img src="MODEL/PRESENTATION/deck_v2/figures/split_schematic.png" width="90%" alt="Split protocols A to E">
+</p>
+
+| split | question it answers | test size |
+|:---:|---|---|
+| **A** | new RNA sites | 3,771 rows |
+| **B** ⭐ primary | new sequence neighbourhoods (≥3 edits from train, with buffer) | 3,434 rows |
+| **C** | unseen protein (leave one protein out) | 7,995–8,542 rows per fold |
+| **D** | unseen protein **and** unseen neighbourhood | 1,101–1,174 rows per fold |
+| **E** | far from the wild-type site | 4,038 rows |
+
+Details: [`Splitdata/`](Splitdata/) · [`Splitdata/SPLIT_AND_LEAKAGE_GUIDE.md`](Splitdata/SPLIT_AND_LEAKAGE_GUIDE.md) · code: [`code/splitting/`](code/splitting/)
+
+---
+
+## 🏆 Results
+
+All numbers are on the **locked held-out test sets**, macro per-protein Spearman (higher is better). Every model was trained with **three seeds (42, 123, 2026)**, and the score is the test score of the **3-seed averaged prediction**, unless marked † (single seed 42). C and D are scored within the held-out protein. 95% cluster-bootstrap CIs are about ±0.04 on B (full CIs in [`MODEL/RESULTS/statistical_model_ci_test.csv`](MODEL/RESULTS/statistical_model_ci_test.csv)).
+
+### 🥇 Graph Neural Networks (best family)
+
+Each RNA becomes a graph: one node per nucleotide, with **backbone edges** and **base-pair edges** from the dot-bracket structure, then GraphSAGE message passing (4 residual blocks, hidden 128). The protein identity and row scalars (MFE, wild-type edit distances) join after pooling, and the target is a **per-protein rank-gauss** transform (181k parameters).
+
+| rank | version | what it is | **B** | A | E | C | D |
+|:---:|---|---|:---:|:---:|:---:|:---:|:---:|
+| 🥇 | **GNN_prior** (v2) | v1 + 11 wild-type template prior features at the head | **0.423** | 0.446 | 0.405 | **0.383** | **0.330** |
+| 🥈 | **GNN naive** (v1, locked) | `sage_big_rg_scal`; protein-agnostic form for C/D | 0.407 | **0.449** | **0.415** | 0.361 | 0.323 |
+|  | ↳ GNN ensemble | 4 architectures (SAGE, GAT, GINE, relational) × 3 seeds | 0.418 | – | – | – | – |
+| 🥉 | **GNN_v3** | 5 one-change twins of v1 (structural roles, soft base-pair probabilities, WT-structure difference, typed edges, flank context) | validation only: no twin beat v1, so none went to test | | | | |
+
+- **GNN_prior** improves on held-out proteins (supported on C_MS2 and C_Qb) and is suggestive on B (+0.016, CI 0.001 to 0.032). It is a post-hoc addendum, run after the v1 test numbers were known.
+- **Why the GNN wins:** on validation, base-pair edges add +0.016 and the rank-gauss target adds +0.043 (right panel of the figure). Removing pair edges from a trained model at inference drops validation macro Spearman from 0.44 to 0.21.
+- **Weights included:** [`MODEL/GNN/ensemble_diversity/sage_big_rg_scal/`](MODEL/GNN/ensemble_diversity/sage_big_rg_scal/), [`MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/`](MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/) and [`MODEL/GNN_prior/runs/`](MODEL/GNN_prior/runs/). All other weights: [`MODEL/WEIGHTS.md`](MODEL/WEIGHTS.md).
+- Architecture deep-dive: [`MODEL/GNN/GNN_ARCHITECTURE_DETAILED.md`](MODEL/GNN/GNN_ARCHITECTURE_DETAILED.md) · [`MODEL/GNN_prior/`](MODEL/GNN_prior/) · [`MODEL/GNN_v3/`](MODEL/GNN_v3/)
+
+### 🌲 Classical Machine Learning
+
+**Tried:** Ridge, Elastic Net, Random Forest, ExtraTrees, LightGBM, XGBoost, CatBoost, SVR. Also tried with z / clipped-z / rank-gauss targets and with OmniBinder PCA features. Features: one-hot, k-mers, structure descriptors, MFE, wild-type distances, protein id.
+
+| model | B | A | E |
+|---|:---:|:---:|:---:|
+| **ExtraTrees, rank-gauss** (best) | **0.377** | **0.420** | **0.352** |
+| Ridge, assay-only descriptors (baseline) † | 0.343 | 0.338 | 0.291 |
+
+→ [`MODEL/CLASSICAL_ML/`](MODEL/CLASSICAL_ML/)
+
+### 🧠 Deep Learning
+
+**Tried:** one-hot CNN (with and without protein id), sequence + structure residual CNN (protein id, multi-head, one model per protein), Transformer, BiGRU, multitask, and ranking losses.
+
+| model | B | A | E |
+|---|:---:|:---:|:---:|
+| **Seq+structure CNN, per-protein models, rank-gauss** (best) | **0.344** | **0.394** | **0.353** |
+
+→ [`MODEL/DEEP_LEARNING/`](MODEL/DEEP_LEARNING/)
+
+### 🌍 Transfer Learning (outside data and folding software)
+
+**Tried:** ViennaRNA folding features (ensemble energy, pair probabilities), an external MS2 affinity model as a feature, and a cross-protein transfer matrix.
+
+| model | B |
+|---|:---:|
+| Trees + external MS2 affinity | 0.381 |
+| Trees, data only | 0.376 |
+
+The external affinity adds +0.005, which is **not supported** by the bootstrap. → [`MODEL/TRANSFER_LEARNING/`](MODEL/TRANSFER_LEARNING/)
+
+### 🤖 Foundation Models (pretrained)
+
+**Tried:** **CORAL** (DNABERT-2 RNA encoder + ESM-2 protein encoder + cross layers), as frozen heads, partly adapted blocks and LoRA. **OmniBinder-XL**, as frozen intermediate blocks, block adaptation and LoRA. **GNN hybrids**, a GNN plus frozen CORAL or Omni features.
+
+| model | B | A | E |
+|---|:---:|:---:|:---:|
+| OmniBinder-XL, frozen block 10, rank-gauss | 0.297 | 0.337 | 0.285 |
+| CORAL, last 4 RNA blocks adapted + cross layer 1 | 0.288 | 0.315 † | 0.251 † |
+| GNN + frozen Omni features (gated) | 0.403 | – | – |
+| GNN + frozen CORAL features (gated) | 0.349 | – | – |
+
+Both foundation models sit **below the tree models**, and adding their features to the GNN does not beat the plain GNN (0.407). → [`MODEL/CORAL/`](MODEL/CORAL/) · [`MODEL/OMNI/`](MODEL/OMNI/)
+
+### 🧩 Ensembles
+
+Blending the best model of every family scored *lower* than the GNN alone on validation (0.424 vs 0.456): the weak families pull the blend down. The best test ensemble is GNN-only (4 architectures × 3 seeds, **0.418** on B). → [`MODEL/ENSEMBLE/`](MODEL/ENSEMBLE/)
+
+---
+
+## 💡 Key findings
+
+1. **Structure matters.** A graph over the RNA's base pairs beats sequence CNNs by about 0.06 and trees by about 0.03 on B (both supported).
+2. **Target handling matters.** A per-protein rank-gauss target improves ranking (+0.024 on B, supported).
+3. **Outside information did not reliably help.** Foundation models, external affinity data and folding features gave no supported gain. A wild-type template prior helps only on held-out proteins.
+4. **Validation overstates test.** The locked GNN scored 0.458 on validation and 0.397 on test (single-seed mean), which is why the test sets were opened only once.
+
+Limitations: [`MODEL/RESULTS/limitations.md`](MODEL/RESULTS/limitations.md). For example, B does not test novel RNA folds, and R² is negative on several held-out-protein folds.
+
+---
+
+## 📁 Repository
+
+| folder | content |
 |---|---|
-| Primary protocol B, locked GNN `sage_big_rg_scal`, mean of 3 seeds | 0.397 +- 0.012 (validation 0.458, optimistic) |
-| B, 3-seed ensemble of the locked recipe | 0.407 (0.367 to 0.448) |
-| B, 4 architectures x 3 seeds ensemble | 0.418 (0.378 to 0.458); validation-test gap -0.052 (-0.091 to -0.012) |
-| A / E, locked GNN (3-seed mean) | 0.441 / 0.392 (E has no buffer between partitions) |
-| Held-out protein, protein-agnostic GNN, C / D (3 seeds) | 0.361 / 0.323 within-protein Spearman |
-| Rank-gauss target (ranking), A / B / E | +0.019 supported / +0.024 supported / +0.015 not supported |
-| GNN minus CNN, minus ExtraTrees on B | +0.063 supported, +0.030 supported |
-| Adding frozen CORAL / Omni to the GNN on B | -0.067 supported / -0.012 not supported |
-| External MS2 affinity on B | +0.005 not supported |
+| [`rawdata/`](rawdata/) | the original hackathon data (`interactions.csv`, `RBPs.csv`) |
+| [`Splitdata/`](Splitdata/) | our frozen train / val / test splits A–E and the leakage guide |
+| [`code/splitting/`](code/splitting/) | code that builds, audits and validates the splits |
+| [`MODEL/`](MODEL/) | every model family, final evaluation, statistics, interpretability, presentation |
+| [`MODEL/RESULTS/`](MODEL/RESULTS/) | reports, final tables and figures ([start here](MODEL/RESULTS/START_HERE.md)) |
+| [`docs/`](docs/) | problem statement, judging criteria, dataset description |
 
-Ranking and absolute accuracy are separate: rank-gauss improves ranking but RMSE and R2 are worse on A and E, and R2 is negative on several held-out-protein folds. No state-of-the-art claim and no comparison with the original published numbers is made.
+📖 **Read more:** [Executive summary](MODEL/RESULTS/EXECUTIVE_SUMMARY.md) · [Full research report](MODEL/RESULTS/FINAL_RESEARCH_REPORT.md) · [Model family comparison](MODEL/RESULTS/model_family_comparison.md)
 
-## Scientific contribution
+## ⚙️ Reproduce
 
-A leakage-audited, five-protocol evaluation with a locked test run and paired uncertainty estimates; a protein-agnostic GNN for held-out proteins (the protein-id model was shown to be invalid there); a test-verified negative result for the tested external information; and a demonstration that selection on validation overstates performance (B validation 0.458 to test 0.397).
+```bash
+# verify the frozen splits
+python code/splitting/validate.py
 
-## Limitations (details in `MODEL/RESULTS/limitations.md`)
+# train the locked GNN on split B (repeat for seeds 42, 123, 2026)
+python MODEL/GNN/sweep.py --name sage_big_rg_scal --split B --seed 42 --force
 
-Validation sets are shared across protocols and test sets are exposed to design choices made under other protocols (M1); the absolute scale of an unseen protein is not identifiable (M3); C is not a clean unseen-protein test (M4); B does not test novel RNA folds (96.31% of B test sequences share an exact dot-bracket string with train); E has no buffer; some results are single-seed; many comparisons exist on B only; 70 comparisons without multiplicity correction in the CIs; replicate agreement is method dependent and not an upper bound.
-
-## Folder map
-
-| path | content |
-|---|---|
-| `rawdata/` | original data (read-only) |
-| `Splitdata/` | frozen splits `v1/`, `SPLIT_AND_LEAKAGE_GUIDE.md`, `guide_checks/` (read-only) |
-| `code/splitting/` | split construction and `validate.py` |
-| `docs/` | problem statement, judging criteria, dataset README |
-| `MODEL/` | all models, experiments, evaluation, statistics, presentation (see `MODEL/README.md`) |
-| `MODEL/RESULTS/` | reports, final tables, registry, manifests, figures |
-| `initial_guide_plan.md`, `final_phase_spec.md`, `agents.md`, `worklog.md` | plan, final-phase specification, agent rules, single worklog |
-
-## Reproducibility
-
-Environment: `PY=/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python`. Verify the frozen splits: `$PY code/splitting/validate.py`. Re-run audits: `MODEL/FINAL_EVALUATION/audit/README.md`. Train one locked-recipe run: `$PY MODEL/GNN/sweep.py --name sage_big_rg_scal --split B --seed 42 --force`. Full command lists: section 20 of `MODEL/RESULTS/FINAL_RESEARCH_REPORT.md`.
-
-## How to rerun the locked evaluation
-
-The manifest `MODEL/RESULTS/final_evaluation_manifest.json` is locked (version 1; sha256 of the splits, checkpoints and evaluation code recorded); do not rebuild or edit it. To regenerate test predictions, tables and statistics from the locked configuration:
+# protein-agnostic GNN for held-out proteins (C and D)
+python MODEL/GNN/protein_agnostic_cd/agnostic_cd.py --name agnostic_rg_unseen_pooled --split C_PP7 --seed 42 --force
 ```
-cd MODEL/FINAL_EVALUATION/code
-$PY run_gnn_family.py --model all ; $PY run_omni.py ; $PY run_classical.py --model all ; $PY run_tl.py
-for sd in 42 123 2026; do $PY run_coral.py --split B --seed $sd; done
-for s in A E C_PP7 C_MS2 C_Qb D_PP7 D_MS2 D_Qb; do $PY run_coral.py --split $s --seed 42; done
-$PY make_ensembles.py ; $PY compute_metrics.py ; $PY ablations.py ; $PY register_final.py
-cd ../../STATISTICAL_ANALYSIS
-$PY run_test_analysis.py --stage comparisons --group cluster_id ; $PY run_test_analysis.py --stage models --group cluster_id ; $PY run_test_analysis.py --stage merge ; $PY finalize_test_outputs.py ; $PY check_final_metrics.py results_test
-```
-Id-embedding models must never be applied to C or D test; use the protein-agnostic models.
 
-## S3
-
-Archive: `s3://interfacehack-a51-905180523122-us-west-2/finalRUN/`; verified listing and key URIs in `MODEL/RESULTS/s3_artifacts_manifest.json`.
+Package versions are pinned in [`code/splitting/requirements.lock.txt`](code/splitting/requirements.lock.txt). The locked evaluation (`MODEL/RESULTS/final_evaluation_manifest.json`) must not be rebuilt; its full command list is in [`MODEL/FINAL_EVALUATION/README.md`](MODEL/FINAL_EVALUATION/README.md) and section 20 of the research report.
