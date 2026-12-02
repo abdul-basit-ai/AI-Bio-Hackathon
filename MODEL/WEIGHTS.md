@@ -14,4 +14,4 @@ On 2026-12-02 the large downloaded foundation-model weights were deleted from th
 
 Not removed: trained checkpoints we produced (locked GNN checkpoints under `MODEL/GNN/`), derived embedding caches such as `MODEL/OMNI/cache/`, predictions and all results. The cached embeddings mean most Omni and CORAL results can be inspected without the weights; re-running them needs the weights.
 
-Licences of these pretrained weights are not documented here (open limitation).
+Licences of these pretrained weights: see [`THIRD_PARTY_LICENSES.md`](../THIRD_PARTY_LICENSES.md) (ESM-2 MIT, DNABERT-2 Apache-2.0, CORAL Apache-2.0; OmniBinder-XL not documented).
