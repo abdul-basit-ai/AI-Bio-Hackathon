@@ -1,11 +1,44 @@
-# COMMON
+<div align="center">
 
-Shared library used by the model families. It has no models and no results. Paths are set from the project root (`finalRUN`): raw data in `rawdata/`, splits in `Splitdata/v1/manifests/`.
+# 🧰 COMMON shared library
+### Shared data, split, feature, metric and logging code used by every model family
 
-## What it does and why
-It keeps data loading, split reading, hand-made features, metrics, the experiment registry and S3 archiving in one place, so every family reads the same frozen splits and logs the same way.
+![type](https://img.shields.io/badge/type-support%20code-lightgrey)
+![models](https://img.shields.io/badge/models-none-lightgrey)
+![splits](https://img.shields.io/badge/splits-frozen%20v1-blue)
+![metric](https://img.shields.io/badge/primary%20metric-macro%20Spearman-green)
 
-## Functions
+</div>
+
+> The shared code every model family uses: same data, same splits, same metrics, same log. It has no models and no results.
+
+⬅️ [Main README](../../README.md) · [MODEL overview](../README.md)
+
+---
+
+## 🎯 At a glance
+
+| | |
+|---|---|
+| **Purpose** | Keep data loading, split reading, hand-made features, metrics, the experiment registry and S3 archiving in one place. |
+| **What it contains** | `data.py`, `features.py`, `metrics.py`, `registry.py`, `s3util.py`, `download_weights.sh`, `__init__.py`. |
+| **Key finding** | Every family reads the same frozen splits and logs the same way. Paths are set from the project root (`finalRUN`): raw data in `rawdata/`, splits in `Splitdata/v1/manifests/`. |
+| **Verdict** | Support code only; nothing to score. |
+
+---
+
+## 🔧 Functions
+
+- [**data.py**](data.py): load the table, proteins and frozen splits; encode RNA (one-hot, ids)
+- [**features.py**](features.py): k-mer counts, 12 structure descriptors, full feature matrix
+- [**metrics.py**](metrics.py): Pearson, Spearman, R2, RMSE, MAE; macro Spearman (primary); grouped bootstrap
+- [**registry.py**](registry.py): write or replace rows in `MODEL/RESULTS/experiment_registry.csv`
+- [**s3util.py**](s3util.py): archive a folder to S3 and check sizes; restore check
+- [**download_weights.sh**](download_weights.sh): fetch ESM2 150M and 650M, DNABERT-2, CORAL repo
+
+<details>
+<summary><b>📊 Full function table (inputs and outputs)</b></summary>
+
 | file | function | input | output |
 |---|---|---|---|
 | `data.py` | `file_sha(path)` | file path | sha256 hex string |
@@ -31,19 +64,37 @@ It keeps data loading, split reading, hand-made features, metrics, the experimen
 | `s3util.py` | `restore_check(rel, tmp)` | S3 path | True if sync back to `tmp` succeeds |
 | `download_weights.sh` | (script) | env `PY`, `W` | downloads ESM2 150M and 650M, DNABERT-2, clones the CORAL repo; prints manual steps for the CORAL adapter and OmniBinder-XL weights and the sha256 check |
 
-## Files
+</details>
+
+---
+
+## 📁 Files and how to use them
+
+<details>
+<summary><b>Show files and usage</b></summary>
+
 | file | role |
 |---|---|
-| `data.py`, `features.py`, `metrics.py` | data, features, metrics |
-| `registry.py`, `s3util.py` | experiment log and S3 archive |
-| `download_weights.sh` | fetches pretrained weights (`bash MODEL/COMMON/download_weights.sh`) |
-| `__init__.py` | empty, makes it a package |
+| [`data.py`](data.py), [`features.py`](features.py), [`metrics.py`](metrics.py) | data, features, metrics |
+| [`registry.py`](registry.py), [`s3util.py`](s3util.py) | experiment log and S3 archive |
+| [`download_weights.sh`](download_weights.sh) | fetches pretrained weights (`bash MODEL/COMMON/download_weights.sh`) |
+| [`__init__.py`](__init__.py) | empty, makes it a package |
 
-Use from a family folder as `from MODEL.COMMON import data, metrics` with the project root on the path (the package uses relative imports).
+Use from a family folder (project root on the path; the package uses relative imports):
 
-## Caveats
-- `load_split` returns test row ids too. Callers must not read test data during training or selection.
-- `build_features` with `held_out` only zeroes the held-out protein column; it does not remove protein-specific distance features (own-WT distance uses the row's protein).
-- `registry.log` overwrites a row with the same exp_id, split and seed.
-- `from_metrics` writes validation columns only.
-- The S3 bucket name and prefix are hard-coded in `s3util.py`.
+```python
+from MODEL.COMMON import data, metrics
+```
+
+</details>
+
+---
+
+## ⚠️ Caveats
+
+> **Read this before using it.**
+> - `load_split` returns test row ids too. Callers must not read test data during training or selection.
+> - `build_features` with `held_out` only zeroes the held-out protein column; it does not remove protein-specific distance features (own-WT distance uses the row's protein).
+> - `registry.log` overwrites a row with the same exp_id, split and seed.
+> - `from_metrics` writes validation columns only.
+> - The S3 bucket name and prefix are hard-coded in `s3util.py`.
