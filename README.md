@@ -96,6 +96,13 @@ Each RNA becomes a graph: one node per nucleotide, with **backbone edges** and *
 </p>
 <p align="center"><sub>🧭 <b>GNN_prior, end to end.</b> <b>Top:</b> RNA sequence + fold → graph → GraphSAGE × 4 blocks → mean pool (128). <b>Middle, orange (our addition):</b> the protein footprint from the crystal structures (PP7 2QUX, MS2 1ZDI, Qβ 4L8H) is compared between variant and wild type and summarised into 11 template features. <b>Bottom:</b> protein-id embedding (16) and 5 global numbers. All are concatenated (160) → MLP head (256 hidden) → rank-gauss prediction, mapped back to rscore and averaged over 3 seeds.</sub></p>
 
+<p align="center">
+  <img src="MODEL/PRESENTATION/video/out/fig_gnn_baseline_pipeline.jpeg" width="100%" alt="Baseline GNN (naive v1) architecture pipeline">
+</p>
+<p align="center"><sub>🧱 <b>Baseline GNN (naive v1, locked <code>sage_big_rg_scal</code>), for comparison.</b> The same pipeline without the orange crystal-footprint branch: RNA graph → GraphSAGE × 4 blocks → mean pool (128), plus the protein-id embedding (16) and 5 global numbers, concatenated (149) → MLP head (256 hidden) → rank-gauss prediction, mapped back to rscore and averaged over 3 seeds.</sub></p>
+
+GNN_prior and the baseline differ **only** in the 11 template features at the head (149 → 160 inputs). Everything else, including the graph encoder, training recipe and seeds, is identical. So the gap between them (0.423 vs 0.407 on B) measures what the crystal-structure prior adds.
+
 - **GNN_prior** improves on held-out proteins (supported on C_MS2 and C_Qb) and is suggestive on B (+0.016, CI 0.001 to 0.032). It is a post-hoc addendum, run after the v1 test numbers were known.
 - **Why the GNN wins:** on validation, base-pair edges add +0.016 and the rank-gauss target adds +0.043 (right panel of the first figure).
 - **Weights included:** [`MODEL/GNN/ensemble_diversity/sage_big_rg_scal/`](MODEL/GNN/ensemble_diversity/sage_big_rg_scal/), [`MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/`](MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/) and [`MODEL/GNN_prior/runs/`](MODEL/GNN_prior/runs/). All other weights: [`MODEL/WEIGHTS.md`](MODEL/WEIGHTS.md).
