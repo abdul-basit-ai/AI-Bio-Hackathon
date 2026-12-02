@@ -1,5 +1,7 @@
 # A51 Hackathon dataset
 
+This folder holds the hackathon problem statement and judging criteria (PDFs) and this description of the provided dataset.
+
 Protein-RNA binding measured in living *E. coli*, from Katz et al., *Nature Communications*
 **12**:1576 (2021), CC BY 4.0. The problem statement gives the short version; this file has the rest.
 
