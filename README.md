@@ -8,6 +8,8 @@
 ![splits](https://img.shields.io/badge/leakage--audited%20splits-5-green)
 ![seeds](https://img.shields.io/badge/seeds-42%20%7C%20123%20%7C%202026-orange)
 ![best](https://img.shields.io/badge/best%20model-GNN__prior-purple)
+![license](https://img.shields.io/badge/code-MIT-lightgrey)
+![data license](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)
 
 </div>
 
@@ -33,7 +35,7 @@ Naive random splits leak: 97% of rows share their RNA with another row. We built
 | split | question it answers | test size |
 |:---:|---|---|
 | **A** | new RNA sites | 3,771 rows |
-| **B** ⭐ primary | new sequence neighbourhoods (≥3 edits from train, with buffer) | 3,434 rows |
+| **B** | new sequence neighbourhoods (≥3 edits from train, with buffer) | 3,434 rows |
 | **C** | unseen protein (leave one protein out) | 7,995–8,542 rows per fold |
 | **D** | unseen protein **and** unseen neighbourhood | 1,101–1,174 rows per fold |
 | **E** | far from the wild-type site | 4,038 rows |
@@ -46,6 +48,23 @@ Details: [`Splitdata/`](Splitdata/) · [`Splitdata/SPLIT_AND_LEAKAGE_GUIDE.md`](
 
 All numbers are on the **locked held-out test sets**, macro per-protein Spearman (higher is better). Every model was trained with **three seeds (42, 123, 2026)**, and the score is the test score of the **3-seed averaged prediction**, unless marked † (single seed 42). C and D are scored within the held-out protein. 95% cluster-bootstrap CIs are about ±0.04 on B (full CIs in [`MODEL/RESULTS/statistical_model_ci_test.csv`](MODEL/RESULTS/statistical_model_ci_test.csv)).
 
+### 🔎 Deep dive by architecture type
+
+Every model family has its own README with the full list of models tried, all results (validation and test), how each model works, and how to rerun it.
+
+| architecture type | detailed README and results |
+|---|---|
+| 🕸️ Graph neural networks: GNN naive (v1) · GNN_prior (v2) · GNN_v3 | [`MODEL/GNN/`](MODEL/GNN/) · [`MODEL/GNN_prior/`](MODEL/GNN_prior/) · [`MODEL/GNN_v3/`](MODEL/GNN_v3/) |
+| 🤖 Foundation models: CORAL · OmniBinder-XL | [`MODEL/CORAL/`](MODEL/CORAL/) · [`MODEL/OMNI/`](MODEL/OMNI/) |
+| 🌍 Transfer learning (outside data, folding software) | [`MODEL/TRANSFER_LEARNING/`](MODEL/TRANSFER_LEARNING/) |
+| 🌲 Classical machine learning | [`MODEL/CLASSICAL_ML/`](MODEL/CLASSICAL_ML/) |
+| 🧠 Deep learning (CNN, Transformer, BiGRU) | [`MODEL/DEEP_LEARNING/`](MODEL/DEEP_LEARNING/) |
+| 🧩 Ensembles | [`MODEL/ENSEMBLE/`](MODEL/ENSEMBLE/) |
+| 🔍 Interpretability | [`MODEL/INTERPRETABILITY/`](MODEL/INTERPRETABILITY/) |
+| 🔒 Final evaluation · 📊 Statistics | [`MODEL/FINAL_EVALUATION/`](MODEL/FINAL_EVALUATION/) · [`MODEL/STATISTICAL_ANALYSIS/`](MODEL/STATISTICAL_ANALYSIS/) |
+
+All families at a glance: [`MODEL/README.md`](MODEL/README.md).
+
 ### 🥇 Graph Neural Networks (best family)
 
 Each RNA becomes a graph: one node per nucleotide, with **backbone edges** and **base-pair edges** from the dot-bracket structure, then GraphSAGE message passing (4 residual blocks, hidden 128). The protein identity and row scalars (MFE, wild-type edit distances) join after pooling, and the target is a **per-protein rank-gauss** transform (181k parameters).
@@ -54,13 +73,50 @@ Each RNA becomes a graph: one node per nucleotide, with **backbone edges** and *
 |:---:|---|---|:---:|:---:|:---:|:---:|:---:|
 | 🥇 | **GNN_prior** (v2) | v1 + 11 wild-type template prior features at the head | **0.423** | 0.446 | 0.405 | **0.383** | **0.330** |
 | 🥈 | **GNN naive** (v1, locked) | `sage_big_rg_scal`; protein-agnostic form for C/D | 0.407 | **0.449** | **0.415** | 0.361 | 0.323 |
-|  | ↳ GNN ensemble | 4 architectures (SAGE, GAT, GINE, relational) × 3 seeds | 0.418 | – | – | – | – |
-| 🥉 | **GNN_v3** | 5 one-change twins of v1 (structural roles, soft base-pair probabilities, WT-structure difference, typed edges, flank context) | validation only: no twin beat v1, so none went to test | | | | |
 
 - **GNN_prior** improves on held-out proteins (supported on C_MS2 and C_Qb) and is suggestive on B (+0.016, CI 0.001 to 0.032). It is a post-hoc addendum, run after the v1 test numbers were known.
-- **Why the GNN wins:** on validation, base-pair edges add +0.016 and the rank-gauss target adds +0.043 (right panel of the figure). Removing pair edges from a trained model at inference drops validation macro Spearman from 0.44 to 0.21.
+- **Why the GNN wins:** on validation, base-pair edges add +0.016 and the rank-gauss target adds +0.043 (right panel of the first figure).
 - **Weights included:** [`MODEL/GNN/ensemble_diversity/sage_big_rg_scal/`](MODEL/GNN/ensemble_diversity/sage_big_rg_scal/), [`MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/`](MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/) and [`MODEL/GNN_prior/runs/`](MODEL/GNN_prior/runs/). All other weights: [`MODEL/WEIGHTS.md`](MODEL/WEIGHTS.md).
-- Architecture deep-dive: [`MODEL/GNN/GNN_ARCHITECTURE_DETAILED.md`](MODEL/GNN/GNN_ARCHITECTURE_DETAILED.md) · [`MODEL/GNN_prior/`](MODEL/GNN_prior/) · [`MODEL/GNN_v3/`](MODEL/GNN_v3/)
+- Architecture deep-dive: [`MODEL/GNN/GNN_ARCHITECTURE_DETAILED.md`](MODEL/GNN/GNN_ARCHITECTURE_DETAILED.md)
+
+#### 🔍 What the GNN looks at (interpretability)
+
+<p align="center">
+  <img src="MODEL/RESULTS/figures/fig12_interpretability.png" width="100%" alt="GNN interpretability: region importance, position importance, error vs distance to training">
+</p>
+
+<sub>Split B **validation** only (test labels never read); importance is not causality.</sub>
+
+- **(a) Regions:** masking a single nucleotide changes the prediction most in the **5' overhang and the stems**, and least in bulges and internal loops.
+- **(b) Positions:** importance varies along the hairpin, with protein-specific peaks (PP7 peaks near position 13).
+- **(c) Distance to training:** accuracy falls as test RNAs get further from the training set, from **0.532 at 3 edits to 0.393 at 6+ edits**.
+- **Edges matter:** zeroing the base-pair edges of a trained GNN at inference drops validation macro Spearman from **0.442 to 0.210** (backbone edges: 0.321). The model relies on the RNA structure.
+
+More analyses (SHAP for trees, error analysis, linear probes): [`MODEL/INTERPRETABILITY/`](MODEL/INTERPRETABILITY/)
+
+### 🤖 Foundation Models (pretrained)
+
+**Tried:** **CORAL** (DNABERT-2 RNA encoder + ESM-2 protein encoder + cross layers), as frozen heads, partly adapted blocks and LoRA. **OmniBinder-XL**, as frozen intermediate blocks, block adaptation and LoRA. **GNN hybrids**, a GNN plus frozen CORAL or Omni features.
+
+| model | B | A | E |
+|---|:---:|:---:|:---:|
+| OmniBinder-XL, frozen block 10, rank-gauss | 0.297 | 0.337 | 0.285 |
+| CORAL, last 4 RNA blocks adapted + cross layer 1 | 0.288 | 0.315 † | 0.251 † |
+| GNN + frozen Omni features (gated) | 0.403 | – | – |
+| GNN + frozen CORAL features (gated) | 0.349 | – | – |
+
+Both foundation models sit **below the tree models**, and adding their features to the GNN does not beat the plain GNN (0.407). → [`MODEL/CORAL/`](MODEL/CORAL/) · [`MODEL/OMNI/`](MODEL/OMNI/)
+
+### 🌍 Transfer Learning (outside data and folding software)
+
+**Tried:** ViennaRNA folding features (ensemble energy, pair probabilities), an external MS2 affinity model as a feature, and a cross-protein transfer matrix.
+
+| model | B |
+|---|:---:|
+| Trees + external MS2 affinity | 0.381 |
+| Trees, data only | 0.376 |
+
+The external affinity adds +0.005, which is **not supported** by the bootstrap. → [`MODEL/TRANSFER_LEARNING/`](MODEL/TRANSFER_LEARNING/)
 
 ### 🌲 Classical Machine Learning
 
@@ -82,30 +138,6 @@ Each RNA becomes a graph: one node per nucleotide, with **backbone edges** and *
 | **Seq+structure CNN, per-protein models, rank-gauss** (best) | **0.344** | **0.394** | **0.353** |
 
 → [`MODEL/DEEP_LEARNING/`](MODEL/DEEP_LEARNING/)
-
-### 🌍 Transfer Learning (outside data and folding software)
-
-**Tried:** ViennaRNA folding features (ensemble energy, pair probabilities), an external MS2 affinity model as a feature, and a cross-protein transfer matrix.
-
-| model | B |
-|---|:---:|
-| Trees + external MS2 affinity | 0.381 |
-| Trees, data only | 0.376 |
-
-The external affinity adds +0.005, which is **not supported** by the bootstrap. → [`MODEL/TRANSFER_LEARNING/`](MODEL/TRANSFER_LEARNING/)
-
-### 🤖 Foundation Models (pretrained)
-
-**Tried:** **CORAL** (DNABERT-2 RNA encoder + ESM-2 protein encoder + cross layers), as frozen heads, partly adapted blocks and LoRA. **OmniBinder-XL**, as frozen intermediate blocks, block adaptation and LoRA. **GNN hybrids**, a GNN plus frozen CORAL or Omni features.
-
-| model | B | A | E |
-|---|:---:|:---:|:---:|
-| OmniBinder-XL, frozen block 10, rank-gauss | 0.297 | 0.337 | 0.285 |
-| CORAL, last 4 RNA blocks adapted + cross layer 1 | 0.288 | 0.315 † | 0.251 † |
-| GNN + frozen Omni features (gated) | 0.403 | – | – |
-| GNN + frozen CORAL features (gated) | 0.349 | – | – |
-
-Both foundation models sit **below the tree models**, and adding their features to the GNN does not beat the plain GNN (0.407). → [`MODEL/CORAL/`](MODEL/CORAL/) · [`MODEL/OMNI/`](MODEL/OMNI/)
 
 ### 🧩 Ensembles
 
@@ -151,3 +183,27 @@ python MODEL/GNN/protein_agnostic_cd/agnostic_cd.py --name agnostic_rg_unseen_po
 ```
 
 Package versions are pinned in [`code/splitting/requirements.lock.txt`](code/splitting/requirements.lock.txt). The locked evaluation (`MODEL/RESULTS/final_evaluation_manifest.json`) must not be rebuilt; its full command list is in [`MODEL/FINAL_EVALUATION/README.md`](MODEL/FINAL_EVALUATION/README.md) and section 20 of the research report.
+
+---
+
+## 📜 License
+
+| what | license |
+|---|---|
+| Our code and trained GNN weights | [MIT](LICENSE) |
+| Hackathon dataset (`rawdata/`) and the splits derived from it (`Splitdata/`) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from Katz et al., *Nature Communications* 12:1576 (2021) |
+| Third-party data, structures, software and pretrained models | see [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) |
+
+**Pretrained models we used** (weights not included in this repo):
+
+| model | license |
+|---|---|
+| ESM-2 (150M, 650M) | MIT |
+| DNABERT-2 117M | Apache-2.0 |
+| CORAL | Apache-2.0 |
+| OmniBinder-XL | ⚠️ not documented; check with the authors |
+| ViennaRNA (folding software) | ViennaRNA license (free use with credit, no resale) |
+
+Full details, sources and library licenses: [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
+
+If you use the data, please cite: Katz, N. *et al.* Overcoming the design, build, test bottleneck for synthesis of nonrepetitive protein-RNA cassettes. *Nature Communications* **12**, 1576 (2021).
