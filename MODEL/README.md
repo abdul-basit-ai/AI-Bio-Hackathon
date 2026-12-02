@@ -1,5 +1,7 @@
 # MODEL: architectures, experiments and how to reproduce them
 
+All model architectures implemented for this project, each with its code, configs, run outputs and findings: classical ML (ridge, random forest, gradient boosting, SVR), deep learning (CNN, sequence+structure CNN, Transformer, BiGRU, multitask), graph neural networks (GNN naive v1, GNN_prior, GNN_v3), pretrained CORAL and OmniBinder-XL, transfer learning, ensembles, interpretability, final evaluation and statistics. Trained weights are included only for the GNN naive and GNN_prior models; see `WEIGHTS.md` for the others.
+
 Authoritative results: `MODEL/RESULTS/FINAL_RESEARCH_REPORT.md` (test-verified), `MODEL/RESULTS/EXECUTIVE_SUMMARY.md`, `MODEL/RESULTS/limitations.md`. Splits: `Splitdata/v1/` (frozen), guide: `Splitdata/SPLIT_AND_LEAKAGE_GUIDE.md`. Python environment for everything below: `PY=/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python`, repository root `/home/ec2-user/SageMaker/finalRUN`.
 
 ## Folder map
