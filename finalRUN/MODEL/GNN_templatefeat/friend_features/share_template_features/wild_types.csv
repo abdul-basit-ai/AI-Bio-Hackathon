@@ -1,0 +1,4 @@
+protein,wt_site,wt_structure,crystal_pdb
+PP7,UAAGGAGUUUAUAUGGAAACCCUUA,(((((.((((......))))))))),PP7_2QUX_dimer_hairpin.pdb
+MS2,ACAUGAGGAUUACCCAUGU,(((((.((....))))))),MS2_1ZDI_dimer_hairpin.pdb
+Qb,AUGCAUGUCUAAGACAGCAU,((((.((((...)))))))),Qb_4L8H_dimer_hairpin.pdb

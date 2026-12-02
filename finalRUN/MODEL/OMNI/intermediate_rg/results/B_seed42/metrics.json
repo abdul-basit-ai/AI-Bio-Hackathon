@@ -1,0 +1,108 @@
+{
+ "val": {
+  "overall": {
+   "pearson": 0.20492759449494324,
+   "spearman": 0.362681679991201,
+   "r2": -0.07071231770276065,
+   "rmse": 22.938437839054735,
+   "mae": 10.009733156909494,
+   "n": 3507
+  },
+  "per_protein": {
+   "MS2": {
+    "pearson": 0.22832742855602892,
+    "spearman": 0.29481635237099846,
+    "r2": -0.05464502612616995,
+    "rmse": 9.768431348940652,
+    "mae": 4.980946932349118,
+    "n": 1195
+   },
+   "PP7": {
+    "pearson": 0.3017768394661011,
+    "spearman": 0.3775710703587979,
+    "r2": -0.029401734119976375,
+    "rmse": 20.0250033950771,
+    "mae": 8.99133194450055,
+    "n": 1193
+   },
+   "Qb": {
+    "pearson": 0.2227482701943057,
+    "spearman": 0.233919947189166,
+    "r2": -0.13884231028878635,
+    "rmse": 33.460812479643636,
+    "mae": 16.465811963659743,
+    "n": 1119
+   }
+  },
+  "macro_pearson": 0.25095084607214524,
+  "macro_spearman": 0.3021024566396541,
+  "macro_r2": -0.07429635684497755,
+  "macro_rmse": 21.084749074553795,
+  "macro_mae": 10.146030280169803
+ },
+ "best_epoch": 7.440944881889764,
+ "trainable_pretrained_params": 94384128,
+ "head_params": 2376065,
+ "trainable_params": 96760193,
+ "adapted_blocks": [
+  12
+ ],
+ "extract_block": 12,
+ "mode": "full",
+ "parts": [
+  "first",
+  "prot",
+  "rna"
+ ],
+ "args": {
+  "split": "B",
+  "extract": 12,
+  "adapt": [
+   12
+  ],
+  "mode": "full",
+  "parts": [
+   "first",
+   "prot",
+   "rna"
+  ],
+  "lr_pre": 1e-06,
+  "lr_head": 0.0003,
+  "wd": 0.01,
+  "epochs": 10,
+  "bs": 128,
+  "seed": 42,
+  "rank": 16,
+  "alpha": 32,
+  "targets": [
+   "c_attn",
+   "attn_proj",
+   "c_fc",
+   "mlp_proj"
+  ],
+  "warm": 0,
+  "max_train": 0,
+  "out": "intermediate_rg/screen/rg_lr1e6",
+  "tag": "rg_lr1e6",
+  "target": "rg",
+  "hid_layer": 11,
+  "block_train": 0,
+  "eval_frac": 0.5,
+  "patience": 4
+ },
+ "train_seconds": 1185.3150951862335,
+ "peak_gpu_mb": 3547.67724609375,
+ "weights_changed_tensors": 8,
+ "n_trainable_tensors": 8,
+ "mean_abs_weight_change_l2": 0.06997738165955525,
+ "split": {
+  "manifest": "B_rna_neighbourhood.csv",
+  "sha256": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519",
+  "version": "v1"
+ },
+ "seed": 42,
+ "verification": {
+  "adapted_at_or_before_extract": true,
+  "grad_checked": true
+ }
+}

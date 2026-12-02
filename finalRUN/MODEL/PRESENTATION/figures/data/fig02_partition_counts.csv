@@ -1,0 +1,10 @@
+split,file,train,val,test,excluded,total
+A,A_rna_site,17543,3749,3771,0,25063
+B (primary),B_rna_neighbourhood,16148,3507,3434,1974,25063
+C  hold out PP7,C_lopo_PP7,13686,2314,8542,521,25063
+C  hold out MS2,C_lopo_MS2,13691,2312,8526,534,25063
+C  hold out Qb,C_lopo_Qb,14131,2388,7995,549,25063
+D  hold out PP7,D_dual_cold_PP7,10640,2314,1159,10950,25063
+D  hold out MS2,D_dual_cold_MS2,10654,2312,1174,10923,25063
+D  hold out Qb,D_dual_cold_Qb,11002,2388,1101,10572,25063
+E,E_wt_distance,19369,1656,4038,0,25063

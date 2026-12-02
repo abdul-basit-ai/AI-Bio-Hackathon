@@ -1,0 +1,22 @@
+group: multitask
+name: cnn_ss_separate_z_rank
+family: DEEP_LEARNING
+model:
+  type: cnn
+  struct: true
+  cond: none
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+  target: z
+  rank_weight: 1.0
+per_protein: true
+hypothesis: ''
+split: B
+seed: 2026

@@ -1,0 +1,6 @@
+tag=hf_lr1e6 extract_block=12 adapted_blocks=[12] mode=full trainable_pretrained=94384128 head=2376065 total_enc=106973184
+warm start head best_epoch 3 val_sp 0.3367174359847482
+reference before adaptation: val_spearman 0.3366
+grad check: trainable_pretrained_tensors=8 with_nonzero_grad=8 frozen_with_grad=0 head_grad=1.0183
+step 63 epoch 0.50 train_loss 0.2569 val_spearman 0.3165 eval_secs 21
+step 126 epoch 0.99 train_loss 0.2441 val_spearman 0.2928 eval_secs 20

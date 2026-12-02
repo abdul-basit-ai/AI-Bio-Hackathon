@@ -1,0 +1,105 @@
+{
+ "val": {
+  "overall": {
+   "pearson": 0.34142877977247166,
+   "spearman": 0.3168897195689619,
+   "r2": 0.04904411834542077,
+   "rmse": 21.61760728987347,
+   "mae": 10.524271728905303,
+   "n": 3507
+  },
+  "per_protein": {
+   "MS2": {
+    "pearson": 0.2769290471811149,
+    "spearman": 0.26899056371121083,
+    "r2": 0.06273481758351407,
+    "rmse": 9.208797359055582,
+    "mae": 5.357712456423383,
+    "n": 1195
+   },
+   "PP7": {
+    "pearson": 0.35027877786696193,
+    "spearman": 0.3429787186465358,
+    "r2": 0.07239626294283308,
+    "rmse": 19.00909300029159,
+    "mae": 9.575949913159517,
+    "n": 1193
+   },
+   "Qb": {
+    "pearson": 0.3367261640446402,
+    "spearman": 0.2429896324138484,
+    "r2": -0.005774316454798534,
+    "rmse": 31.445243049289648,
+    "mae": 17.052767043293695,
+    "n": 1119
+   }
+  },
+  "macro_pearson": 0.3213113296975723,
+  "macro_spearman": 0.284986304923865,
+  "macro_r2": 0.04311892135718287,
+  "macro_rmse": 19.887711136212275,
+  "macro_mae": 10.662143137625533
+ },
+ "best_epoch": 0.2495049504950495,
+ "trainable_pretrained_params": 94384128,
+ "head_params": 2376065,
+ "trainable_params": 96760193,
+ "adapted_blocks": [
+  12
+ ],
+ "extract_block": 12,
+ "mode": "full",
+ "parts": [
+  "first",
+  "prot",
+  "rna"
+ ],
+ "args": {
+  "split": "B",
+  "extract": 12,
+  "adapt": [
+   12
+  ],
+  "mode": "full",
+  "parts": [
+   "first",
+   "prot",
+   "rna"
+  ],
+  "lr_pre": 2e-06,
+  "lr_head": 1e-05,
+  "wd": 0.01,
+  "epochs": 3,
+  "bs": 32,
+  "seed": 42,
+  "rank": 16,
+  "alpha": 32,
+  "targets": [
+   "c_attn",
+   "attn_proj",
+   "c_fc",
+   "mlp_proj"
+  ],
+  "warm": 1,
+  "max_train": 0,
+  "out": "intermediate/screen/e12_a12_lr2e6",
+  "tag": "e12_a12_lr2e6",
+  "eval_frac": 0.25,
+  "patience": 3
+ },
+ "train_seconds": 297.80469131469727,
+ "peak_gpu_mb": 4427.2392578125,
+ "weights_changed_tensors": 8,
+ "n_trainable_tensors": 8,
+ "mean_abs_weight_change_l2": 0.03633196078953915,
+ "split": {
+  "manifest": "B_rna_neighbourhood.csv",
+  "sha256": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519",
+  "version": "v1"
+ },
+ "seed": 42,
+ "verification": {
+  "adapted_at_or_before_extract": true,
+  "grad_checked": true
+ }
+}

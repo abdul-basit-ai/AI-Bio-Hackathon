@@ -1,0 +1,29 @@
+group: protein_agnostic_cd
+name: agnostic_rg_unseen_pooled
+family: GNN
+model:
+  arch: rel
+  edges: bbbp
+  pool: mean
+  cond: none
+  cond_where: head
+  hidden: 128
+  layers: 4
+  dropout: 0.2
+  head_hidden: 256
+  scalars: true
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+  target: rg_unseen_pooled
+per_protein: false
+hypothesis: protein-agnostic GNN, per-protein rank-gauss on training proteins, pooled
+  train quantiles for any protein without train rows
+split: D_Qb
+seed: 42

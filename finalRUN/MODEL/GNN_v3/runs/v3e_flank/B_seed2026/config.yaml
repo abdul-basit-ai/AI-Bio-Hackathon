@@ -1,0 +1,34 @@
+group: GNN_v3
+name: v3e_flank
+family: GNN_V3
+model:
+  arch: sage
+  edges: bbbp
+  pool: mean
+  cond: id
+  cond_where: head
+  hidden: 128
+  layers: 4
+  dropout: 0.2
+  head_hidden: 256
+  scalars: true
+  v3: true
+  node_extra: 0
+  soft: false
+  typed: false
+  scal_extra: 0
+  cat: true
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+  target: rg
+per_protein: false
+hypothesis: v3e_flank protein-id
+split: B
+seed: 2026

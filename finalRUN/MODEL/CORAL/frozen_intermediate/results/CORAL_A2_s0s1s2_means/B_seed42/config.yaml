@@ -1,0 +1,12 @@
+features: ["s0_rna_mean", "s1_rna_mean", "s2_rna_mean", "s0_prot_mean", "s1_prot_mean", "s2_prot_mean"]
+head:
+  hidden: 1024
+  dropout: 0.6
+  weight_decay: 0.1
+  lr: 0.0001
+  layers: 2
+  loss: "huber"
+split: "B"
+seed: 42
+target: "rscore standardized on train"
+frozen: "all pretrained CORAL parameters"

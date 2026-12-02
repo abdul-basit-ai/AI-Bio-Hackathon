@@ -1,0 +1,32 @@
+fraction of TEST rows of row-protocol that are TRAIN rows of column-protocol
+           A      B  C_PP7  C_MS2   C_Qb  D_PP7  D_MS2   D_Qb      E
+A        NaN  0.648  0.558  0.559  0.575  0.424  0.429  0.443  0.779
+B      0.705    NaN  0.662  0.658  0.679  0.000  0.000  0.000  0.644
+C_PP7  0.700  0.645    NaN  0.827  0.827  0.000  0.645  0.645  0.775
+C_MS2  0.700  0.644  0.828    NaN  0.828  0.644  0.000  0.644  0.773
+C_Qb   0.700  0.644  0.828  0.828    NaN  0.644  0.644  0.000  0.770
+D_PP7  0.711  0.000  0.000  1.000  1.000    NaN  0.000  0.000  0.651
+D_MS2  0.702  0.000  1.000  0.000  1.000  0.000    NaN  0.000  0.640
+D_Qb   0.701  0.000  1.000  1.000  0.000  0.000  0.000    NaN  0.641
+E      0.703  0.660  0.594  0.587  0.604  0.438  0.436  0.447    NaN
+
+fraction of TEST rows of row-protocol that are VAL rows of column-protocol
+           A      B  C_PP7  C_MS2   C_Qb  D_PP7  D_MS2   D_Qb      E
+A        NaN  0.123  0.081  0.080  0.085  0.081  0.080  0.085  0.063
+B      0.136    NaN  0.000  0.000  0.000  0.000  0.000  0.000  0.105
+C_PP7  0.150  0.140    NaN  0.140  0.140  0.000  0.140  0.140  0.066
+C_MS2  0.150  0.140  0.140    NaN  0.140  0.140  0.000  0.140  0.066
+C_Qb   0.149  0.140  0.140  0.140    NaN  0.140  0.140  0.000  0.066
+D_PP7  0.138  0.000  0.000  0.000  0.000    NaN  0.000  0.000  0.106
+D_MS2  0.136  0.000  0.000  0.000  0.000  0.000    NaN  0.000  0.103
+D_Qb   0.133  0.000  0.000  0.000  0.000  0.000  0.000    NaN  0.106
+E      0.149  0.107  0.071  0.072  0.072  0.071  0.072  0.072    NaN
+
+B test rows 3434 union of D test rows 3434 equal True
+C_PP7 val rows 2314 subset of B val True; D_PP7 val rows 2314 equal C val True
+C_PP7 train contains B-test rows: 2275 of 3434 B test rows (dev proteins)
+C_MS2 val rows 2312 subset of B val True; D_MS2 val rows 2312 equal C val True
+C_MS2 train contains B-test rows: 2260 of 3434 B test rows (dev proteins)
+C_Qb val rows 2388 subset of B val True; D_Qb val rows 2388 equal C val True
+C_Qb train contains B-test rows: 2333 of 3434 B test rows (dev proteins)
+B val rows 3507 share of all rows 0.1399

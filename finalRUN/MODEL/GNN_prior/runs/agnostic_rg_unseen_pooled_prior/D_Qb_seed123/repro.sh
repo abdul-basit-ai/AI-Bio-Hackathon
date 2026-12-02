@@ -1,0 +1,1 @@
+/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python /home/ec2-user/SageMaker/finalRUN/MODEL/GNN_prior/protein_agnostic_cd/agnostic_cd.py --name agnostic_rg_unseen_pooled_prior --split D_Qb --seed 123 --force

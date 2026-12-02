@@ -1,0 +1,23 @@
+{
+ "exp_id": "DEEP_LEARNING_multitask_cnn_ss_separate_rankgauss",
+ "split": "E",
+ "seed": 42,
+ "status": "Completed",
+ "split_fingerprint": {
+  "manifest": "E_wt_distance.csv",
+  "sha256": "3c489dfc30d2bd56654d56dfff3808077017d0c5fc17c135e367e6eda3253f2e",
+  "version": "v1"
+ },
+ "files": [
+  "best_MS2.pt",
+  "best_PP7.pt",
+  "best_Qb.pt",
+  "config.yaml",
+  "predictions_val.csv",
+  "repro.sh",
+  "results/metrics.json",
+  "training_log.csv"
+ ],
+ "s3_uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/E_seed42",
+ "archive_ok": true
+}

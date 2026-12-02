@@ -1,0 +1,13 @@
+explanation,evidence,type
+Original final-layer representations are weak; intermediate layers are better,"Omni final first token 0.268 vs block 10 0.312; CORAL pooler 0.170 (1 seed) vs intermediate 0.287 (macro Spearman, B val, 3 seeds each otherwise)",demonstrated
+Adaptation does not give a reliable gain,"Omni block 12: +0.004 +- 0.009 vs matched lr-0 control (2 seeds); CORAL last-4 RNA blocks +0.012 +- 0.011 vs frozen (3/3 positive, seed-sd level). Only the settings tried",demonstrated (tested settings)
+Frozen pretrained features added to the GNN lower performance,"Omni concat -0.038, gated -0.033, CORAL concat/gated -0.095 vs GNN 0.4427; negative in every seed",demonstrated
+Why they lower it (overfitting of a 3k-9k-d projection on 16k rows),stronger regularisation of the pretrained branch was not tried,hypothesis
+Pretrained features hold less within-protein linear signal than the raw sequence,"ridge probe, within-protein macro Spearman on val: Omni block 10 0.28, one-hot 0.33, GNN pooled 0.38 (3 seeds)",demonstrated (linear probe)
+"Omni features encode the protein (between-protein offset), the GNN pooled vector does not","protein id decodable from Omni features (accuracy 1.00, 54% of variance); GNN pooled 0.34 (chance 0.33). Removing the offset leaves within-protein probe unchanged (0.284 to 0.269)",demonstrated
+Omni pooled-Spearman advantage comes from between-protein calibration,not reproduced by the linear probe (global-target pooled 0.16 below macro 0.28); earlier claim rests on MLP heads,hypothesis
+Cross-family blending adds nothing,"mean of families 0.424, ridge stack 0.437 vs GNN 3-seed mean prediction 0.456; residual correlations 0.62-0.79",demonstrated
+External MS2 affinity: no gain as a feature,"trees 0.409 vs 0.409 baseline (3 seeds, avg-rank); ViennaRNA +0.005 (2/3 seeds, not significant)",demonstrated
+Affinity library is a local landscape at a censored floor,"96% of 129,248 labels at detection floor; 3.4% of MS2 rows exact matches; 78% of MS2 train/val rows are >=8 edits from WT; 21% are 19 nt",demonstrated (properties of the data)
+Binding affinity and the cellular assay disagree on identical sequences,"on exact-match MS2 sequences (n=234, train+val) Spearman -0.04 (95% CI -0.17 to +0.10); PP7 -0.08, Qb +0.01. Cause of the disagreement is a hypothesis",partly demonstrated
+"Binding-vs-cellular-assay mismatch, short RNAs, pooling losing information explain the null results","no experiment isolates these causes (no fine-tuning on affinity, no unpooled features)",hypothesis

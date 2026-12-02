@@ -1,0 +1,12 @@
+{
+ "macro_spearman": 0.403934546792553,
+ "pooled_spearman": 0.47255550316431993,
+ "rmse": 21.406391893697503,
+ "mae": 9.348005280119947,
+ "r2": 0.06753601558993327,
+ "manifest": {
+  "manifest": "B_rna_neighbourhood.csv",
+  "sha256": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519",
+  "version": "v1"
+ }
+}

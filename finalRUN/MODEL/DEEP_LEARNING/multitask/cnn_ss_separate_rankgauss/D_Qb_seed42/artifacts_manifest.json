@@ -1,0 +1,22 @@
+{
+ "exp_id": "DEEP_LEARNING_multitask_cnn_ss_separate_rankgauss",
+ "split": "D_Qb",
+ "seed": 42,
+ "status": "Completed",
+ "split_fingerprint": {
+  "manifest": "D_dual_cold_Qb.csv",
+  "sha256": "11adb10c47ff159eeddd77a930fd33fe3d57c9494c9fe164b0df50a453a816d3",
+  "version": "v1"
+ },
+ "files": [
+  "best_MS2.pt",
+  "best_PP7.pt",
+  "config.yaml",
+  "predictions_val.csv",
+  "repro.sh",
+  "results/metrics.json",
+  "training_log.csv"
+ ],
+ "s3_uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/D_Qb_seed42",
+ "archive_ok": true
+}

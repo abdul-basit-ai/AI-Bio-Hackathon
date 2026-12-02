@@ -1,0 +1,16 @@
+b4_first-prot-rna_lowreg 0.3526 0.2774 3 21.1
+b4_first-prot-rna_hireg 0.3305 0.2835 15 14.8
+b4_first-prot-rna_mse 0.3075 0.2801 27 18.6
+b4_first-prot-rna_small 0.3642 0.2917 28 18.7
+b6_first-prot-rna_lowreg 0.3868 0.312 27 27.2
+b6_first-prot-rna_hireg 0.3363 0.2938 12 14.4
+b6_first-prot-rna_mse 0.2896 0.2885 18 16.9
+b6_first-prot-rna_small 0.3469 0.2889 14 15.8
+b10_first-prot-rna_lowreg 0.3843 0.3138 13 22.9
+b10_first-prot-rna_hireg 0.3559 0.3 8 22.1
+b10_first-prot-rna_mse 0.2761 0.3094 23 30.7
+b10_first-prot-rna_small 0.3743 0.2955 33 46.1
+b14_first-prot-rna_lowreg 0.3701 0.3078 22 53.1
+b14_first-prot-rna_hireg 0.355 0.2941 8 41.7
+b14_first-prot-rna_mse 0.3098 0.3066 23 52.0
+b14_first-prot-rna_small 0.365 0.2994 9 13.8

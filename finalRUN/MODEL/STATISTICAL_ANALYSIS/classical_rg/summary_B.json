@@ -1,0 +1,74 @@
+{
+ "extra_trees_seed42": {
+  "macro_spearman": 0.403934546792553,
+  "pooled_spearman": 0.47255550316431993,
+  "rmse": 21.406391893697503,
+  "mae": 9.348005280119947,
+  "r2": 0.06753601558993327,
+  "manifest": {
+   "manifest": "B_rna_neighbourhood.csv",
+   "sha256": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519",
+   "version": "v1"
+  }
+ },
+ "extra_trees_seed123": {
+  "macro_spearman": 0.4015197820696943,
+  "pooled_spearman": 0.4728111332621499,
+  "rmse": 21.41145284961277,
+  "mae": 9.348516177029811,
+  "r2": 0.06709505225532142,
+  "manifest": {
+   "manifest": "B_rna_neighbourhood.csv",
+   "sha256": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519",
+   "version": "v1"
+  }
+ },
+ "extra_trees_seed2026": {
+  "macro_spearman": 0.3999240681446346,
+  "pooled_spearman": 0.47091988351431807,
+  "rmse": 21.450059259402117,
+  "mae": 9.370524357398365,
+  "r2": 0.06372782810697186,
+  "manifest": {
+   "manifest": "B_rna_neighbourhood.csv",
+   "sha256": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519",
+   "version": "v1"
+  }
+ },
+ "lightgbm_seed42": {
+  "macro_spearman": 0.39681233433836177,
+  "pooled_spearman": 0.4708532720591038,
+  "rmse": 21.39486498282735,
+  "mae": 9.410600680143268,
+  "r2": 0.06853997136024326,
+  "manifest": {
+   "manifest": "B_rna_neighbourhood.csv",
+   "sha256": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519",
+   "version": "v1"
+  }
+ },
+ "lightgbm_seed123": {
+  "macro_spearman": 0.40199912245258057,
+  "pooled_spearman": 0.471993629469028,
+  "rmse": 21.45181247250199,
+  "mae": 9.432621486119183,
+  "r2": 0.06357477009440005,
+  "manifest": {
+   "manifest": "B_rna_neighbourhood.csv",
+   "sha256": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519",
+   "version": "v1"
+  }
+ },
+ "lightgbm_seed2026": {
+  "macro_spearman": 0.39649709390145577,
+  "pooled_spearman": 0.4705458243653033,
+  "rmse": 21.378888668012856,
+  "mae": 9.383373942282736,
+  "r2": 0.06993056134211673,
+  "manifest": {
+   "manifest": "B_rna_neighbourhood.csv",
+   "sha256": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519",
+   "version": "v1"
+  }
+ }
+}

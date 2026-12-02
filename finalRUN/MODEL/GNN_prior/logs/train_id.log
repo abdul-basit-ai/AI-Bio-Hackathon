@@ -1,0 +1,9 @@
+gnn_prior sage_big_rg_scal_prior B 42 0.5414 0.4579
+gnn_prior sage_big_rg_scal_prior B 123 0.535 0.4535
+gnn_prior sage_big_rg_scal_prior B 2026 0.542 0.4586
+gnn_prior sage_big_rg_scal_prior A 42 0.5313 0.4721
+gnn_prior sage_big_rg_scal_prior A 123 0.5236 0.4652
+gnn_prior sage_big_rg_scal_prior A 2026 0.5225 0.4713
+gnn_prior sage_big_rg_scal_prior E 42 0.4521 0.3741
+gnn_prior sage_big_rg_scal_prior E 123 0.4622 0.3691
+gnn_prior sage_big_rg_scal_prior E 2026 0.4555 0.3683

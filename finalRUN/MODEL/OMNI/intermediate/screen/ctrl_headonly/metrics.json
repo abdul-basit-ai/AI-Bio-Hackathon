@@ -1,0 +1,106 @@
+{
+ "val": {
+  "overall": {
+   "pearson": 0.35958632977921473,
+   "spearman": 0.29544736393595783,
+   "r2": 0.06700781531588729,
+   "rmse": 21.412453930138376,
+   "mae": 10.523420927834463,
+   "n": 3507
+  },
+  "per_protein": {
+   "MS2": {
+    "pearson": 0.2841668799955073,
+    "spearman": 0.2756892521548986,
+    "r2": 0.06742756616324885,
+    "rmse": 9.185714884838704,
+    "mae": 5.254841877638792,
+    "n": 1195
+   },
+   "PP7": {
+    "pearson": 0.35029729338925086,
+    "spearman": 0.3447758193862023,
+    "r2": 0.0739064582689486,
+    "rmse": 18.99361271698596,
+    "mae": 9.614808492836271,
+    "n": 1193
+   },
+   "Qb": {
+    "pearson": 0.34107202311153045,
+    "spearman": 0.2455805868799198,
+    "r2": 0.021267989970604972,
+    "rmse": 31.019627727075203,
+    "mae": 17.118529596231856,
+    "n": 1119
+   }
+  },
+  "macro_pearson": 0.3251787321654296,
+  "macro_spearman": 0.28868188614034024,
+  "macro_r2": 0.054200671467600804,
+  "macro_rmse": 19.73298510963329,
+  "macro_mae": 10.662726655568973
+ },
+ "best_epoch": 2.0,
+ "trainable_pretrained_params": 94384128,
+ "head_params": 2376065,
+ "trainable_params": 96760193,
+ "adapted_blocks": [
+  12
+ ],
+ "extract_block": 12,
+ "mode": "full",
+ "parts": [
+  "first",
+  "prot",
+  "rna"
+ ],
+ "args": {
+  "split": "B",
+  "extract": 12,
+  "adapt": [
+   12
+  ],
+  "mode": "full",
+  "parts": [
+   "first",
+   "prot",
+   "rna"
+  ],
+  "lr_pre": 0.0,
+  "lr_head": 3e-05,
+  "wd": 0.01,
+  "epochs": 2,
+  "bs": 128,
+  "seed": 42,
+  "rank": 16,
+  "alpha": 32,
+  "targets": [
+   "c_attn",
+   "attn_proj",
+   "c_fc",
+   "mlp_proj"
+  ],
+  "warm": 1,
+  "max_train": 0,
+  "out": "intermediate/screen/ctrl_headonly",
+  "tag": "ctrl_headonly",
+  "block_train": 0,
+  "eval_frac": 0.5,
+  "patience": 3
+ },
+ "train_seconds": 403.2467710971832,
+ "peak_gpu_mb": 5489.728515625,
+ "weights_changed_tensors": 0,
+ "n_trainable_tensors": 8,
+ "mean_abs_weight_change_l2": 0.0,
+ "split": {
+  "manifest": "B_rna_neighbourhood.csv",
+  "sha256": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519",
+  "version": "v1"
+ },
+ "seed": 42,
+ "verification": {
+  "adapted_at_or_before_extract": true,
+  "grad_checked": true
+ }
+}

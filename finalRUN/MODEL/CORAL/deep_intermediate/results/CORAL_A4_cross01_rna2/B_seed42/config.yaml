@@ -1,0 +1,36 @@
+exp: "CORAL_A4_cross01_rna2"
+folder: "deep_intermediate"
+split: "B"
+seed: 42
+cross: "0,1"
+rna_blocks: 2
+prot_blocks: 0
+lora_rna: 0
+lora_prot: 0
+lora_cross: false
+lora_r: 8
+feat: "final"
+n_layers: 2
+lr_pre: 2e-05
+lr_lora: 0.0002
+lr_head: 0.0003
+wd: 0.1
+head_h: 1024
+head_dropout: 0.6
+epochs: 12
+patience: 4
+bs: 64
+max_steps: 0
+loss: "huber"
+hyp: "Both cross layers plus last 2 DNABERT-2 blocks"
+no_archive: false
+trainable_cross_layers: [0, 1]
+grad_check:
+  n_trainable_params: 60892673
+  n_pretrained_trainable: 56695296
+  n_head: 4197377
+  tensors_with_grad: 132
+  tensors_zero_grad: []
+  n_pretrained_tensors_changed: 126
+  n_pretrained_tensors_trainable: 126
+  max_change_frozen_probe: 0.0

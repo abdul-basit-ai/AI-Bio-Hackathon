@@ -1,0 +1,63 @@
+CORAL_A2_s1_rna_prot_rg B 0.3456 0.2807
+CORAL_A2_s1_rna_prot_rg B 0.3486 0.2827
+CORAL_A2_s1_rna_prot_rg B 0.3424 0.2732
+`torch_dtype` is deprecated! Use `dtype` instead!
+/home/ec2-user/.cache/huggingface/modules/transformers_modules/dnabert2_w/bert_layers.py:135: UserWarning: Unable to import flash_attn; defaulting MosaicBERT attention implementation to pytorch (this will reduce throughput when using this model).
+  warnings.warn(
+Some weights of BertModel were not initialized from the model checkpoint at /home/ec2-user/SageMaker/cml_work/work/dnabert2_w and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Some weights of EsmModel were not initialized from the model checkpoint at facebook/esm2_t30_150M_UR50D and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+trainable pretrained: 56679936 head: 4197377
+You're using a PreTrainedTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+{'epoch': 0, 'train_loss': 0.4310665097632427, 'val_spearman': 0.32350009290274706, 'val_macro_spearman': 0.27217029861833586, 'seconds': 11537.223259687424}
+{'epoch': 1, 'train_loss': 0.3948423964350591, 'val_spearman': 0.36119828263438397, 'val_macro_spearman': 0.3033073271452513, 'seconds': 11614.229877710342}
+{'epoch': 2, 'train_loss': 0.3691363081983898, 'val_spearman': 0.37081086640220196, 'val_macro_spearman': 0.3167635494826064, 'seconds': 11674.73156285286}
+{'epoch': 3, 'train_loss': 0.34766595701690717, 'val_spearman': 0.3524410251602933, 'val_macro_spearman': 0.304804462065634, 'seconds': 11731.541346549988}
+{'epoch': 4, 'train_loss': 0.3323738640358326, 'val_spearman': 0.3604713307432453, 'val_macro_spearman': 0.29949318059049296, 'seconds': 11780.935282230377}
+{'epoch': 5, 'train_loss': 0.3153731971979141, 'val_spearman': 0.35512511630283194, 'val_macro_spearman': 0.2972482053518379, 'seconds': 11824.687596321106}
+{'epoch': 6, 'train_loss': 0.30302424781878473, 'val_spearman': 0.3692915496275983, 'val_macro_spearman': 0.3092473310576, 'seconds': 11867.629031181335}
+{'n_trainable_params': 60877313, 'n_pretrained_trainable': 56679936, 'n_head': 4197377, 'tensors_with_grad': 102, 'tensors_zero_grad': [], 'n_pretrained_tensors_changed': 96, 'n_pretrained_tensors_trainable': 96, 'max_change_frozen_probe': 0.0}
+CORAL_A4_rna4_cross0_rg B 0.3708 0.3168
+`torch_dtype` is deprecated! Use `dtype` instead!
+/home/ec2-user/.cache/huggingface/modules/transformers_modules/dnabert2_w/bert_layers.py:135: UserWarning: Unable to import flash_attn; defaulting MosaicBERT attention implementation to pytorch (this will reduce throughput when using this model).
+  warnings.warn(
+Some weights of BertModel were not initialized from the model checkpoint at /home/ec2-user/SageMaker/cml_work/work/dnabert2_w and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Some weights of EsmModel were not initialized from the model checkpoint at facebook/esm2_t30_150M_UR50D and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+trainable pretrained: 56679936 head: 4197377
+You're using a PreTrainedTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+{'epoch': 0, 'train_loss': 0.4302167155054718, 'val_spearman': 0.32605479862510756, 'val_macro_spearman': 0.2648687870895543, 'seconds': 42.079256772994995}
+{'epoch': 1, 'train_loss': 0.39730977399547107, 'val_spearman': 0.31463333408679667, 'val_macro_spearman': 0.25741231285737043, 'seconds': 85.29475450515747}
+{'epoch': 2, 'train_loss': 0.36535563958963385, 'val_spearman': 0.3375625134007588, 'val_macro_spearman': 0.2898010293650834, 'seconds': 128.8725552558899}
+{'epoch': 3, 'train_loss': 0.34611037591464905, 'val_spearman': 0.32913887597591374, 'val_macro_spearman': 0.2732870311413737, 'seconds': 171.28844809532166}
+{'epoch': 4, 'train_loss': 0.331978650609024, 'val_spearman': 0.35555788143340517, 'val_macro_spearman': 0.2950860389214796, 'seconds': 214.32914400100708}
+{'epoch': 5, 'train_loss': 0.31669116202786035, 'val_spearman': 0.33407850510003184, 'val_macro_spearman': 0.28096335818841894, 'seconds': 257.054260969162}
+{'epoch': 6, 'train_loss': 0.30511273249335913, 'val_spearman': 0.35593483387216746, 'val_macro_spearman': 0.29830290431550804, 'seconds': 297.15714716911316}
+{'epoch': 7, 'train_loss': 0.296143013733649, 'val_spearman': 0.3478739043828162, 'val_macro_spearman': 0.28195547830998097, 'seconds': 339.8245930671692}
+{'epoch': 8, 'train_loss': 0.28664116001883044, 'val_spearman': 0.33796868413383113, 'val_macro_spearman': 0.2743139442721217, 'seconds': 383.3597755432129}
+{'epoch': 9, 'train_loss': 0.2745874069424957, 'val_spearman': 0.3353370271580399, 'val_macro_spearman': 0.2684705587706915, 'seconds': 427.9668083190918}
+{'epoch': 10, 'train_loss': 0.2690269692613202, 'val_spearman': 0.3391084148483284, 'val_macro_spearman': 0.27366440669128406, 'seconds': 472.7344627380371}
+{'n_trainable_params': 60877313, 'n_pretrained_trainable': 56679936, 'n_head': 4197377, 'tensors_with_grad': 102, 'tensors_zero_grad': [], 'n_pretrained_tensors_changed': 96, 'n_pretrained_tensors_trainable': 96, 'max_change_frozen_probe': 0.0}
+CORAL_A4_rna4_cross0_rg B 0.3559 0.2983
+`torch_dtype` is deprecated! Use `dtype` instead!
+/home/ec2-user/.cache/huggingface/modules/transformers_modules/dnabert2_w/bert_layers.py:135: UserWarning: Unable to import flash_attn; defaulting MosaicBERT attention implementation to pytorch (this will reduce throughput when using this model).
+  warnings.warn(
+Some weights of BertModel were not initialized from the model checkpoint at /home/ec2-user/SageMaker/cml_work/work/dnabert2_w and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Some weights of EsmModel were not initialized from the model checkpoint at facebook/esm2_t30_150M_UR50D and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+trainable pretrained: 56679936 head: 4197377
+You're using a PreTrainedTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+{'epoch': 0, 'train_loss': 0.4292668810946197, 'val_spearman': 0.277267009420561, 'val_macro_spearman': 0.2561368339511993, 'seconds': 43.52336549758911}
+{'epoch': 1, 'train_loss': 0.393827697799611, 'val_spearman': 0.32180483622466977, 'val_macro_spearman': 0.2839955667425072, 'seconds': 87.48178434371948}
+{'epoch': 2, 'train_loss': 0.3671908396859414, 'val_spearman': 0.34450428552887785, 'val_macro_spearman': 0.28769757029058635, 'seconds': 129.26425576210022}
+{'epoch': 3, 'train_loss': 0.34870885760181036, 'val_spearman': 0.33506839046067055, 'val_macro_spearman': 0.27578640072321065, 'seconds': 171.30109286308289}
+{'epoch': 4, 'train_loss': 0.32901160536783014, 'val_spearman': 0.3712051084874642, 'val_macro_spearman': 0.3020894375661772, 'seconds': 212.9675841331482}
+{'epoch': 5, 'train_loss': 0.31834390046803845, 'val_spearman': 0.35355801903167666, 'val_macro_spearman': 0.2857245973086217, 'seconds': 259.3890106678009}
+{'epoch': 6, 'train_loss': 0.3051100128252987, 'val_spearman': 0.363733456461461, 'val_macro_spearman': 0.2987048152681205, 'seconds': 307.50824999809265}
+{'epoch': 7, 'train_loss': 0.29682333508263464, 'val_spearman': 0.3660351302809957, 'val_macro_spearman': 0.2932481749811125, 'seconds': 357.91070580482483}
+{'epoch': 8, 'train_loss': 0.2858727514861601, 'val_spearman': 0.35499713204976074, 'val_macro_spearman': 0.28969945436340255, 'seconds': 418.3166093826294}
+{'n_trainable_params': 60877313, 'n_pretrained_trainable': 56679936, 'n_head': 4197377, 'tensors_with_grad': 102, 'tensors_zero_grad': [], 'n_pretrained_tensors_changed': 96, 'n_pretrained_tensors_trainable': 96, 'max_change_frozen_probe': 0.0}
+CORAL_A4_rna4_cross0_rg B 0.3712 0.3021

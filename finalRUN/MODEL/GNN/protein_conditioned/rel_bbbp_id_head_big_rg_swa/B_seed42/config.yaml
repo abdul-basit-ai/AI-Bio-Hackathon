@@ -1,0 +1,28 @@
+group: protein_conditioned
+name: rel_bbbp_id_head_big_rg_swa
+family: GNN
+model:
+  arch: rel
+  edges: bbbp
+  pool: mean
+  cond: id
+  cond_where: head
+  hidden: 128
+  layers: 4
+  dropout: 0.2
+  head_hidden: 256
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 40
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+  target: rg
+  swa: 0.5
+per_protein: false
+hypothesis: ''
+split: B
+seed: 42

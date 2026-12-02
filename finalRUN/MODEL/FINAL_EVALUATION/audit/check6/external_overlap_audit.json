@@ -1,0 +1,48 @@
+{
+ "ext_total": 129248,
+ "ext_length_counts": {
+  "19": 129248
+ },
+ "B": {
+  "n_removed_by_strict": 4108,
+  "n_val_test_seqs": 2741,
+  "val_test_seqs_with_kept_ext_within_2_edits_whole_sequence": 0,
+  "val_test_seqs_whose_best_19nt_window_is_an_exact_kept_external_sequence": 0,
+  "val_test_seqs_containing_any_19nt_window_equal_to_kept_external_sequence": 0,
+  "val_test_seqs_longer_than_19": 1981
+ },
+ "A": {
+  "n_removed_by_strict": 18881,
+  "n_val_test_seqs": 2956,
+  "val_test_seqs_with_kept_ext_within_2_edits_whole_sequence": 0,
+  "val_test_seqs_whose_best_19nt_window_is_an_exact_kept_external_sequence": 0,
+  "val_test_seqs_containing_any_19nt_window_equal_to_kept_external_sequence": 0,
+  "val_test_seqs_longer_than_19": 2111
+ },
+ "E": {
+  "n_removed_by_strict": 77,
+  "n_val_test_seqs": 2256,
+  "val_test_seqs_with_kept_ext_within_2_edits_whole_sequence": 0,
+  "val_test_seqs_whose_best_19nt_window_is_an_exact_kept_external_sequence": 0,
+  "val_test_seqs_containing_any_19nt_window_equal_to_kept_external_sequence": 0,
+  "val_test_seqs_longer_than_19": 1687
+ },
+ "D_PP7": {
+  "n_removed_by_strict": 3825,
+  "n_val_test_seqs": 2495,
+  "val_test_seqs_with_kept_ext_within_2_edits_whole_sequence": 0,
+  "val_test_seqs_whose_best_19nt_window_is_an_exact_kept_external_sequence": 0,
+  "val_test_seqs_containing_any_19nt_window_equal_to_kept_external_sequence": 0,
+  "val_test_seqs_longer_than_19": 1815
+ },
+ "C_PP7": {
+  "n_removed_by_strict": 32661,
+  "n_val_test_seqs": 8701,
+  "val_test_seqs_with_kept_ext_within_2_edits_whole_sequence": 0,
+  "val_test_seqs_whose_best_19nt_window_is_an_exact_kept_external_sequence": 0,
+  "val_test_seqs_containing_any_19nt_window_equal_to_kept_external_sequence": 0,
+  "val_test_seqs_longer_than_19": 6190
+ },
+ "run_for_splits": "only B (registry TL_* rows have split B); removal list built from B val+test sequences",
+ "validity": "strict removal valid for B val/test sequences at whole-sequence level; not run, hence not valid, for A, C, D, E"
+}

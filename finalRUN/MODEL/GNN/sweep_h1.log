@@ -1,0 +1,23 @@
+/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/core.py:109: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  FEAT_CACHE[name] = torch.from_numpy(a).to(dev)
+hybrid_omni omni_b10_gated B 42 0.496 0.4198
+/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/core.py:109: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  FEAT_CACHE[name] = torch.from_numpy(a).to(dev)
+hybrid_omni omni_b10_pre B 42 0.3467 0.3074
+hybrid_omni omni_b10_pre B 123 0.3565 0.3056
+hybrid_omni omni_b10_pre B 2026 0.3842 0.3269
+hybrid_omni omni_b10_concat B 42 0.4733 0.395
+hybrid_omni omni_b10_concat B 123 0.4997 0.4172
+hybrid_omni omni_b10_concat B 2026 0.4706 0.4018
+hybrid_omni omni_b10_gated B 42 0.496 0.4198
+hybrid_omni omni_b10_gated B 123 0.4965 0.4114
+hybrid_omni omni_b10_gated B 2026 0.4809 0.3973
+hybrid_coral coral_s1_pre B 42 0.3172 0.2684
+hybrid_coral coral_s1_pre B 123 0.353 0.2821
+hybrid_coral coral_s1_pre B 2026 0.3225 0.2614
+hybrid_coral coral_s1_concat B 42 0.4156 0.3416
+hybrid_coral coral_s1_concat B 123 0.4335 0.3622
+hybrid_coral coral_s1_concat B 2026 0.4138 0.3389
+hybrid_coral coral_s1_gated B 42 0.4005 0.3508
+hybrid_coral coral_s1_gated B 123 0.4369 0.359
+hybrid_coral coral_s1_gated B 2026 0.413 0.333

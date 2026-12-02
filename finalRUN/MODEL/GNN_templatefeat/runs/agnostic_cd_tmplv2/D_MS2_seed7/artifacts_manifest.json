@@ -1,0 +1,21 @@
+{
+ "exp_id": "GNN_TEMPLATE_templatefeat_agnostic_cd_tmplv2",
+ "split": "D_MS2",
+ "seed": 7,
+ "status": "Completed",
+ "split_fingerprint": {
+  "manifest": "D_dual_cold_MS2.csv",
+  "sha256": "4cd4a42344ecf7de9a26af2440e3c2b331a9db27066889f99cf44f61760efe86",
+  "version": "v1"
+ },
+ "files": [
+  "best.pt",
+  "config.yaml",
+  "predictions_val.csv",
+  "repro.sh",
+  "results/metrics.json",
+  "training_log.csv"
+ ],
+ "s3_uri": null,
+ "archive_ok": null
+}

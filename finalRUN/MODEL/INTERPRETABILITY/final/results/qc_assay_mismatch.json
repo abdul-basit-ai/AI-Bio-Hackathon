@@ -1,0 +1,37 @@
+{
+ "ext_n": 129248,
+ "ext_share_at_detection_floor": 0.9583823347363208,
+ "floor_value": 13.12,
+ "exact_match_rows_train_val_PP7": 248,
+ "spearman_extdG_vs_rscore_PP7": -0.08050608965131523,
+ "spearman_ci_PP7": [
+  -0.2043877343626643,
+  0.03153198391358609
+ ],
+ "mean_ext_dG_PP7": 17.573772829287098,
+ "share_ext_dG_at_floor_PP7": 0.27419354838709675,
+ "exact_match_rows_above_floor_PP7": 180,
+ "spearman_extdG_vs_rscore_above_floor_PP7": -0.082474237425044,
+ "exact_match_rows_train_val_MS2": 234,
+ "spearman_extdG_vs_rscore_MS2": -0.036505405962982955,
+ "spearman_ci_MS2": [
+  -0.16740741675923407,
+  0.10359050607697833
+ ],
+ "mean_ext_dG_MS2": 17.46955034632735,
+ "share_ext_dG_at_floor_MS2": 0.2948717948717949,
+ "exact_match_rows_above_floor_MS2": 165,
+ "spearman_extdG_vs_rscore_above_floor_MS2": -0.39186661200793593,
+ "exact_match_rows_train_val_Qb": 220,
+ "spearman_extdG_vs_rscore_Qb": 0.013458381265172015,
+ "spearman_ci_Qb": [
+  -0.120197568999848,
+  0.13459077930678115
+ ],
+ "mean_ext_dG_Qb": 17.70582184435,
+ "share_ext_dG_at_floor_Qb": 0.25,
+ "exact_match_rows_above_floor_Qb": 165,
+ "spearman_extdG_vs_rscore_above_floor_Qb": 0.03961358854649887,
+ "ms2_train_val_share_19nt": 0.21019584392285842,
+ "ms2_train_val_share_wt_dist_ge8": 0.7760502317237256
+}

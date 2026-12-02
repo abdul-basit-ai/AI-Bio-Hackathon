@@ -1,0 +1,20 @@
+hybrid_omni_proxy omni_prot_concat Bproxy_PP7 42 0.3341 0.3341
+hybrid_omni_proxy omni_prot_concat Bproxy_PP7 123 0.3369 0.3369
+hybrid_omni_proxy omni_prot_concat Bproxy_PP7 2026 0.3195 0.3195
+hybrid_omni_proxy omni_prot_concat Bproxy_MS2 42 0.3439 0.3439
+hybrid_omni_proxy omni_prot_concat Bproxy_MS2 123 0.3631 0.3631
+hybrid_omni_proxy omni_prot_concat Bproxy_MS2 2026 0.3585 0.3585
+hybrid_omni_proxy omni_prot_concat Bproxy_Qb 42 0.0092 0.0092
+hybrid_omni_proxy omni_prot_concat Bproxy_Qb 123 0.3964 0.3964
+hybrid_omni_proxy omni_prot_concat Bproxy_Qb 2026 0.0666 0.0666
+/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/core.py:112: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  FEAT_CACHE[name] = torch.from_numpy(a).to(dev)
+hybrid_omni_proxy omni_pca16_concat Bproxy_PP7 42 0.3519 0.3519
+hybrid_omni_proxy omni_pca16_concat Bproxy_PP7 123 0.3433 0.3433
+hybrid_omni_proxy omni_pca16_concat Bproxy_PP7 2026 0.3337 0.3337
+hybrid_omni_proxy omni_pca16_concat Bproxy_MS2 42 0.3133 0.3133
+hybrid_omni_proxy omni_pca16_concat Bproxy_MS2 123 0.2925 0.2925
+hybrid_omni_proxy omni_pca16_concat Bproxy_MS2 2026 0.2959 0.2959
+hybrid_omni_proxy omni_pca16_concat Bproxy_Qb 42 0.3523 0.3523
+hybrid_omni_proxy omni_pca16_concat Bproxy_Qb 123 0.385 0.385
+hybrid_omni_proxy omni_pca16_concat Bproxy_Qb 2026 0.3409 0.3409

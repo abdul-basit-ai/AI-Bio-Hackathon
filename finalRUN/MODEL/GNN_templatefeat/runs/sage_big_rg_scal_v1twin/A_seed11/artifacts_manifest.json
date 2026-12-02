@@ -1,0 +1,21 @@
+{
+ "exp_id": "GNN_TEMPLATE_templatefeat_sage_big_rg_scal_v1twin",
+ "split": "A",
+ "seed": 11,
+ "status": "Completed",
+ "split_fingerprint": {
+  "manifest": "A_rna_site.csv",
+  "sha256": "0121411656b259356f4afa2e7f577000e8fb51ba4d18fd1d419522b0bb234cf3",
+  "version": "v1"
+ },
+ "files": [
+  "best.pt",
+  "config.yaml",
+  "predictions_val.csv",
+  "repro.sh",
+  "results/metrics.json",
+  "training_log.csv"
+ ],
+ "s3_uri": null,
+ "archive_ok": null
+}

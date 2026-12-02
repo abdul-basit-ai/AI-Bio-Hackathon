@@ -1,0 +1,24 @@
+tag=cold_lr1e6 extract_block=12 adapted_blocks=[12] mode=full trainable_pretrained=94384128 head=2376065 total_enc=106973184
+reference before adaptation: val_spearman 0.0012
+grad check: trainable_pretrained_tensors=8 with_nonzero_grad=8 frozen_with_grad=0 head_grad=1.4991
+step 63 epoch 0.50 train_loss 0.2862 val_spearman 0.0192 eval_secs 3
+step 126 epoch 0.99 train_loss 0.2704 val_spearman 0.1537 eval_secs 17
+step 189 epoch 1.49 train_loss 0.2735 val_spearman 0.1644 eval_secs 18
+step 252 epoch 1.98 train_loss 0.2575 val_spearman 0.2087 eval_secs 18
+step 315 epoch 2.48 train_loss 0.2557 val_spearman 0.3085 eval_secs 16
+step 378 epoch 2.98 train_loss 0.2576 val_spearman 0.2149 eval_secs 4
+step 441 epoch 3.47 train_loss 0.2467 val_spearman 0.3349 eval_secs 3
+step 504 epoch 3.97 train_loss 0.2654 val_spearman 0.2434 eval_secs 4
+step 567 epoch 4.46 train_loss 0.2413 val_spearman 0.2637 eval_secs 3
+step 630 epoch 4.96 train_loss 0.2518 val_spearman 0.2700 eval_secs 9
+step 693 epoch 5.46 train_loss 0.2541 val_spearman 0.2724 eval_secs 14
+step 756 epoch 5.95 train_loss 0.2477 val_spearman 0.3254 eval_secs 16
+step 819 epoch 6.45 train_loss 0.2620 val_spearman 0.3523 eval_secs 18
+step 882 epoch 6.94 train_loss 0.2382 val_spearman 0.2817 eval_secs 11
+step 945 epoch 7.44 train_loss 0.2433 val_spearman 0.3207 eval_secs 3
+step 1008 epoch 7.94 train_loss 0.2466 val_spearman 0.2803 eval_secs 14
+step 1071 epoch 8.43 train_loss 0.2431 val_spearman 0.3309 eval_secs 3
+step 1134 epoch 8.93 train_loss 0.2420 val_spearman 0.3209 eval_secs 5
+step 1197 epoch 9.43 train_loss 0.2333 val_spearman 0.3237 eval_secs 3
+weights changed: 8/8 tensors, mean absolute change (L2) 7.209e-02
+done cold_lr1e6 val_spearman 0.3523 macro 0.2961 secs 1038

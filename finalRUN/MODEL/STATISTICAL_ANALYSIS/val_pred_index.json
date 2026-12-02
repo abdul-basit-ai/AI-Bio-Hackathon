@@ -1,0 +1,98 @@
+{
+ "gnn_rel_big_rg": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/B_seed2026/predictions_val.csv"
+ },
+ "gnn_rel_big_z": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big/B_seed2026/predictions_val.csv"
+ },
+ "gnn_rel_big_bb_z": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/protein_conditioned/rel_bb_id_head_big/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/protein_conditioned/rel_bb_id_head_big/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/protein_conditioned/rel_bb_id_head_big/B_seed2026/predictions_val.csv"
+ },
+ "gnn_sage_big_rg_scal": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/ensemble_diversity/sage_big_rg_scal/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/ensemble_diversity/sage_big_rg_scal/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/ensemble_diversity/sage_big_rg_scal/B_seed2026/predictions_val.csv"
+ },
+ "cnn_ss_id_rg_scal": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/DEEP_LEARNING/ensemble_diversity/cnn_ss_id_rg_scal/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/DEEP_LEARNING/ensemble_diversity/cnn_ss_id_rg_scal/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/DEEP_LEARNING/ensemble_diversity/cnn_ss_id_rg_scal/B_seed2026/predictions_val.csv"
+ },
+ "et_rg": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/STATISTICAL_ANALYSIS/classical_rg/extra_trees/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/STATISTICAL_ANALYSIS/classical_rg/extra_trees/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/STATISTICAL_ANALYSIS/classical_rg/extra_trees/B_seed2026/predictions_val.csv"
+ },
+ "lgbm_rg": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/STATISTICAL_ANALYSIS/classical_rg/lightgbm/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/STATISTICAL_ANALYSIS/classical_rg/lightgbm/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/STATISTICAL_ANALYSIS/classical_rg/lightgbm/B_seed2026/predictions_val.csv"
+ },
+ "et_z_seed42": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/CLASSICAL_ML/extra_trees/results/B_seed42/predictions_val.csv"
+ },
+ "lgbm_z_seed42": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/CLASSICAL_ML/lightgbm/results/B_seed42/predictions_val.csv"
+ },
+ "gnn_rel_bbbp_mean_z": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/backbone_basepair/rel_mean/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/backbone_basepair/rel_mean/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/backbone_basepair/rel_mean/B_seed2026/predictions_val.csv"
+ },
+ "gnn_rel_bb_mean_z": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/backbone_only/rel_mean/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/backbone_only/rel_mean/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/backbone_only/rel_mean/B_seed2026/predictions_val.csv"
+ },
+ "gnn_sage_bbbp_mean_z": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/backbone_basepair/sage_mean/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/backbone_basepair/sage_mean/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/backbone_basepair/sage_mean/B_seed2026/predictions_val.csv"
+ },
+ "gnn_sage_bb_mean_z": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/backbone_only/sage_mean/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/backbone_only/sage_mean/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/GNN/backbone_only/sage_mean/B_seed2026/predictions_val.csv"
+ },
+ "gnn_rel_big_rg_coral_concat": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/CORAL/hybrid_gnn/coral_s1_concat/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/CORAL/hybrid_gnn/coral_s1_concat/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/CORAL/hybrid_gnn/coral_s1_concat/B_seed2026/predictions_val.csv"
+ },
+ "gnn_rel_big_rg_coral_gated": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/CORAL/hybrid_gnn/coral_s1_gated/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/CORAL/hybrid_gnn/coral_s1_gated/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/CORAL/hybrid_gnn/coral_s1_gated/B_seed2026/predictions_val.csv"
+ },
+ "gnn_rel_big_rg_omni_concat": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/OMNI/hybrid_gnn/omni_b10_concat/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/OMNI/hybrid_gnn/omni_b10_concat/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/OMNI/hybrid_gnn/omni_b10_concat/B_seed2026/predictions_val.csv"
+ },
+ "gnn_rel_big_rg_omni_gated": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/OMNI/hybrid_gnn/omni_b10_gated/B_seed42/predictions_val.csv",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/OMNI/hybrid_gnn/omni_b10_gated/B_seed123/predictions_val.csv",
+  "2026": "/home/ec2-user/SageMaker/finalRUN/MODEL/OMNI/hybrid_gnn/omni_b10_gated/B_seed2026/predictions_val.csv"
+ },
+ "tl_data_only": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/TRANSFER_LEARNING/B0_baseline/predictions_val.csv::pred_avg",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/TRANSFER_LEARNING/B0_baseline_s123/predictions_val.csv::pred_avg",
+  "7": "/home/ec2-user/SageMaker/finalRUN/MODEL/TRANSFER_LEARNING/B0_baseline_s7/predictions_val.csv::pred_avg"
+ },
+ "tl_ext_affinity": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/TRANSFER_LEARNING/X1_ext_affinity/predictions_val.csv::pred_avg",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/TRANSFER_LEARNING/X1_ext_affinity_s123/predictions_val.csv::pred_avg",
+  "7": "/home/ec2-user/SageMaker/finalRUN/MODEL/TRANSFER_LEARNING/X1_ext_affinity_s7/predictions_val.csv::pred_avg"
+ },
+ "tl_vienna": {
+  "42": "/home/ec2-user/SageMaker/finalRUN/MODEL/TRANSFER_LEARNING/V1_vienna/predictions_val.csv::pred_avg",
+  "123": "/home/ec2-user/SageMaker/finalRUN/MODEL/TRANSFER_LEARNING/V1_vienna_s123/predictions_val.csv::pred_avg",
+  "7": "/home/ec2-user/SageMaker/finalRUN/MODEL/TRANSFER_LEARNING/V1_vienna_s7/predictions_val.csv::pred_avg"
+ }
+}

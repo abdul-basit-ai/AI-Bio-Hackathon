@@ -1,0 +1,8 @@
+experiment: B4_deeper_adaptation
+extract_block: 12
+variants: full fine-tuning of 2 blocks (11,12) and 4 blocks (9-12)
+frozen_upstream: blocks 1-8 read from cache/hid_b8.npy; blocks 9..(first adapted - 1) run frozen under no_grad
+pretrained_lr: 1e-6
+head: cold start MLP lr 3e-4
+loss: huber, batch 128, up to 10 epochs, eval every half epoch, patience 4
+seed: 42

@@ -1,0 +1,20 @@
+{
+ "done": [
+  "classical sweep",
+  "CORAL ladder + rank-gauss",
+  "Omni ladder + rank-gauss",
+  "GNN ladder + rank-gauss + hybrids + protein proxy",
+  "external MS2 affinity + ViennaRNA",
+  "interpretability",
+  "family blend",
+  "GNN diversity ensemble",
+  "GNN top-binder loss",
+  "GNN locked config on 9 splits"
+ ],
+ "running": [],
+ "pending": [
+  "final report refresh",
+  "fold-novel split (needs user approval)",
+  "locked-config test evaluation (needs user authorisation)"
+ ]
+}

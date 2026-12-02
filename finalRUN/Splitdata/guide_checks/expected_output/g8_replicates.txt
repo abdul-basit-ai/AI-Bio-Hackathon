@@ -1,0 +1,5 @@
+groups 55 rows 155 sizes {2: 46, 6: 4, 7: 1, 8: 4}
+first two measurements per group: spearman 0.664 pearson 0.636
+same, clipped to [-20,50]: spearman 0.674 pearson 0.757
+all ordered pairs inside groups: spearman 0.786 pairs 478
+first-two pairs disagreeing on binder call at 3.5: 10 of 55

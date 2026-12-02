@@ -1,0 +1,10 @@
+backbone_only gcn_mean B 42 0.459 0.3894
+backbone_basepair gcn_mean B 42 0.4267 0.3769
+backbone_only sage_mean B 42 0.4282 0.3735
+backbone_basepair sage_mean B 42 0.4429 0.3868
+backbone_only gat_mean B 42 0.4393 0.3709
+backbone_basepair gat_mean B 42 0.4588 0.3888
+backbone_only gin_mean B 42 0.4392 0.3761
+backbone_basepair gin_mean B 42 0.4217 0.3713
+backbone_only rel_mean B 42 0.4586 0.4011
+backbone_basepair rel_mean B 42 0.4745 0.3938

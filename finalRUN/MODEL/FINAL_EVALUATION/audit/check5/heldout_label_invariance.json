@@ -1,0 +1,34 @@
+{
+ "agnostic_rg_unseen_pooled/C_PP7": {
+  "max_abs_diff_val_predictions": 0.03128635616169717,
+  "identical": false,
+  "max_abs_diff_rerun_same_labels_noise_floor": 0.03217468389744127,
+  "model_has_protein_embedding": false,
+  "n_val": 2314,
+  "n_heldout_rows_in_train_or_val": 0
+ },
+ "agnostic_rg_unseen_pooled/D_Qb": {
+  "max_abs_diff_val_predictions": 0.00011439641486532537,
+  "identical": false,
+  "max_abs_diff_rerun_same_labels_noise_floor": 0.00020072208836552363,
+  "model_has_protein_embedding": false,
+  "n_val": 2388,
+  "n_heldout_rows_in_train_or_val": 0
+ },
+ "agnostic_rg_global/C_PP7": {
+  "max_abs_diff_val_predictions": 0.0001425444601466097,
+  "identical": false,
+  "max_abs_diff_rerun_same_labels_noise_floor": 0.00047514792232306036,
+  "model_has_protein_embedding": false,
+  "n_val": 2314,
+  "n_heldout_rows_in_train_or_val": 0
+ },
+ "agnostic_rg_global/D_Qb": {
+  "max_abs_diff_val_predictions": 0.00029689566491697406,
+  "identical": false,
+  "max_abs_diff_rerun_same_labels_noise_floor": 0.00032988415321000275,
+  "model_has_protein_embedding": false,
+  "n_val": 2388,
+  "n_heldout_rows_in_train_or_val": 0
+ }
+}

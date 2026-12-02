@@ -1,0 +1,21 @@
+{
+ "exp_id": "DEEP_LEARNING_cnn_ss_cnn_ss_id",
+ "split": "D_MS2",
+ "seed": 42,
+ "status": "Completed",
+ "split_fingerprint": {
+  "manifest": "D_dual_cold_MS2.csv",
+  "sha256": "4cd4a42344ecf7de9a26af2440e3c2b331a9db27066889f99cf44f61760efe86",
+  "version": "v1"
+ },
+ "files": [
+  "best.pt",
+  "config.yaml",
+  "predictions_val.csv",
+  "repro.sh",
+  "results/metrics.json",
+  "training_log.csv"
+ ],
+ "s3_uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/DEEP_LEARNING/cnn_ss/cnn_ss_id/D_MS2_seed42",
+ "archive_ok": true
+}

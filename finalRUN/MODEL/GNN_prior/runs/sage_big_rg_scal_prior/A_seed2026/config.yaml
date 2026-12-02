@@ -1,0 +1,30 @@
+group: gnn_prior
+name: sage_big_rg_scal_prior
+family: GNN_PRIOR
+model:
+  arch: sage
+  edges: bbbp
+  pool: mean
+  cond: id
+  cond_where: head
+  hidden: 128
+  layers: 4
+  dropout: 0.2
+  head_hidden: 256
+  scalars: true
+  n_extra: 11
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+  target: rg
+per_protein: false
+hypothesis: 'GNN_prior (v2-prior): sage_big_rg_scal (v1) plus 11 label-free crystal-template
+  features in the row-scalar block'
+split: A
+seed: 2026

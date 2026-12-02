@@ -1,0 +1,22 @@
+group: protein_conditioned
+name: rel_bb_none_head
+family: GNN
+model:
+  arch: rel
+  edges: bb
+  pool: mean
+  cond: none
+  cond_where: head
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+per_protein: false
+hypothesis: ''
+split: D_MS2
+seed: 42

@@ -1,0 +1,7 @@
+target,scope,quantity,share_of_rows_below_minus50,row_share
+global_z,"train, constant prediction at target mean",MSE (squared error share),0.7736188598157394,0.06106019321278177
+global_z,"train, constant prediction at target mean",Huber delta=1 gradient magnitude share,0.14095559877660796,0.06106019321278177
+global_z,"train, constant prediction at target mean",MAE gradient share (equal per row),0.06106019321278177,0.06106019321278177
+per_protein_rankgauss,"train, constant prediction at target mean",MSE (squared error share),0.20701648519354127,0.06106019321278177
+per_protein_rankgauss,"train, constant prediction at target mean",Huber delta=1 gradient magnitude share,0.09673895066235344,0.06106019321278177
+per_protein_rankgauss,"train, constant prediction at target mean",MAE gradient share (equal per row),0.06106019321278177,0.06106019321278177

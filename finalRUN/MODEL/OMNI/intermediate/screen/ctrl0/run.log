@@ -1,0 +1,5 @@
+tag=ctrl0 extract_block=12 adapted_blocks=[12] mode=full trainable_pretrained=94384128 head=2376065 total_enc=1145198592
+reference before adaptation: val_spearman 0.0012
+grad check: trainable_pretrained_tensors=8 with_nonzero_grad=8 frozen_with_grad=0 head_grad=2.7277
+step 252 epoch 0.50 train_loss 0.2939 val_spearman 0.0509 eval_secs 21
+step 504 epoch 1.00 train_loss 0.2620 val_spearman 0.1479 eval_secs 19

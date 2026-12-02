@@ -1,0 +1,16 @@
+{
+  "exp_id": "CORAL_A4_rna4_only",
+  "split": "B",
+  "seed": 42,
+  "command": "python MODEL/CORAL/common/train_adapt.py --exp CORAL_A4_rna4_only --folder deep_intermediate --rna_blocks 4 --n_layers 1 --hyp Adapt last 4 DNABERT-2 blocks only, cross layer 1 frozen, readout after cross layer 1",
+  "files": [
+    "README.md",
+    "artifacts_manifest.json",
+    "config.yaml",
+    "metrics.json",
+    "predictions_val.csv",
+    "training_log.csv"
+  ],
+  "s3_uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/CORAL/CORAL_A4_rna4_only/B_seed42",
+  "archive_status": "Archived to S3"
+}

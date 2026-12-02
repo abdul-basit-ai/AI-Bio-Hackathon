@@ -1,0 +1,21 @@
+{
+ "exp_id": "OMNI_B1_fin_first",
+ "split": "A",
+ "seed": 42,
+ "files": [
+  "metrics.json",
+  "predictions_val.csv",
+  "training_log.csv"
+ ],
+ "s3_prefix": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_B1_fin_first/A_seed42",
+ "local": "frozen/fin_first/results/A_seed42",
+ "split_fingerprint": {
+  "manifest": "A_rna_site.csv",
+  "sha256": "0121411656b259356f4afa2e7f577000e8fb51ba4d18fd1d419522b0bb234cf3",
+  "version": "v1"
+ },
+ "archive": {
+  "ok": true,
+  "uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_B1_fin_first/A_seed42"
+ }
+}

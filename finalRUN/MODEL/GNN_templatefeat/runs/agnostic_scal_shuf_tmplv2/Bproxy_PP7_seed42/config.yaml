@@ -1,0 +1,32 @@
+group: templatefeat
+name: agnostic_scal_shuf_tmplv2
+family: GNN_TEMPLATE
+model:
+  arch: rel
+  edges: bbbp
+  pool: mean
+  cond: none
+  cond_where: head
+  hidden: 128
+  layers: 4
+  dropout: 0.2
+  head_hidden: 256
+  scalars: true
+  tmpl: true
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+  target: rg
+per_protein: false
+hypothesis: agnostic_scal_tmpl (v2) shuffled-feature control; template features 11
+  label-free crystal-template features permuted within protein
+version: shuf
+feature_mode: shuf
+split: Bproxy_PP7
+seed: 42

@@ -1,0 +1,5458 @@
+{
+ "locked": true,
+ "version": 1,
+ "locked_at_utc": "2026-12-02T09:36:19Z",
+ "statement": "Written before any test prediction was produced and before any test label was used by the evaluation code. No model, transform, hyperparameter, threshold, checkpoint choice or ensemble weight may change in response to test results.",
+ "audit_verdict": "PASS WITH LIMITATIONS (MODEL/RESULTS/leakage_audit.md)",
+ "split_manifest_sha256": {
+  "manifests/A_rna_site.csv": "0121411656b259356f4afa2e7f577000e8fb51ba4d18fd1d419522b0bb234cf3",
+  "manifests/B_rna_neighbourhood.csv": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519",
+  "manifests/C_lopo_MS2.csv": "334eb991c50339c97def27423811434a945f156f3d2e3d2100965e9549f0147f",
+  "manifests/C_lopo_PP7.csv": "f1014733935765c4bf9305096e1655a2729399f8d3cee0d75d462a2491f3b644",
+  "manifests/C_lopo_Qb.csv": "eda1cd7c0ab7f666f82eb9d8957e8ed42a3d99c9ae06c401c564d1c763d494fc",
+  "manifests/D_dual_cold_MS2.csv": "4cd4a42344ecf7de9a26af2440e3c2b331a9db27066889f99cf44f61760efe86",
+  "manifests/D_dual_cold_PP7.csv": "2ec24f3f711ab439569d5dcb370c2341f793cb824139dbf7f482f3a2aa892d9f",
+  "manifests/D_dual_cold_Qb.csv": "11adb10c47ff159eeddd77a930fd33fe3d57c9494c9fe164b0df50a453a816d3",
+  "manifests/E_wt_distance.csv": "3c489dfc30d2bd56654d56dfff3808077017d0c5fc17c135e367e6eda3253f2e",
+  "sequence_table.csv": "d227846a39670fc122c3f16d306d1c34878583412b4d43627b05468365c5d4ac",
+  "split_config.json": "e9edfc8afe94800e05b84f337bec0c7c576b2b7e6a1e92ce52aa06b6d45aafcf"
+ },
+ "interactions_sha256": "966779257b538aef9f8f114bc660fb66cc0e11d96b560702eb4e6aee6e1e9ed7",
+ "metrics": [
+  "macro_per_protein_spearman (primary)",
+  "pooled_spearman",
+  "pearson",
+  "r2",
+  "mae",
+  "rmse",
+  "n_test_measurements",
+  "n_unique_test_rna_sites (unique sequence_id)",
+  "per_protein_metrics",
+  "trainable_parameters"
+ ],
+ "metric_notes": "C and D test contain only the held-out protein: rank metrics within that protein are primary; MAE, RMSE, R2 are calibration-dependent. y_pred is on the original rscore scale via train-only statistics.",
+ "protocols": {
+  "A,B,E": "familiar proteins; id-embedding and per-protein models allowed",
+  "C,D": "protein-agnostic models only; no id embedding, no per-protein head, no held-out-protein statistics"
+ },
+ "hybrid_variant_selection_val_only": {
+  "omni": {
+   "mode_scores_val_macro_B": {
+    "pre": 0.31329999999999997,
+    "concat": 0.4046666666666667,
+    "gated": 0.4095
+   },
+   "selected_mode": "gated"
+  },
+  "coral": {
+   "mode_scores_val_macro_B": {
+    "pre": 0.27063333333333334,
+    "concat": 0.34756666666666663,
+    "gated": 0.34759999999999996
+   },
+   "selected_mode": "gated"
+  }
+ },
+ "ensemble_rule": "equal-weight mean of members' rscore-scale predictions; weights not fitted",
+ "retraining_rule": "train on partition train, early stop on partition val, same recipe and seed as registry; record val score and flag deviation > 0.02 macro Spearman versus the registry value",
+ "models": {
+  "ridge_baseline": {
+   "label": "Ridge (assay-only descriptors)",
+   "role": "baseline",
+   "kind": "cls",
+   "architecture": "Ridge (assay-only descriptors)",
+   "experiment_id": "CLS_ridge",
+   "protocols_valid": "A,B,E familiar; C,D protein-agnostic (held-out protein one-hot zeroed, global z target)",
+   "input_features": "one-hot sequence (27x4), k-mer 1-3 frequencies, 12 structure descriptors from dot-bracket, GC, mfe, 3 WT edit distances, own-WT distance, protein one-hot (held-out protein zeroed for C/D)",
+   "hyperparameters": {
+    "estimator": "sklearn Ridge(alpha=10.0)",
+    "scaler": "StandardScaler fit on train rows",
+    "target": "global z-score with train mean/sd (all train rows), inverse by train mean/sd"
+   },
+   "runs": [
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3664,
+      "val_spearman_pooled": 0.2672,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model ridge_baseline --split B --seed 42"
+    },
+    {
+     "split": "A",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3577,
+      "val_spearman_pooled": 0.2474,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model ridge_baseline --split A --seed 42"
+    },
+    {
+     "split": "E",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.2829,
+      "val_spearman_pooled": 0.1841,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model ridge_baseline --split E --seed 42"
+    },
+    {
+     "split": "C_PP7",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3682,
+      "val_spearman_pooled": 0.2338,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model ridge_baseline --split C_PP7 --seed 42"
+    },
+    {
+     "split": "C_MS2",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3708,
+      "val_spearman_pooled": 0.3458,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model ridge_baseline --split C_MS2 --seed 42"
+    },
+    {
+     "split": "C_Qb",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.337,
+      "val_spearman_pooled": 0.2894,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model ridge_baseline --split C_Qb --seed 42"
+    },
+    {
+     "split": "D_PP7",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3704,
+      "val_spearman_pooled": 0.2282,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model ridge_baseline --split D_PP7 --seed 42"
+    },
+    {
+     "split": "D_MS2",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3747,
+      "val_spearman_pooled": 0.3505,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model ridge_baseline --split D_MS2 --seed 42"
+    },
+    {
+     "split": "D_Qb",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3449,
+      "val_spearman_pooled": 0.2983,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model ridge_baseline --split D_Qb --seed 42"
+    }
+   ],
+   "seeds_by_split": {
+    "B": [
+     42
+    ],
+    "A": [
+     42
+    ],
+    "E": [
+     42
+    ],
+    "C_PP7": [
+     42
+    ],
+    "C_MS2": [
+     42
+    ],
+    "C_Qb": [
+     42
+    ],
+    "D_PP7": [
+     42
+    ],
+    "D_MS2": [
+     42
+    ],
+    "D_Qb": [
+     42
+    ]
+   }
+  },
+  "extra_trees_rankgauss": {
+   "label": "ExtraTrees per-protein rank-gauss",
+   "role": "best_classical",
+   "kind": "cls",
+   "architecture": "ExtraTrees per-protein rank-gauss",
+   "experiment_id": "CLS_extra_trees(rank-gauss variant)",
+   "protocols_valid": "A,B,E familiar",
+   "input_features": "one-hot sequence (27x4), k-mer 1-3 frequencies, 12 structure descriptors from dot-bracket, GC, mfe, 3 WT edit distances, own-WT distance, protein one-hot (held-out protein zeroed for C/D)",
+   "hyperparameters": {
+    "estimator": "ExtraTreesRegressor(n_estimators=400, min_samples_leaf=2, max_features=0.5, n_jobs=2, random_state=seed)",
+    "scaler": "StandardScaler fit on train rows",
+    "target": "per-protein rank-gauss from train rows; inverse by per-protein train quantiles"
+   },
+   "runs": [
+    {
+     "split": "A",
+     "seed": 42,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_rankgauss --split A --seed 42"
+    },
+    {
+     "split": "A",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_rankgauss --split A --seed 123"
+    },
+    {
+     "split": "A",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_rankgauss --split A --seed 2026"
+    },
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4039,
+      "source": "CLASSICAL_ML/target_transform/results_B.json"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_rankgauss --split B --seed 42"
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_rankgauss --split B --seed 123"
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_rankgauss --split B --seed 2026"
+    },
+    {
+     "split": "E",
+     "seed": 42,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_rankgauss --split E --seed 42"
+    },
+    {
+     "split": "E",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_rankgauss --split E --seed 123"
+    },
+    {
+     "split": "E",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_rankgauss --split E --seed 2026"
+    }
+   ],
+   "seeds_by_split": {
+    "A": [
+     42,
+     123,
+     2026
+    ],
+    "B": [
+     42,
+     123,
+     2026
+    ],
+    "E": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "extra_trees_agnostic_z": {
+   "label": "ExtraTrees global-z (protein-agnostic)",
+   "role": "best_classical",
+   "kind": "cls",
+   "architecture": "ExtraTrees global-z (protein-agnostic)",
+   "experiment_id": "CLS_extra_trees",
+   "protocols_valid": "C,D protein-agnostic",
+   "input_features": "one-hot sequence (27x4), k-mer 1-3 frequencies, 12 structure descriptors from dot-bracket, GC, mfe, 3 WT edit distances, own-WT distance, protein one-hot (held-out protein zeroed for C/D)",
+   "hyperparameters": {
+    "estimator": "ExtraTreesRegressor(n_estimators=400, min_samples_leaf=2, max_features=0.5, n_jobs=2, random_state=seed)",
+    "scaler": "StandardScaler fit on train rows",
+    "target": "global z-score with train mean/sd; held-out protein one-hot column zeroed"
+   },
+   "runs": [
+    {
+     "split": "C_PP7",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3678,
+      "val_spearman_pooled": 0.3079,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split C_PP7 --seed 42"
+    },
+    {
+     "split": "C_PP7",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split C_PP7 --seed 123"
+    },
+    {
+     "split": "C_PP7",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split C_PP7 --seed 2026"
+    },
+    {
+     "split": "C_MS2",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4204,
+      "val_spearman_pooled": 0.4036,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split C_MS2 --seed 42"
+    },
+    {
+     "split": "C_MS2",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split C_MS2 --seed 123"
+    },
+    {
+     "split": "C_MS2",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split C_MS2 --seed 2026"
+    },
+    {
+     "split": "C_Qb",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3792,
+      "val_spearman_pooled": 0.3912,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split C_Qb --seed 42"
+    },
+    {
+     "split": "C_Qb",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split C_Qb --seed 123"
+    },
+    {
+     "split": "C_Qb",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split C_Qb --seed 2026"
+    },
+    {
+     "split": "D_PP7",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3626,
+      "val_spearman_pooled": 0.2936,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split D_PP7 --seed 42"
+    },
+    {
+     "split": "D_PP7",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split D_PP7 --seed 123"
+    },
+    {
+     "split": "D_PP7",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split D_PP7 --seed 2026"
+    },
+    {
+     "split": "D_MS2",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.414,
+      "val_spearman_pooled": 0.3964,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split D_MS2 --seed 42"
+    },
+    {
+     "split": "D_MS2",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split D_MS2 --seed 123"
+    },
+    {
+     "split": "D_MS2",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split D_MS2 --seed 2026"
+    },
+    {
+     "split": "D_Qb",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3841,
+      "val_spearman_pooled": 0.3993,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split D_Qb --seed 42"
+    },
+    {
+     "split": "D_Qb",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split D_Qb --seed 123"
+    },
+    {
+     "split": "D_Qb",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_classical.py --model extra_trees_agnostic_z --split D_Qb --seed 2026"
+    }
+   ],
+   "seeds_by_split": {
+    "C_PP7": [
+     42,
+     123,
+     2026
+    ],
+    "C_MS2": [
+     42,
+     123,
+     2026
+    ],
+    "C_Qb": [
+     42,
+     123,
+     2026
+    ],
+    "D_PP7": [
+     42,
+     123,
+     2026
+    ],
+    "D_MS2": [
+     42,
+     123,
+     2026
+    ],
+    "D_Qb": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "cnn_ss_separate_rankgauss": {
+   "label": "CNN cnn_ss separate rank-gauss",
+   "role": "best_cnn",
+   "kind": "dl",
+   "architecture": "CNN cnn_ss separate rank-gauss",
+   "experiment_id": "DEEP_LEARNING_multitask_cnn_ss_separate_rankgauss",
+   "protocols_valid": "A,B,E familiar (one model per protein)",
+   "input_features": "one-hot sequence + dot-bracket ids through 1D CNN; protein conditioning per config",
+   "target_transformation": {
+    "z": "global z-score from train rows",
+    "rg": "per-protein rank-gauss from train rows only; inverse by per-protein train quantiles",
+    "rg_unseen_pooled": "per-protein rank-gauss on training proteins; pooled train quantiles for a protein without train rows",
+    "rg_global": "single pooled rank-gauss over all train rows"
+   },
+   "hyperparameters": "see per-run hyperparameters",
+   "runs": [
+    {
+     "split": "A",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4104,
+      "val_spearman_pooled": 0.4478,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/A_seed42/best_MS2.pt",
+       "sha256": "9e3facb73208f22e7599480d995a6676bb230be37bc09f84e85ee571e9f5f80f"
+      },
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/A_seed42/best_PP7.pt",
+       "sha256": "f09ed7b104b1514285d2459a818157a157f271e198a80d3eda941922aa81afbc"
+      },
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/A_seed42/best_Qb.pt",
+       "sha256": "7c83820a9b8c2368f7d359bd67fb3be9f797730e472c06a8cadab4a29582a914"
+      }
+     ],
+     "config_path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/A_seed42/config.yaml",
+     "config_sha256": "0d5eeec7d875ad4d861773c24d2eea64b8960bd31c1d3074f385b6a9cf905510",
+     "hyperparameters": {
+      "model": {
+       "type": "cnn",
+       "struct": true,
+       "cond": "none"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": true,
+      "feat": null
+     }
+    },
+    {
+     "split": "A",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_separate_rankgauss --split A --seed 123",
+     "retrain_recipe": "configs.ALL group=multitask name=cnn_ss_separate_rankgauss; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "A",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_separate_rankgauss --split A --seed 2026",
+     "retrain_recipe": "configs.ALL group=multitask name=cnn_ss_separate_rankgauss; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3878,
+      "val_spearman_pooled": 0.4494,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/B_seed42/best_MS2.pt",
+       "sha256": "3faed4cfbd834c1fc8cddd27e62d5fa3ab0cdc49c7b5089c5935756ff71abbaf"
+      },
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/B_seed42/best_PP7.pt",
+       "sha256": "4c72efca0305c17da286c2a691e1a488c6b9135bd144e8e0fb75672a76c2a75c"
+      },
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/B_seed42/best_Qb.pt",
+       "sha256": "31e20b8f4c8c62184a13fc00474a3f3471553273cd1ae16e1539742180ec37a7"
+      }
+     ],
+     "config_path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/B_seed42/config.yaml",
+     "config_sha256": "bc18c3ae8fa658a90455aaf8925f07ada9336ab4fbf8eedf1e64de7e3321a24d",
+     "hyperparameters": {
+      "model": {
+       "type": "cnn",
+       "struct": true,
+       "cond": "none"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": true,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.3907,
+      "val_spearman_pooled": 0.4537,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/B_seed123/best_MS2.pt",
+       "sha256": "148da5bb29d35ff1909044d66591ed474d6a0ff1464dda6e047643757baf27e5"
+      },
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/B_seed123/best_PP7.pt",
+       "sha256": "13a3e3bbbe8d6fb78b0fa0745c4627e55176fd7325aa3f08b3b5a37a415b3f08"
+      },
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/B_seed123/best_Qb.pt",
+       "sha256": "26dd3d72ec6ad65eb5099b720071913c79fd2cfc4da80ec7020ed4684c92d72f"
+      }
+     ],
+     "config_path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/B_seed123/config.yaml",
+     "config_sha256": "3edadb0810d92cf54b8485f18de53e507b342e7384ebd1e4e3f890a79f5b8daa",
+     "hyperparameters": {
+      "model": {
+       "type": "cnn",
+       "struct": true,
+       "cond": "none"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": true,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.3981,
+      "val_spearman_pooled": 0.4659,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/B_seed2026/best_MS2.pt",
+       "sha256": "d6e7f134e6ff3235545a70e2dac210deedc7237a21ad031e8661b00de5dfab21"
+      },
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/B_seed2026/best_PP7.pt",
+       "sha256": "60651cf9ee7149892292d9a98a97f1989d0029244330ab1525706c40968c7014"
+      },
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/B_seed2026/best_Qb.pt",
+       "sha256": "06639d71e51f05072384eaf332f051955d5d5b440f7e595b465f3db7bca26b6c"
+      }
+     ],
+     "config_path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/B_seed2026/config.yaml",
+     "config_sha256": "c5adb41d11a0166764cd3502ce1a5705603f4edd4fbc4c563b54dbd87791b7f7",
+     "hyperparameters": {
+      "model": {
+       "type": "cnn",
+       "struct": true,
+       "cond": "none"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": true,
+      "feat": null
+     }
+    },
+    {
+     "split": "E",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3257,
+      "val_spearman_pooled": 0.3877,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/E_seed42/best_MS2.pt",
+       "sha256": "d61b7b073c1f2943cca69413d57a28540f60a38b2442803ffb100f5c4f306571"
+      },
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/E_seed42/best_PP7.pt",
+       "sha256": "ef9179b65277600012522c9b9eab3de270ad6fc1187759f758f2c4305393893c"
+      },
+      {
+       "path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/E_seed42/best_Qb.pt",
+       "sha256": "2c0b5daf3c5d0e86410c3c7aeb37a6e4ffb3c522cda7d3859eef27f541f0a496"
+      }
+     ],
+     "config_path": "MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_rankgauss/E_seed42/config.yaml",
+     "config_sha256": "a3d90b0c44ef5354e82cdbf573bf19363408b436ab841856d345d8305b046944",
+     "hyperparameters": {
+      "model": {
+       "type": "cnn",
+       "struct": true,
+       "cond": "none"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": true,
+      "feat": null
+     }
+    },
+    {
+     "split": "E",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_separate_rankgauss --split E --seed 123",
+     "retrain_recipe": "configs.ALL group=multitask name=cnn_ss_separate_rankgauss; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "E",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_separate_rankgauss --split E --seed 2026",
+     "retrain_recipe": "configs.ALL group=multitask name=cnn_ss_separate_rankgauss; train on partition train, early stop on val macro Spearman"
+    }
+   ],
+   "seeds_by_split": {
+    "A": [
+     42,
+     123,
+     2026
+    ],
+    "B": [
+     42,
+     123,
+     2026
+    ],
+    "E": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "cnn_ss_agnostic": {
+   "label": "CNN cnn_ss protein-agnostic",
+   "role": "best_cnn",
+   "kind": "dl",
+   "architecture": "CNN cnn_ss protein-agnostic",
+   "experiment_id": "DEEP_LEARNING_cnn_ss_cnn_ss_agnostic",
+   "protocols_valid": "C,D protein-agnostic",
+   "input_features": "one-hot sequence + dot-bracket ids through 1D CNN; protein conditioning per config",
+   "target_transformation": {
+    "z": "global z-score from train rows",
+    "rg": "per-protein rank-gauss from train rows only; inverse by per-protein train quantiles",
+    "rg_unseen_pooled": "per-protein rank-gauss on training proteins; pooled train quantiles for a protein without train rows",
+    "rg_global": "single pooled rank-gauss over all train rows"
+   },
+   "hyperparameters": "see per-run hyperparameters",
+   "runs": [
+    {
+     "split": "C_PP7",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3743,
+      "val_spearman_pooled": 0.3805,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/DEEP_LEARNING/cnn_ss/cnn_ss_agnostic/C_PP7_seed42/best.pt",
+       "sha256": "13bfac9adf6526fc4affdca2fdc32d5f574c025319611611ee6d1796b32db70d"
+      }
+     ],
+     "config_path": "MODEL/DEEP_LEARNING/cnn_ss/cnn_ss_agnostic/C_PP7_seed42/config.yaml",
+     "config_sha256": "7148b924faa1111f88ae7abaf7724fbfc0d34e8bdf761f28b96f3cca232128a1",
+     "hyperparameters": {
+      "model": {
+       "type": "cnn",
+       "struct": true,
+       "cond": "none"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "C_PP7",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_agnostic --split C_PP7 --seed 123",
+     "retrain_recipe": "configs.ALL group=cnn_ss name=cnn_ss_agnostic; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "C_PP7",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_agnostic --split C_PP7 --seed 2026",
+     "retrain_recipe": "configs.ALL group=cnn_ss name=cnn_ss_agnostic; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "C_MS2",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.369,
+      "val_spearman_pooled": 0.3748,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/DEEP_LEARNING/cnn_ss/cnn_ss_agnostic/C_MS2_seed42/best.pt",
+       "sha256": "4d551b11cb3987ff3fc5dd9f0c4a069bef82d6da1146bbfd6c8e9aef1209b89a"
+      }
+     ],
+     "config_path": "MODEL/DEEP_LEARNING/cnn_ss/cnn_ss_agnostic/C_MS2_seed42/config.yaml",
+     "config_sha256": "ea9c64c27bcb505fb327f200bdbe898dceb9c2221b35293ca67d97dae0996412",
+     "hyperparameters": {
+      "model": {
+       "type": "cnn",
+       "struct": true,
+       "cond": "none"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "C_MS2",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_agnostic --split C_MS2 --seed 123",
+     "retrain_recipe": "configs.ALL group=cnn_ss name=cnn_ss_agnostic; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "C_MS2",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_agnostic --split C_MS2 --seed 2026",
+     "retrain_recipe": "configs.ALL group=cnn_ss name=cnn_ss_agnostic; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "C_Qb",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3604,
+      "val_spearman_pooled": 0.3485,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/DEEP_LEARNING/cnn_ss/cnn_ss_agnostic/C_Qb_seed42/best.pt",
+       "sha256": "58bcaeace71d962780fd2a60c3675a4461072eb10575e6da999648e1ee45e34f"
+      }
+     ],
+     "config_path": "MODEL/DEEP_LEARNING/cnn_ss/cnn_ss_agnostic/C_Qb_seed42/config.yaml",
+     "config_sha256": "a63cb2289bc28cbb3dc7ee63604bec68b720790179dbf2604929ad617df4bfcf",
+     "hyperparameters": {
+      "model": {
+       "type": "cnn",
+       "struct": true,
+       "cond": "none"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "C_Qb",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_agnostic --split C_Qb --seed 123",
+     "retrain_recipe": "configs.ALL group=cnn_ss name=cnn_ss_agnostic; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "C_Qb",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_agnostic --split C_Qb --seed 2026",
+     "retrain_recipe": "configs.ALL group=cnn_ss name=cnn_ss_agnostic; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "D_PP7",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3638,
+      "val_spearman_pooled": 0.368,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/DEEP_LEARNING/cnn_ss/cnn_ss_agnostic/D_PP7_seed42/best.pt",
+       "sha256": "fd3fe0aae6b37b1e69aaaae4691abb42e9b674b332c53a7e0b2ae84414790f5e"
+      }
+     ],
+     "config_path": "MODEL/DEEP_LEARNING/cnn_ss/cnn_ss_agnostic/D_PP7_seed42/config.yaml",
+     "config_sha256": "1e10fba6030259592881d48b473f83eaf16515ef27a3b6f33002b39c8f1f96fc",
+     "hyperparameters": {
+      "model": {
+       "type": "cnn",
+       "struct": true,
+       "cond": "none"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_PP7",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_agnostic --split D_PP7 --seed 123",
+     "retrain_recipe": "configs.ALL group=cnn_ss name=cnn_ss_agnostic; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "D_PP7",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_agnostic --split D_PP7 --seed 2026",
+     "retrain_recipe": "configs.ALL group=cnn_ss name=cnn_ss_agnostic; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "D_MS2",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3723,
+      "val_spearman_pooled": 0.3791,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/DEEP_LEARNING/cnn_ss/cnn_ss_agnostic/D_MS2_seed42/best.pt",
+       "sha256": "78187c8785f818c790abd546bdd216c05d62f6b348b45790981e946c5238b1fc"
+      }
+     ],
+     "config_path": "MODEL/DEEP_LEARNING/cnn_ss/cnn_ss_agnostic/D_MS2_seed42/config.yaml",
+     "config_sha256": "b7b47205239b7437a442e3879f1dab41501a375df286a4227a24b0fa03d80289",
+     "hyperparameters": {
+      "model": {
+       "type": "cnn",
+       "struct": true,
+       "cond": "none"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_MS2",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_agnostic --split D_MS2 --seed 123",
+     "retrain_recipe": "configs.ALL group=cnn_ss name=cnn_ss_agnostic; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "D_MS2",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_agnostic --split D_MS2 --seed 2026",
+     "retrain_recipe": "configs.ALL group=cnn_ss name=cnn_ss_agnostic; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "D_Qb",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3635,
+      "val_spearman_pooled": 0.3519,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/DEEP_LEARNING/cnn_ss/cnn_ss_agnostic/D_Qb_seed42/best.pt",
+       "sha256": "39072a08c51970da6c2ad16d92a38b8bcd891e20269c9846145d3e7dce919978"
+      }
+     ],
+     "config_path": "MODEL/DEEP_LEARNING/cnn_ss/cnn_ss_agnostic/D_Qb_seed42/config.yaml",
+     "config_sha256": "c46e9beb33e31141a3222a295324c4309bfbf00c55846ec8d3aa9a590eb30638",
+     "hyperparameters": {
+      "model": {
+       "type": "cnn",
+       "struct": true,
+       "cond": "none"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_Qb",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_agnostic --split D_Qb --seed 123",
+     "retrain_recipe": "configs.ALL group=cnn_ss name=cnn_ss_agnostic; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "D_Qb",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model cnn_ss_agnostic --split D_Qb --seed 2026",
+     "retrain_recipe": "configs.ALL group=cnn_ss name=cnn_ss_agnostic; train on partition train, early stop on val macro Spearman"
+    }
+   ],
+   "seeds_by_split": {
+    "C_PP7": [
+     42,
+     123,
+     2026
+    ],
+    "C_MS2": [
+     42,
+     123,
+     2026
+    ],
+    "C_Qb": [
+     42,
+     123,
+     2026
+    ],
+    "D_PP7": [
+     42,
+     123,
+     2026
+    ],
+    "D_MS2": [
+     42,
+     123,
+     2026
+    ],
+    "D_Qb": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "gnn_backbone_only_rel_mean": {
+   "label": "GNN backbone-only (rel, mean pool, id both)",
+   "role": "ablation_structure",
+   "kind": "gnn",
+   "architecture": "GNN backbone-only (rel, mean pool, id both)",
+   "experiment_id": "GNN_backbone_only_rel_mean",
+   "protocols_valid": "A,B,E familiar",
+   "input_features": "nucleotide graph (A/C/G/U node ids, position embedding, backbone edges, base-pair edges from supplied dot-bracket), protein-id embedding, row scalars if scalars=True (mfe, 3 WT distances, own-WT distance; standardised on train rows)",
+   "target_transformation": {
+    "z": "global z-score from train rows",
+    "rg": "per-protein rank-gauss from train rows only; inverse by per-protein train quantiles",
+    "rg_unseen_pooled": "per-protein rank-gauss on training proteins; pooled train quantiles for a protein without train rows",
+    "rg_global": "single pooled rank-gauss over all train rows"
+   },
+   "hyperparameters": "see per-run hyperparameters",
+   "runs": [
+    {
+     "split": "A",
+     "seed": 42,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_backbone_only_rel_mean --split A --seed 42",
+     "retrain_recipe": "configs.ALL group=backbone_only name=rel_mean; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "A",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_backbone_only_rel_mean --split A --seed 123",
+     "retrain_recipe": "configs.ALL group=backbone_only name=rel_mean; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "A",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_backbone_only_rel_mean --split A --seed 2026",
+     "retrain_recipe": "configs.ALL group=backbone_only name=rel_mean; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4011,
+      "val_spearman_pooled": 0.4586,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/backbone_only/rel_mean/B_seed42/best.pt",
+       "sha256": "7392add5242cf348cf4583a487779d1a01608bfaf42d2c616b3dde57dea39a4c"
+      }
+     ],
+     "config_path": "MODEL/GNN/backbone_only/rel_mean/B_seed42/config.yaml",
+     "config_sha256": "8c023f6d41a7976c7a816d9174487408fd06f44c49cc8cf198093d562c3ae2d5",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bb",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "both"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.374,
+      "val_spearman_pooled": 0.4429,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/backbone_only/rel_mean/B_seed123/best.pt",
+       "sha256": "30e7b720aad3f3d9ae4c6cbf3ec2a73ac146de874de11e13034a79640ae56f44"
+      }
+     ],
+     "config_path": "MODEL/GNN/backbone_only/rel_mean/B_seed123/config.yaml",
+     "config_sha256": "8380d078850f0439d85d3e77b42c031f3fd908b7f9d229630349d96805f12a3c",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bb",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "both"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.3768,
+      "val_spearman_pooled": 0.3943,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/backbone_only/rel_mean/B_seed2026/best.pt",
+       "sha256": "01a592f492c6e337154150be43734c2c7187763a9419b212011249e888b1a70e"
+      }
+     ],
+     "config_path": "MODEL/GNN/backbone_only/rel_mean/B_seed2026/config.yaml",
+     "config_sha256": "8c5cfe51536579ac7a96fdc0ab6dd6e71fa4e7f68153a646e6f74f7c2aef2f34",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bb",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "both"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "E",
+     "seed": 42,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_backbone_only_rel_mean --split E --seed 42",
+     "retrain_recipe": "configs.ALL group=backbone_only name=rel_mean; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "E",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_backbone_only_rel_mean --split E --seed 123",
+     "retrain_recipe": "configs.ALL group=backbone_only name=rel_mean; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "E",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_backbone_only_rel_mean --split E --seed 2026",
+     "retrain_recipe": "configs.ALL group=backbone_only name=rel_mean; train on partition train, early stop on val macro Spearman"
+    }
+   ],
+   "seeds_by_split": {
+    "A": [
+     42,
+     123,
+     2026
+    ],
+    "B": [
+     42,
+     123,
+     2026
+    ],
+    "E": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "gnn_backbone_basepair_rel_mean": {
+   "label": "GNN backbone+base-pair (rel, mean pool, id both)",
+   "role": "ablation_structure",
+   "kind": "gnn",
+   "architecture": "GNN backbone+base-pair (rel, mean pool, id both)",
+   "experiment_id": "GNN_backbone_basepair_rel_mean",
+   "protocols_valid": "A,B,E familiar",
+   "input_features": "nucleotide graph (A/C/G/U node ids, position embedding, backbone edges, base-pair edges from supplied dot-bracket), protein-id embedding, row scalars if scalars=True (mfe, 3 WT distances, own-WT distance; standardised on train rows)",
+   "target_transformation": {
+    "z": "global z-score from train rows",
+    "rg": "per-protein rank-gauss from train rows only; inverse by per-protein train quantiles",
+    "rg_unseen_pooled": "per-protein rank-gauss on training proteins; pooled train quantiles for a protein without train rows",
+    "rg_global": "single pooled rank-gauss over all train rows"
+   },
+   "hyperparameters": "see per-run hyperparameters",
+   "runs": [
+    {
+     "split": "A",
+     "seed": 42,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_backbone_basepair_rel_mean --split A --seed 42",
+     "retrain_recipe": "configs.ALL group=backbone_basepair name=rel_mean; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "A",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_backbone_basepair_rel_mean --split A --seed 123",
+     "retrain_recipe": "configs.ALL group=backbone_basepair name=rel_mean; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "A",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_backbone_basepair_rel_mean --split A --seed 2026",
+     "retrain_recipe": "configs.ALL group=backbone_basepair name=rel_mean; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3938,
+      "val_spearman_pooled": 0.4745,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/backbone_basepair/rel_mean/B_seed42/best.pt",
+       "sha256": "01b89c1d11cd690ef176fd670e237affc6ec5f185ca6a53b5dac451e8639dfaf"
+      }
+     ],
+     "config_path": "MODEL/GNN/backbone_basepair/rel_mean/B_seed42/config.yaml",
+     "config_sha256": "cba446e488159825c0f30b7382a86e73890aac9918cd33cabe5898d747522fea",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "both"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.3785,
+      "val_spearman_pooled": 0.4236,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/backbone_basepair/rel_mean/B_seed123/best.pt",
+       "sha256": "29a0dbaa27ae0ab2cdf676b761636c77082f7597171eb9a29587da097761c305"
+      }
+     ],
+     "config_path": "MODEL/GNN/backbone_basepair/rel_mean/B_seed123/config.yaml",
+     "config_sha256": "6b52dc9b9be0632a770c6dc784a8202c8c8e099d9029194a9f3ec1c78b036219",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "both"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.3891,
+      "val_spearman_pooled": 0.46,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/backbone_basepair/rel_mean/B_seed2026/best.pt",
+       "sha256": "15806eba39ebbc6872ca27e943b5892234d2c4fe54803ebc6fa8809dd4879e05"
+      }
+     ],
+     "config_path": "MODEL/GNN/backbone_basepair/rel_mean/B_seed2026/config.yaml",
+     "config_sha256": "c2c4d007a3a632b719301e66e760fd099e07d50945b3a24db520368e498e4a92",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "both"
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "E",
+     "seed": 42,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_backbone_basepair_rel_mean --split E --seed 42",
+     "retrain_recipe": "configs.ALL group=backbone_basepair name=rel_mean; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "E",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_backbone_basepair_rel_mean --split E --seed 123",
+     "retrain_recipe": "configs.ALL group=backbone_basepair name=rel_mean; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "E",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_backbone_basepair_rel_mean --split E --seed 2026",
+     "retrain_recipe": "configs.ALL group=backbone_basepair name=rel_mean; train on partition train, early stop on val macro Spearman"
+    }
+   ],
+   "seeds_by_split": {
+    "A": [
+     42,
+     123,
+     2026
+    ],
+    "B": [
+     42,
+     123,
+     2026
+    ],
+    "E": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "gnn_rel_big_z": {
+   "label": "GNN rel big id-head, z target",
+   "role": "ablation_target",
+   "kind": "gnn",
+   "architecture": "GNN rel big id-head, z target",
+   "experiment_id": "GNN_protein_conditioned_rel_bbbp_id_head_big",
+   "protocols_valid": "A,B,E familiar",
+   "input_features": "nucleotide graph (A/C/G/U node ids, position embedding, backbone edges, base-pair edges from supplied dot-bracket), protein-id embedding, row scalars if scalars=True (mfe, 3 WT distances, own-WT distance; standardised on train rows)",
+   "target_transformation": {
+    "z": "global z-score from train rows",
+    "rg": "per-protein rank-gauss from train rows only; inverse by per-protein train quantiles",
+    "rg_unseen_pooled": "per-protein rank-gauss on training proteins; pooled train quantiles for a protein without train rows",
+    "rg_global": "single pooled rank-gauss over all train rows"
+   },
+   "hyperparameters": "see per-run hyperparameters",
+   "runs": [
+    {
+     "split": "A",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.434,
+      "val_spearman_pooled": 0.4765,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big/A_seed42/best.pt",
+       "sha256": "f099555b8c30e77e6b28e2520b215807fe708b5cfde0edee408351f380aee826"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big/A_seed42/config.yaml",
+     "config_sha256": "5ca56261dba93136171ae1bc305bf41f8f975f979c57b7bf57554cd5d1225ed8",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "A",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_rel_big_z --split A --seed 123",
+     "retrain_recipe": "configs.ALL group=protein_conditioned name=rel_bbbp_id_head_big; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "A",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_rel_big_z --split A --seed 2026",
+     "retrain_recipe": "configs.ALL group=protein_conditioned name=rel_bbbp_id_head_big; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3963,
+      "val_spearman_pooled": 0.4652,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big/B_seed42/best.pt",
+       "sha256": "002167e03c1f1269d8cc2b87d6406d3885ea105e6ac59a2ac38f1a1ab17faad0"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big/B_seed42/config.yaml",
+     "config_sha256": "6f485ae5b1c9c3805713a98b0e8840b4299d89254588134d5f20376e9418c663",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.392,
+      "val_spearman_pooled": 0.4426,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big/B_seed123/best.pt",
+       "sha256": "20fadddc2801bba160496274ca90c7c4d6d72043ccc59d32758d2691ef5c9984"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big/B_seed123/config.yaml",
+     "config_sha256": "16f585c098de73b3b02bc5de158054186c6244ef0c0812c84bde47c521c67bd0",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.4043,
+      "val_spearman_pooled": 0.4931,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big/B_seed2026/best.pt",
+       "sha256": "d41868ccef4cf93915c5c1cc2ef29198e9dfe5e23008f2603280b9d4397a4b18"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big/B_seed2026/config.yaml",
+     "config_sha256": "879edd7eac38e29d6566a438cc5c848d2a483c4aef72b4859393e966b3b84dec",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "E",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3392,
+      "val_spearman_pooled": 0.3924,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big/E_seed42/best.pt",
+       "sha256": "27bc5dfbebdb6b57f3372fd65fde2af0936516f8e90fca1cb40e96253c15f04c"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big/E_seed42/config.yaml",
+     "config_sha256": "688ecbef03d88cdb36ef1eb0ef45e736ab894b20dd8830e4fb17d418b3b3c004",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "E",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_rel_big_z --split E --seed 123",
+     "retrain_recipe": "configs.ALL group=protein_conditioned name=rel_bbbp_id_head_big; train on partition train, early stop on val macro Spearman"
+    },
+    {
+     "split": "E",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_gnn_family.py --model gnn_rel_big_z --split E --seed 2026",
+     "retrain_recipe": "configs.ALL group=protein_conditioned name=rel_bbbp_id_head_big; train on partition train, early stop on val macro Spearman"
+    }
+   ],
+   "seeds_by_split": {
+    "A": [
+     42,
+     123,
+     2026
+    ],
+    "B": [
+     42,
+     123,
+     2026
+    ],
+    "E": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "gnn_rel_big_rankgauss": {
+   "label": "GNN rel big id-head, rank-gauss",
+   "role": "ablation_target",
+   "kind": "gnn",
+   "architecture": "GNN rel big id-head, rank-gauss",
+   "experiment_id": "GNN_protein_conditioned_rel_bbbp_id_head_big_rankgauss",
+   "protocols_valid": "A,B,E familiar",
+   "input_features": "nucleotide graph (A/C/G/U node ids, position embedding, backbone edges, base-pair edges from supplied dot-bracket), protein-id embedding, row scalars if scalars=True (mfe, 3 WT distances, own-WT distance; standardised on train rows)",
+   "target_transformation": {
+    "z": "global z-score from train rows",
+    "rg": "per-protein rank-gauss from train rows only; inverse by per-protein train quantiles",
+    "rg_unseen_pooled": "per-protein rank-gauss on training proteins; pooled train quantiles for a protein without train rows",
+    "rg_global": "single pooled rank-gauss over all train rows"
+   },
+   "hyperparameters": "see per-run hyperparameters",
+   "runs": [
+    {
+     "split": "A",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4778,
+      "val_spearman_pooled": 0.5237,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/A_seed42/best.pt",
+       "sha256": "31be04f7c4b95db1654676164d967f574cb951dfef1d3580a11b7c0922d3cd00"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/A_seed42/config.yaml",
+     "config_sha256": "1230ec59a7a5f101b1a3da9173a01c50d176f8c3808a482840cbf22c7c158100",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "A",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.4731,
+      "val_spearman_pooled": 0.5125,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/A_seed123/best.pt",
+       "sha256": "07cffa8429059d789f795529552cfa734c2ddbeed31f605d6514899f830cf1e4"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/A_seed123/config.yaml",
+     "config_sha256": "9791413e30c85eadc5e5dcfcd5fff2425c6dbeffe19f8f328da2862818f227e1",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "A",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.4736,
+      "val_spearman_pooled": 0.5206,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/A_seed2026/best.pt",
+       "sha256": "027fb97293e452037f5da17c4de3f5bcadd2590f676cdc0a47aedf76effb0be3"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/A_seed2026/config.yaml",
+     "config_sha256": "b4b9f055f1dc6d8059a06070ed81b508f575d824c5384185624432c5342a24ee",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4406,
+      "val_spearman_pooled": 0.515,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/B_seed42/best.pt",
+       "sha256": "80fab20c836790e627b8b95b06b3efbddd816cda00f67f755ce188289a188347"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/B_seed42/config.yaml",
+     "config_sha256": "5d72c1c687ae4963bb5a5136941ac8d5d70cb40e02dbaf508afd5cf1355fb16f",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.4491,
+      "val_spearman_pooled": 0.5225,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/B_seed123/best.pt",
+       "sha256": "45601b016e031e3ccf699aa8e88cdaf79b37b1468e332e17891e77f1a107847b"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/B_seed123/config.yaml",
+     "config_sha256": "29d3fdeb26509fbfdf1450cbc6e95273e719603b8f357e05e31308d72a0b7a6d",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.4383,
+      "val_spearman_pooled": 0.5271,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/B_seed2026/best.pt",
+       "sha256": "c4140675c4cf7779c96f9c4eafa544b86caec399ccd6526020fe697fd0f91819"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/B_seed2026/config.yaml",
+     "config_sha256": "c148c783e36b7362fb26fdfedc60c2b40facb4add9e06ffe3ebe10ac67d36af1",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "E",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3523,
+      "val_spearman_pooled": 0.4384,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/E_seed42/best.pt",
+       "sha256": "038826d4391efb425378c65b0293db046bc0834b0a3609a39a0ff314485e4f35"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/E_seed42/config.yaml",
+     "config_sha256": "ceafd9143ad97348cb34d598253bc7df75b409397adcafddb8a5871a66fc65ef",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "E",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.3642,
+      "val_spearman_pooled": 0.43,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/E_seed123/best.pt",
+       "sha256": "a05e7185223ff2dbb6385571de80947d3dcf9fc013b5d9927eb40ad85f2e9afa"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/E_seed123/config.yaml",
+     "config_sha256": "0439b12afec20aaf94727080a4680138fdbfb41f5a7f7c469f56f5ead01fd6aa",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "E",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.3424,
+      "val_spearman_pooled": 0.4192,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/E_seed2026/best.pt",
+       "sha256": "b6484f857224ed4132343586d31d81bbf2a10a3fc50122c38ee81fd7a8390b34"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/E_seed2026/config.yaml",
+     "config_sha256": "d448ed9e6d2f82f5cc09f0c5b04f1d206f455ba5539633e26c41349080033dbc",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    }
+   ],
+   "seeds_by_split": {
+    "A": [
+     42,
+     123,
+     2026
+    ],
+    "B": [
+     42,
+     123,
+     2026
+    ],
+    "E": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "gnn_sage_big_rg_scal": {
+   "label": "GNN LOCKED sage_big_rg_scal",
+   "role": "locked_gnn",
+   "kind": "gnn",
+   "architecture": "GNN LOCKED sage_big_rg_scal",
+   "experiment_id": "GNN_ensemble_diversity_sage_big_rg_scal",
+   "protocols_valid": "A,B,E familiar",
+   "input_features": "nucleotide graph (A/C/G/U node ids, position embedding, backbone edges, base-pair edges from supplied dot-bracket), protein-id embedding, row scalars if scalars=True (mfe, 3 WT distances, own-WT distance; standardised on train rows)",
+   "target_transformation": {
+    "z": "global z-score from train rows",
+    "rg": "per-protein rank-gauss from train rows only; inverse by per-protein train quantiles",
+    "rg_unseen_pooled": "per-protein rank-gauss on training proteins; pooled train quantiles for a protein without train rows",
+    "rg_global": "single pooled rank-gauss over all train rows"
+   },
+   "hyperparameters": "see per-run hyperparameters",
+   "runs": [
+    {
+     "split": "A",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4713,
+      "val_spearman_pooled": 0.5353,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/A_seed42/best.pt",
+       "sha256": "ae6096690d39d56ca2718db28ef67f2bf433bd5fb779cf616f1e3775ba9038d9"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/A_seed42/config.yaml",
+     "config_sha256": "4c719a0eb5debf4b8e60cec3630c5f34c42f5bdc47452fd7618763ba6d286637",
+     "hyperparameters": {
+      "model": {
+       "arch": "sage",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "A",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.4784,
+      "val_spearman_pooled": 0.5284,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/A_seed123/best.pt",
+       "sha256": "d64e19e1b638624047fad30036f262580ea9c5a5f2b15fd03d6ce3db0868646f"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/A_seed123/config.yaml",
+     "config_sha256": "089a9f8f19e7130728717885942e8af820f8cd01d6ef839852d236fa6171e71b",
+     "hyperparameters": {
+      "model": {
+       "arch": "sage",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "A",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.4704,
+      "val_spearman_pooled": 0.5288,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/A_seed2026/best.pt",
+       "sha256": "7536b356c71580ce3b6fbcd256bc8a648715fd4fea66216e06f108126247cf7b"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/A_seed2026/config.yaml",
+     "config_sha256": "ae566b3b258c28555b8636f494ca359f9a43648870efd543ca392b1bacb8f46b",
+     "hyperparameters": {
+      "model": {
+       "arch": "sage",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.458,
+      "val_spearman_pooled": 0.5405,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/B_seed42/best.pt",
+       "sha256": "44fb30bd5c474bc4f92e2763422cd3f92d8a53e85e0497f41ff288638f134bd4"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/B_seed42/config.yaml",
+     "config_sha256": "2ba2bf149889a8e1b73b8b67fce3e17ca032bb2446d59cd4eff3d692d2e0cde1",
+     "hyperparameters": {
+      "model": {
+       "arch": "sage",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.461,
+      "val_spearman_pooled": 0.5296,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/B_seed123/best.pt",
+       "sha256": "1cfa14dc76ac46ce7aebdedbaad84d6eb4ddc3f9322bd86f3e21548111a5acfc"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/B_seed123/config.yaml",
+     "config_sha256": "13a1d289c74b5e24df45bfd6a389b30c9219e59a51c78760f6b41eec1b30a099",
+     "hyperparameters": {
+      "model": {
+       "arch": "sage",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.4553,
+      "val_spearman_pooled": 0.5373,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/B_seed2026/best.pt",
+       "sha256": "08e805c3afcb38e3f809350e73fbbdd424b4911d8df2fc7c7dc124bdc7cef8c4"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/B_seed2026/config.yaml",
+     "config_sha256": "a8047a4c9b7e87d7c682e0d17a4562e12421e13a09613e01ddae9a5b0df8cf74",
+     "hyperparameters": {
+      "model": {
+       "arch": "sage",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "E",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3765,
+      "val_spearman_pooled": 0.4516,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/E_seed42/best.pt",
+       "sha256": "9396362a4ec8c369e2b3fad934c718699ec7613a6be668fb87ce0a4b59b40402"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/E_seed42/config.yaml",
+     "config_sha256": "b63f896ee561e9b60d6c7b553e972b5fb5c440da8f989d522c88eb665aaeb728",
+     "hyperparameters": {
+      "model": {
+       "arch": "sage",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "E",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.3664,
+      "val_spearman_pooled": 0.4543,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/E_seed123/best.pt",
+       "sha256": "0a2be9a97577beb11e7e3d1a6e651eae1bc26a1e4465faedb6b075f4768a413e"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/E_seed123/config.yaml",
+     "config_sha256": "7f1042b0cd70d8984646df17ca88c9d0ed6301790f639b7a6863ad50572e3003",
+     "hyperparameters": {
+      "model": {
+       "arch": "sage",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "E",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.3704,
+      "val_spearman_pooled": 0.4535,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/E_seed2026/best.pt",
+       "sha256": "655f3325a4f49e3ac4f96e1d46e633ac56447257cf7b18d6d5bdbfba3ca76382"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/sage_big_rg_scal/E_seed2026/config.yaml",
+     "config_sha256": "d131b057c34a0c1b8a180c673c173ffb6949fc09c2fa8f1db1830b17530394c4",
+     "hyperparameters": {
+      "model": {
+       "arch": "sage",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    }
+   ],
+   "seeds_by_split": {
+    "A": [
+     42,
+     123,
+     2026
+    ],
+    "B": [
+     42,
+     123,
+     2026
+    ],
+    "E": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "gnn_gat_big_rg_scal": {
+   "label": "GNN gat_big_rg_scal (ensemble member)",
+   "role": "ensemble_member",
+   "kind": "gnn",
+   "architecture": "GNN gat_big_rg_scal (ensemble member)",
+   "experiment_id": "GNN_ensemble_diversity_gat_big_rg_scal",
+   "protocols_valid": "B",
+   "input_features": "nucleotide graph (A/C/G/U node ids, position embedding, backbone edges, base-pair edges from supplied dot-bracket), protein-id embedding, row scalars if scalars=True (mfe, 3 WT distances, own-WT distance; standardised on train rows)",
+   "target_transformation": {
+    "z": "global z-score from train rows",
+    "rg": "per-protein rank-gauss from train rows only; inverse by per-protein train quantiles",
+    "rg_unseen_pooled": "per-protein rank-gauss on training proteins; pooled train quantiles for a protein without train rows",
+    "rg_global": "single pooled rank-gauss over all train rows"
+   },
+   "hyperparameters": "see per-run hyperparameters",
+   "runs": [
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4451,
+      "val_spearman_pooled": 0.5244,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/gat_big_rg_scal/B_seed42/best.pt",
+       "sha256": "328567062af1d938c68397835696f0e977e65c1633af00dc074a262ab967675a"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/gat_big_rg_scal/B_seed42/config.yaml",
+     "config_sha256": "5cb1b5b627b617945eb753ddf8b490d85c0496407b689b8b4e8df4dba2383fe6",
+     "hyperparameters": {
+      "model": {
+       "arch": "gat",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.4667,
+      "val_spearman_pooled": 0.5451,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/gat_big_rg_scal/B_seed123/best.pt",
+       "sha256": "154453668c0f4d34d7e8f4cde47666186f671164f824c85d71b8fdf958460f77"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/gat_big_rg_scal/B_seed123/config.yaml",
+     "config_sha256": "828dec83215e2a96d1112e8da6246e5dc0db71142244ebb3b7d3dbb35463b573",
+     "hyperparameters": {
+      "model": {
+       "arch": "gat",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.4429,
+      "val_spearman_pooled": 0.527,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/gat_big_rg_scal/B_seed2026/best.pt",
+       "sha256": "67316299d254074bb9610999c51c21b706abed0e97046d9f669bdb5b74dedf9e"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/gat_big_rg_scal/B_seed2026/config.yaml",
+     "config_sha256": "174972cdb89ff24dded4b15d145e856d9cbc895132da96c6a1da8d456e9f2830",
+     "hyperparameters": {
+      "model": {
+       "arch": "gat",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    }
+   ],
+   "seeds_by_split": {
+    "B": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "gnn_gine_big_rg_scal": {
+   "label": "GNN gine_big_rg_scal (ensemble member)",
+   "role": "ensemble_member",
+   "kind": "gnn",
+   "architecture": "GNN gine_big_rg_scal (ensemble member)",
+   "experiment_id": "GNN_ensemble_diversity_gine_big_rg_scal",
+   "protocols_valid": "B",
+   "input_features": "nucleotide graph (A/C/G/U node ids, position embedding, backbone edges, base-pair edges from supplied dot-bracket), protein-id embedding, row scalars if scalars=True (mfe, 3 WT distances, own-WT distance; standardised on train rows)",
+   "target_transformation": {
+    "z": "global z-score from train rows",
+    "rg": "per-protein rank-gauss from train rows only; inverse by per-protein train quantiles",
+    "rg_unseen_pooled": "per-protein rank-gauss on training proteins; pooled train quantiles for a protein without train rows",
+    "rg_global": "single pooled rank-gauss over all train rows"
+   },
+   "hyperparameters": "see per-run hyperparameters",
+   "runs": [
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4409,
+      "val_spearman_pooled": 0.5283,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/gine_big_rg_scal/B_seed42/best.pt",
+       "sha256": "2e75c8c3195299243b8af78367087c1c6fbf908cbe735695ec591354c8e3b95f"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/gine_big_rg_scal/B_seed42/config.yaml",
+     "config_sha256": "cec9ad54a7b2b83055caa4e02da4d9dd545d6da0d631df1465bfdbbcbe3aabe1",
+     "hyperparameters": {
+      "model": {
+       "arch": "gine",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.4415,
+      "val_spearman_pooled": 0.5228,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/gine_big_rg_scal/B_seed123/best.pt",
+       "sha256": "9aac1aa5f9ad0402d784e2a410c6962ba1fae0583a3d58f83218ed6d4bdb698f"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/gine_big_rg_scal/B_seed123/config.yaml",
+     "config_sha256": "354248884fdc55703949c5a88257dd71f34353c52294424da65fc110296e1031",
+     "hyperparameters": {
+      "model": {
+       "arch": "gine",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.4333,
+      "val_spearman_pooled": 0.5287,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/ensemble_diversity/gine_big_rg_scal/B_seed2026/best.pt",
+       "sha256": "57ffe8d6d7f7ed2d34c57059ed9836b7132ed0dcb98ae43849504b034608bcb5"
+      }
+     ],
+     "config_path": "MODEL/GNN/ensemble_diversity/gine_big_rg_scal/B_seed2026/config.yaml",
+     "config_sha256": "d9dd0fed21a0a8eb8678bf6386f91722463286c09a8c741dff86a517c6fff731",
+     "hyperparameters": {
+      "model": {
+       "arch": "gine",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    }
+   ],
+   "seeds_by_split": {
+    "B": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "gnn_rel_big_rg_scal": {
+   "label": "GNN rel_bbbp_id_head_big_rg_scal (ensemble member)",
+   "role": "ensemble_member",
+   "kind": "gnn",
+   "architecture": "GNN rel_bbbp_id_head_big_rg_scal (ensemble member)",
+   "experiment_id": "GNN_protein_conditioned_rel_bbbp_id_head_big_rg_scal",
+   "protocols_valid": "B",
+   "input_features": "nucleotide graph (A/C/G/U node ids, position embedding, backbone edges, base-pair edges from supplied dot-bracket), protein-id embedding, row scalars if scalars=True (mfe, 3 WT distances, own-WT distance; standardised on train rows)",
+   "target_transformation": {
+    "z": "global z-score from train rows",
+    "rg": "per-protein rank-gauss from train rows only; inverse by per-protein train quantiles",
+    "rg_unseen_pooled": "per-protein rank-gauss on training proteins; pooled train quantiles for a protein without train rows",
+    "rg_global": "single pooled rank-gauss over all train rows"
+   },
+   "hyperparameters": "see per-run hyperparameters",
+   "runs": [
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4492,
+      "val_spearman_pooled": 0.5189,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rg_scal/B_seed42/best.pt",
+       "sha256": "d7617004e26aebc92b6e217a0bad7f3894f37621a8e600df1dcbb6ee55b05b06"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rg_scal/B_seed42/config.yaml",
+     "config_sha256": "4685978cc85ff94d65a63274eb38864431d5459d5f268c14664b0c161a88338b",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.4519,
+      "val_spearman_pooled": 0.534,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rg_scal/B_seed123/best.pt",
+       "sha256": "f9d57df97318b1980932312808a0e49a8c4739b91d9c41ee26d168c01f5e18ea"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rg_scal/B_seed123/config.yaml",
+     "config_sha256": "60c312a119bf2f745ad5112eb6cb4e7c613fb6eefbb4f4bb830f065546460895",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.4523,
+      "val_spearman_pooled": 0.5207,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rg_scal/B_seed2026/best.pt",
+       "sha256": "b863dfa610f118ebb9bc483eaeadc351d7d00c3e89153841256a4c745a01ec78"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rg_scal/B_seed2026/config.yaml",
+     "config_sha256": "7ef197ac97141a6e6edcebd522995cd59ae5751d64f1ad5a041b04f051e2ea65",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    }
+   ],
+   "seeds_by_split": {
+    "B": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "coral_a4_rna4_cross0_rg": {
+   "label": "CORAL A4 (last 4 RNA blocks + cross 1), rank-gauss",
+   "role": "best_coral",
+   "kind": "coral",
+   "architecture": "CORAL A4 (last 4 RNA blocks + cross 1), rank-gauss",
+   "experiment_id": "CORAL_A4_rna4_cross0_rg",
+   "protocols_valid": "A,B,E familiar; C,D via pooled-quantile fallback",
+   "input_features": "RNA sequence (DNABERT-2 tokens) and protein sequence tokens; no row scalars",
+   "hyperparameters": {
+    "command_args": "--rna_blocks 4 --cross 0 --n_layers 1 --target rg (lr_pre 2e-5, lr_head 3e-4, wd 0.1, head_h 1024, head_dropout 0.6, epochs 12, patience 4, bs 64, huber)",
+    "pretrained": "DNABERT-2 RNA encoder + CORAL cross layers, protein encoder frozen",
+    "target": "per-protein rank-gauss from train rows, pooled train quantiles as fallback for a protein without train rows"
+   },
+   "runs": [
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3168,
+      "val_spearman_pooled": 0.3708,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_coral.py --model coral_a4_rna4_cross0_rg --split B --seed 42"
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.2983,
+      "val_spearman_pooled": 0.3559,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_coral.py --model coral_a4_rna4_cross0_rg --split B --seed 123"
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.3021,
+      "val_spearman_pooled": 0.3712,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_coral.py --model coral_a4_rna4_cross0_rg --split B --seed 2026"
+    },
+    {
+     "split": "A",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3452,
+      "val_spearman_pooled": 0.3925,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_coral.py --model coral_a4_rna4_cross0_rg --split A --seed 42"
+    },
+    {
+     "split": "E",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.2551,
+      "val_spearman_pooled": 0.3239,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_coral.py --model coral_a4_rna4_cross0_rg --split E --seed 42"
+    },
+    {
+     "split": "C_PP7",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3159,
+      "val_spearman_pooled": 0.4011,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_coral.py --model coral_a4_rna4_cross0_rg --split C_PP7 --seed 42"
+    },
+    {
+     "split": "C_MS2",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3237,
+      "val_spearman_pooled": 0.3213,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_coral.py --model coral_a4_rna4_cross0_rg --split C_MS2 --seed 42"
+    },
+    {
+     "split": "C_Qb",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3396,
+      "val_spearman_pooled": 0.4059,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_coral.py --model coral_a4_rna4_cross0_rg --split C_Qb --seed 42"
+    },
+    {
+     "split": "D_PP7",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.2838,
+      "val_spearman_pooled": 0.3714,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_coral.py --model coral_a4_rna4_cross0_rg --split D_PP7 --seed 42"
+    },
+    {
+     "split": "D_MS2",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3183,
+      "val_spearman_pooled": 0.322,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_coral.py --model coral_a4_rna4_cross0_rg --split D_MS2 --seed 42"
+    },
+    {
+     "split": "D_Qb",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3241,
+      "val_spearman_pooled": 0.3963,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_coral.py --model coral_a4_rna4_cross0_rg --split D_Qb --seed 42"
+    }
+   ],
+   "seeds_by_split": {
+    "B": [
+     42,
+     123,
+     2026
+    ],
+    "A": [
+     42
+    ],
+    "E": [
+     42
+    ],
+    "C_PP7": [
+     42
+    ],
+    "C_MS2": [
+     42
+    ],
+    "C_Qb": [
+     42
+    ],
+    "D_PP7": [
+     42
+    ],
+    "D_MS2": [
+     42
+    ],
+    "D_Qb": [
+     42
+    ]
+   }
+  },
+  "omni_b10_z": {
+   "label": "OmniBinder frozen block10 head, z target",
+   "role": "best_omni",
+   "kind": "omni",
+   "architecture": "OmniBinder frozen block10 head, z target",
+   "experiment_id": "OMNI_B2_b10_first-prot-rna",
+   "protocols_valid": "A,B,E familiar; C,D (z target valid)",
+   "input_features": "frozen OmniBinder-XL block-10 hidden states (first token, protein mean, RNA mean) of the protein+RNA sequence pair",
+   "hyperparameters": {
+    "head": "block10 first+protein-mean+RNA-mean pooling, MLP 256-64-1, p_in 0.1, p_h 0.1, wd 0.01, lr 3e-4, bs 128, epochs 60, patience 10, huber, wsum false",
+    "features": "OMNI/cache/block10.npy standardised per dimension on train rows",
+    "target": "global z with train mean/sd"
+   },
+   "runs": [
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3098,
+      "val_spearman_pooled": 0.3734,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split B --seed 42"
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.3129,
+      "val_spearman_pooled": 0.3825,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split B --seed 123"
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.3133,
+      "val_spearman_pooled": 0.3746,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split B --seed 2026"
+    },
+    {
+     "split": "A",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3436,
+      "val_spearman_pooled": 0.3811,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split A --seed 42"
+    },
+    {
+     "split": "A",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split A --seed 123"
+    },
+    {
+     "split": "A",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split A --seed 2026"
+    },
+    {
+     "split": "E",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.258,
+      "val_spearman_pooled": 0.2898,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split E --seed 42"
+    },
+    {
+     "split": "E",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split E --seed 123"
+    },
+    {
+     "split": "E",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split E --seed 2026"
+    },
+    {
+     "split": "C_PP7",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.2735,
+      "val_spearman_pooled": 0.3662,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split C_PP7 --seed 42"
+    },
+    {
+     "split": "C_PP7",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split C_PP7 --seed 123"
+    },
+    {
+     "split": "C_PP7",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split C_PP7 --seed 2026"
+    },
+    {
+     "split": "C_MS2",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3434,
+      "val_spearman_pooled": 0.3482,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split C_MS2 --seed 42"
+    },
+    {
+     "split": "C_MS2",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split C_MS2 --seed 123"
+    },
+    {
+     "split": "C_MS2",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split C_MS2 --seed 2026"
+    },
+    {
+     "split": "C_Qb",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3306,
+      "val_spearman_pooled": 0.3908,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split C_Qb --seed 42"
+    },
+    {
+     "split": "C_Qb",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split C_Qb --seed 123"
+    },
+    {
+     "split": "C_Qb",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split C_Qb --seed 2026"
+    },
+    {
+     "split": "D_PP7",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.2749,
+      "val_spearman_pooled": 0.3585,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split D_PP7 --seed 42"
+    },
+    {
+     "split": "D_PP7",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split D_PP7 --seed 123"
+    },
+    {
+     "split": "D_PP7",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split D_PP7 --seed 2026"
+    },
+    {
+     "split": "D_MS2",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3257,
+      "val_spearman_pooled": 0.3299,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split D_MS2 --seed 42"
+    },
+    {
+     "split": "D_MS2",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split D_MS2 --seed 123"
+    },
+    {
+     "split": "D_MS2",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split D_MS2 --seed 2026"
+    },
+    {
+     "split": "D_Qb",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3231,
+      "val_spearman_pooled": 0.3783,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split D_Qb --seed 42"
+    },
+    {
+     "split": "D_Qb",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split D_Qb --seed 123"
+    },
+    {
+     "split": "D_Qb",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_z --split D_Qb --seed 2026"
+    }
+   ],
+   "seeds_by_split": {
+    "B": [
+     42,
+     123,
+     2026
+    ],
+    "A": [
+     42,
+     123,
+     2026
+    ],
+    "E": [
+     42,
+     123,
+     2026
+    ],
+    "C_PP7": [
+     42,
+     123,
+     2026
+    ],
+    "C_MS2": [
+     42,
+     123,
+     2026
+    ],
+    "C_Qb": [
+     42,
+     123,
+     2026
+    ],
+    "D_PP7": [
+     42,
+     123,
+     2026
+    ],
+    "D_MS2": [
+     42,
+     123,
+     2026
+    ],
+    "D_Qb": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "omni_b10_rg": {
+   "label": "OmniBinder frozen block10 head, rank-gauss",
+   "role": "best_omni",
+   "kind": "omni",
+   "architecture": "OmniBinder frozen block10 head, rank-gauss",
+   "experiment_id": "OMNI_RG_B2_b10_base",
+   "protocols_valid": "A,B,E only (invalid for unseen protein)",
+   "input_features": "frozen OmniBinder-XL block-10 hidden states (first token, protein mean, RNA mean) of the protein+RNA sequence pair",
+   "hyperparameters": {
+    "head": "same as omni_b10_z",
+    "features": "OMNI/cache/block10.npy standardised per dimension on train rows",
+    "target": "per-protein rank-gauss from train rows"
+   },
+   "runs": [
+    {
+     "split": "A",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3518,
+      "val_spearman_pooled": 0.3982,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_rg --split A --seed 42"
+    },
+    {
+     "split": "A",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_rg --split A --seed 123"
+    },
+    {
+     "split": "A",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_rg --split A --seed 2026"
+    },
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3284,
+      "val_spearman_pooled": 0.3955,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_rg --split B --seed 42"
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.3262,
+      "val_spearman_pooled": 0.3994,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_rg --split B --seed 123"
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.3142,
+      "val_spearman_pooled": 0.382,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_rg --split B --seed 2026"
+    },
+    {
+     "split": "E",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.2494,
+      "val_spearman_pooled": 0.3299,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_rg --split E --seed 42"
+    },
+    {
+     "split": "E",
+     "seed": 123,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_rg --split E --seed 123"
+    },
+    {
+     "split": "E",
+     "seed": 2026,
+     "registry_reference": null,
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_omni.py --model omni_b10_rg --split E --seed 2026"
+    }
+   ],
+   "seeds_by_split": {
+    "A": [
+     42,
+     123,
+     2026
+    ],
+    "B": [
+     42,
+     123,
+     2026
+    ],
+    "E": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "tl_data_only": {
+   "label": "Matched external-affinity pair: data-only (val-selected learner)",
+   "role": "external_affinity",
+   "kind": "tl",
+   "architecture": "Matched external-affinity pair: data-only (val-selected learner)",
+   "experiment_id": "TL_B0_baseline",
+   "protocols_valid": "B only",
+   "input_features": "descriptors as cls (+ external affinity feature for tl_ext_affinity)",
+   "hyperparameters": {
+    "estimators": [
+     "LGBMRegressor(n_estimators=600, learning_rate=0.03, num_leaves=31, subsample=0.8, subsample_freq=1, colsample_bytree=0.5, random_state=seed)",
+     "ExtraTreesRegressor(n_estimators=400, min_samples_leaf=2, max_features=0.5, random_state=seed)"
+    ],
+    "features": "build_features descriptors",
+    "target": "per-protein rank-gauss from train rows; predictions mapped back to rscore scale by per-protein train quantiles",
+    "sub_models_written": [
+     "<name>_lightgbm",
+     "<name>_extra_trees",
+     "<name> (selected learner)"
+    ],
+    "primary_learner_rule": "per run, the learner with the higher val macro Spearman of the retrained run (registry rule)"
+   },
+   "runs": [
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman_by_learner": {
+       "lightgbm": 0.3968,
+       "extra_trees": 0.4039
+      },
+      "source": "TRANSFER_LEARNING/B0_baseline/results/metrics.json"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_tl.py --model tl_data_only --split B --seed 42"
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman_by_learner": {
+       "lightgbm": 0.402,
+       "extra_trees": 0.4015
+      },
+      "source": "TRANSFER_LEARNING/B0_baseline_s123/results/metrics.json"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_tl.py --model tl_data_only --split B --seed 123"
+    },
+    {
+     "split": "B",
+     "seed": 7,
+     "registry_reference": {
+      "val_macro_spearman_by_learner": {
+       "lightgbm": 0.3966,
+       "extra_trees": 0.4034
+      },
+      "source": "TRANSFER_LEARNING/B0_baseline_s7/results/metrics.json"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_tl.py --model tl_data_only --split B --seed 7"
+    }
+   ],
+   "seeds_by_split": {
+    "B": [
+     42,
+     123,
+     7
+    ]
+   }
+  },
+  "tl_ext_affinity": {
+   "label": "Matched external-affinity pair: affinity-enhanced (val-selected learner)",
+   "role": "external_affinity",
+   "kind": "tl",
+   "architecture": "Matched external-affinity pair: affinity-enhanced (val-selected learner)",
+   "experiment_id": "TL_X1_ext_affinity",
+   "protocols_valid": "B only",
+   "input_features": "descriptors as cls (+ external affinity feature for tl_ext_affinity)",
+   "hyperparameters": {
+    "estimators": "same as tl_data_only",
+    "features": "build_features descriptors + external MS2 affinity feature (strict removal of external sequences within 2 edits of any val or test RNA; 5-fold LGBM affinity model)",
+    "target": "per-protein rank-gauss from train rows",
+    "primary_learner_rule": "same as tl_data_only"
+   },
+   "runs": [
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman_by_learner": {
+       "lightgbm": 0.3892,
+       "extra_trees": 0.4021
+      },
+      "source": "TRANSFER_LEARNING/X1_ext_affinity/results/metrics.json"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_tl.py --model tl_ext_affinity --split B --seed 42"
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman_by_learner": {
+       "lightgbm": 0.3985,
+       "extra_trees": 0.4025
+      },
+      "source": "TRANSFER_LEARNING/X1_ext_affinity_s123/results/metrics.json"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_tl.py --model tl_ext_affinity --split B --seed 123"
+    },
+    {
+     "split": "B",
+     "seed": 7,
+     "registry_reference": {
+      "val_macro_spearman_by_learner": {
+       "lightgbm": 0.4109,
+       "extra_trees": 0.401
+      },
+      "source": "TRANSFER_LEARNING/X1_ext_affinity_s7/results/metrics.json"
+     },
+     "mode": "retrain",
+     "retrain_command": "/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python MODEL/FINAL_EVALUATION/code/run_tl.py --model tl_ext_affinity --split B --seed 7"
+    }
+   ],
+   "seeds_by_split": {
+    "B": [
+     42,
+     123,
+     7
+    ]
+   }
+  },
+  "gnn_agnostic_rg_unseen_pooled": {
+   "label": "GNN protein-agnostic rank-gauss (primary C/D)",
+   "role": "primary_cd_gnn",
+   "kind": "gnn_agn",
+   "architecture": "GNN protein-agnostic rank-gauss (primary C/D)",
+   "experiment_id": "GNN_protein_agnostic_cd_agnostic_rg_unseen_pooled",
+   "protocols_valid": "C,D protein-agnostic",
+   "input_features": "nucleotide graph as GNN, five row scalars standardised on train rows, NO protein identity",
+   "target_transformation": {
+    "z": "global z-score from train rows",
+    "rg": "per-protein rank-gauss from train rows only; inverse by per-protein train quantiles",
+    "rg_unseen_pooled": "per-protein rank-gauss on training proteins; pooled train quantiles for a protein without train rows",
+    "rg_global": "single pooled rank-gauss over all train rows"
+   },
+   "hyperparameters": "see per-run hyperparameters",
+   "runs": [
+    {
+     "split": "C_PP7",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4107,
+      "val_spearman_pooled": 0.5171,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_PP7_seed42/best.pt",
+       "sha256": "ce0dd3bad2ccb930f22220a53ff165bc6a98b17bccfd7fbaaea24782b8e26647"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_PP7_seed42/config.yaml",
+     "config_sha256": "09ad2f26fd6db7184b5ef3ee3588bd0005e35a995a4b89ef798b6adce10f838c",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "C_PP7",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.4111,
+      "val_spearman_pooled": 0.5286,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_PP7_seed123/best.pt",
+       "sha256": "5464af31e5a0c4baa63f03f9ce0cab531735d1aee9751a7056836fbc1e5f2ab5"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_PP7_seed123/config.yaml",
+     "config_sha256": "4dd4638b8fc267dff3d64d2d2dcf3aa82d98c4ce1c3c33b703a9b44f4cd6d01d",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "C_PP7",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.3987,
+      "val_spearman_pooled": 0.5161,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_PP7_seed2026/best.pt",
+       "sha256": "bd1934f4992a739bb6b07f962f56dbf0ddc900b9f40c1aa7af9b04f6e537a486"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_PP7_seed2026/config.yaml",
+     "config_sha256": "80096c3b29008fa5325fe7641260795ead462a1df086d313dbeb5d67978f7ee6",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "C_MS2",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4554,
+      "val_spearman_pooled": 0.4782,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_MS2_seed42/best.pt",
+       "sha256": "3eac7dfbb4e84b863e89788a22b63200064dabfca8320a333f509ad18835abf9"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_MS2_seed42/config.yaml",
+     "config_sha256": "72738084533f7c190eecb8c5b56ec2227c2dc8dae4b60b1490a043a13b0233be",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "C_MS2",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.461,
+      "val_spearman_pooled": 0.4814,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_MS2_seed123/best.pt",
+       "sha256": "d4ab4461c418dc1a4343d0b53f4f5b1eeb2eca1abd122bb34e9d347257335f3c"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_MS2_seed123/config.yaml",
+     "config_sha256": "97b49890cadf261de8fd85efc8f2e5e69e5379bee1b81b4a00a9512ba1ab0631",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "C_MS2",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.46,
+      "val_spearman_pooled": 0.4768,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_MS2_seed2026/best.pt",
+       "sha256": "3a32e04eb6783ccb7643c65d512098bc1a94e85185a5eeb8e9a45eec8877fc1d"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_MS2_seed2026/config.yaml",
+     "config_sha256": "9d919149a92d3ab25f9a9ab948e8226a53dc1fced66e9c5d529b1a212aa7d291",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "C_Qb",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4622,
+      "val_spearman_pooled": 0.5147,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_Qb_seed42/best.pt",
+       "sha256": "269d3f085a1cecf5ab45e534bb3169e7abe0c447e5bbd8ba298de79a4d075a63"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_Qb_seed42/config.yaml",
+     "config_sha256": "d82db739bb428021f2941349a8a3ca7ba260cd3f0d1094548f9124af9eec2807",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "C_Qb",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.4364,
+      "val_spearman_pooled": 0.4959,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_Qb_seed123/best.pt",
+       "sha256": "3c08993f0a1420fb932f216f35578e184c022f7055939444b96a0f036e3a5449"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_Qb_seed123/config.yaml",
+     "config_sha256": "d99966b2f0c2f73027caa17ba5cd8fa05b6805e16b986f315d1788f545ed1f31",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "C_Qb",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.447,
+      "val_spearman_pooled": 0.4926,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_Qb_seed2026/best.pt",
+       "sha256": "d1a7f02dd8e8244b2d3fbf2b90b5c97d4057082c123e97699641353d71102101"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/C_Qb_seed2026/config.yaml",
+     "config_sha256": "fa1083628d9ef72ce788e3191afc6a72cfffbe224b068b4fff6cced88712185e",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_PP7",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3965,
+      "val_spearman_pooled": 0.5066,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_PP7_seed42/best.pt",
+       "sha256": "605bc19af7481010fc357eefd1e2dbd21c42ad476fc9ae391e1cd990ef425a8d"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_PP7_seed42/config.yaml",
+     "config_sha256": "588df6af26bf60ddafcf757cc53d4f230f11e823774cda67b5dc4395db7ca86e",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_PP7",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.3978,
+      "val_spearman_pooled": 0.5127,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_PP7_seed123/best.pt",
+       "sha256": "6e454142563e095f3eb747d962859de918b40bbac874b244d45f9ff4141bf908"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_PP7_seed123/config.yaml",
+     "config_sha256": "58612a1868cdea1cae5b96849988c5b567fdfa353167dd4cb87d37404b367162",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_PP7",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.4094,
+      "val_spearman_pooled": 0.5248,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_PP7_seed2026/best.pt",
+       "sha256": "21617e7b2a16bd80fe570221315bc69a4e637883e6784605dbf0fb7c4d8c4740"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_PP7_seed2026/config.yaml",
+     "config_sha256": "eeafbd3a2bd05ef16e939025ed92674a44d8ba0fabcc0cba4121464a08ad2d98",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_MS2",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4466,
+      "val_spearman_pooled": 0.4636,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_MS2_seed42/best.pt",
+       "sha256": "c2a01293222c8f1693132c7f9bdcb1b6b532faa15841f79897af755ce61d276d"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_MS2_seed42/config.yaml",
+     "config_sha256": "d03f3ec94357499c36a73dbc635177d0bb8afdaead82426c1d8d83901f5ef759",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_MS2",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.4613,
+      "val_spearman_pooled": 0.4658,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_MS2_seed123/best.pt",
+       "sha256": "a63e7adbc6d97c5f5803ae6e0ef97e1e03fef1c865af0004228d1ce89824ee30"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_MS2_seed123/config.yaml",
+     "config_sha256": "7cc441096d2d997018531e695f7340b6b67bb6442519237b296c04ea60298b76",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_MS2",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.4451,
+      "val_spearman_pooled": 0.4558,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_MS2_seed2026/best.pt",
+       "sha256": "99832db433594c6112b42dd454b0657c680cfad14497e7fb6f4e34c4637d4002"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_MS2_seed2026/config.yaml",
+     "config_sha256": "bd7d4718ed3ad9b848ff8bc831daf84441e7c39a7c46d1ba73d0930d94c959c3",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_Qb",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4368,
+      "val_spearman_pooled": 0.4923,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_Qb_seed42/best.pt",
+       "sha256": "6ba1eeaa26902cd16d5dbecd9282c40c437c4f1a5073101bc39bb081739d41ac"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_Qb_seed42/config.yaml",
+     "config_sha256": "bd4217d344bcb8601d555decdc5ccbf019a580a158c4db70bfc0396c1b3baa3c",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_Qb",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.4218,
+      "val_spearman_pooled": 0.4807,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_Qb_seed123/best.pt",
+       "sha256": "26650beb7f9bc3752b2fe5aff753ef43a00973b9101f5d29eedd66056a59f2cc"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_Qb_seed123/config.yaml",
+     "config_sha256": "e3370185125c02c7e91aadbb6ea62d670beceeae111023f96a4b03408838b762",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_Qb",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.4202,
+      "val_spearman_pooled": 0.4744,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_Qb_seed2026/best.pt",
+       "sha256": "6debb75fcfbf52bdd61063732ce3a56c104ecb780ffac64c6e9ac6e35863ebf6"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_unseen_pooled/D_Qb_seed2026/config.yaml",
+     "config_sha256": "50911dc42c0004bffeba725a17f14a1bc6588a5ea7befa0569ff7d4b4b7dd23e",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_unseen_pooled"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    }
+   ],
+   "seeds_by_split": {
+    "C_PP7": [
+     42,
+     123,
+     2026
+    ],
+    "C_MS2": [
+     42,
+     123,
+     2026
+    ],
+    "C_Qb": [
+     42,
+     123,
+     2026
+    ],
+    "D_PP7": [
+     42,
+     123,
+     2026
+    ],
+    "D_MS2": [
+     42,
+     123,
+     2026
+    ],
+    "D_Qb": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "gnn_agnostic_rg_global": {
+   "label": "GNN protein-agnostic, global rank-gauss (control)",
+   "role": "control_cd_gnn",
+   "kind": "gnn_agn",
+   "architecture": "GNN protein-agnostic, global rank-gauss (control)",
+   "experiment_id": "GNN_protein_agnostic_cd_agnostic_rg_global",
+   "protocols_valid": "C,D protein-agnostic",
+   "input_features": "nucleotide graph as GNN, five row scalars standardised on train rows, NO protein identity",
+   "target_transformation": {
+    "z": "global z-score from train rows",
+    "rg": "per-protein rank-gauss from train rows only; inverse by per-protein train quantiles",
+    "rg_unseen_pooled": "per-protein rank-gauss on training proteins; pooled train quantiles for a protein without train rows",
+    "rg_global": "single pooled rank-gauss over all train rows"
+   },
+   "hyperparameters": "see per-run hyperparameters",
+   "runs": [
+    {
+     "split": "C_PP7",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4051,
+      "val_spearman_pooled": 0.4936,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_global/C_PP7_seed42/best.pt",
+       "sha256": "02335077a17c230193208518393fca24fc26515c4a01f7629895de17479e3a59"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_global/C_PP7_seed42/config.yaml",
+     "config_sha256": "2137eab17dafbe5194bd1a8e46c3ac870c65591575838b032a83cf17fd0a6f8c",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_global"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "C_MS2",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4572,
+      "val_spearman_pooled": 0.4788,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_global/C_MS2_seed42/best.pt",
+       "sha256": "37a6d9ef7e8215384503ee081799d1941820fbac138249498ff5a02085cfd69d"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_global/C_MS2_seed42/config.yaml",
+     "config_sha256": "8310972a156d8bdbea688a1cdee06f1da8e772f425f29f972b6085114a971540",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_global"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "C_Qb",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4475,
+      "val_spearman_pooled": 0.4933,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_global/C_Qb_seed42/best.pt",
+       "sha256": "5b2d874b8011f5a8b5b0de99642f77ea8564afc94d7da15b30e577af7627f19b"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_global/C_Qb_seed42/config.yaml",
+     "config_sha256": "bad2bd2f2b339eec88784e2ee0e92fe0743d920ea3b60ad0e748933fc142f4ee",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_global"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_PP7",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3668,
+      "val_spearman_pooled": 0.4242,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_global/D_PP7_seed42/best.pt",
+       "sha256": "f94db5eb4f309178d1c6ed3e89f9f3fe1ca82bb7c5ddb98068af63610e9dd8d6"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_global/D_PP7_seed42/config.yaml",
+     "config_sha256": "126a7d716ed13c6f5d800a2d14c3515ae8e92cef308000961664522ea54e39f0",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_global"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_MS2",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4541,
+      "val_spearman_pooled": 0.4733,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_global/D_MS2_seed42/best.pt",
+       "sha256": "917523f43a7666d3a08fe423d9192f93845c0005de2ba9c026d24b38fcfd5f55"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_global/D_MS2_seed42/config.yaml",
+     "config_sha256": "5fbe5c53977da5dcdf5f270090da9611dbbc8b575c9f7474072ef4f1eae9c678",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_global"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    },
+    {
+     "split": "D_Qb",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4354,
+      "val_spearman_pooled": 0.4741,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_global/D_Qb_seed42/best.pt",
+       "sha256": "8900b5a0ec7a0215057fa2c159b22d9d249bb728e7aa88a116827b4d7c361f78"
+      }
+     ],
+     "config_path": "MODEL/GNN/protein_agnostic_cd/agnostic_rg_global/D_Qb_seed42/config.yaml",
+     "config_sha256": "ca080af432bcc3cad673cffd78ad07ef40d1bb08afc2fd031fe1229eef782142",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "none",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "scalars": true
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg_global"
+      },
+      "per_protein": false,
+      "feat": null
+     }
+    }
+   ],
+   "seeds_by_split": {
+    "C_PP7": [
+     42
+    ],
+    "C_MS2": [
+     42
+    ],
+    "C_Qb": [
+     42
+    ],
+    "D_PP7": [
+     42
+    ],
+    "D_MS2": [
+     42
+    ],
+    "D_Qb": [
+     42
+    ]
+   }
+  },
+  "gnn_hybrid_omni": {
+   "label": "GNN + frozen OMNI features (gated)",
+   "role": "hybrid",
+   "kind": "gnn",
+   "architecture": "GNN + frozen OMNI features (gated)",
+   "experiment_id": "GNN_hybrid_omni_omni_b10_gated",
+   "protocols_valid": "B only",
+   "input_features": "nucleotide graph (A/C/G/U node ids, position embedding, backbone edges, base-pair edges from supplied dot-bracket), protein-id embedding, row scalars if scalars=True (mfe, 3 WT distances, own-WT distance; standardised on train rows)",
+   "target_transformation": {
+    "z": "global z-score from train rows",
+    "rg": "per-protein rank-gauss from train rows only; inverse by per-protein train quantiles",
+    "rg_unseen_pooled": "per-protein rank-gauss on training proteins; pooled train quantiles for a protein without train rows",
+    "rg_global": "single pooled rank-gauss over all train rows"
+   },
+   "hyperparameters": "see per-run hyperparameters",
+   "runs": [
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.4198,
+      "val_spearman_pooled": 0.496,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/OMNI/hybrid_gnn/omni_b10_gated/B_seed42/best.pt",
+       "sha256": "33fd9c888714907f0d8fdae0960063ed4f869086b1bfd37bed2f9be294219dd1"
+      }
+     ],
+     "config_path": "MODEL/OMNI/hybrid_gnn/omni_b10_gated/B_seed42/config.yaml",
+     "config_sha256": "cdba0187c05e2930084eea52f39fee1d4df9afbec5433cafb1a5a64efb0b74ad",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "hybrid": "gated",
+       "feat_dim": 9216
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": "omni_b10"
+     }
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.4114,
+      "val_spearman_pooled": 0.4965,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/OMNI/hybrid_gnn/omni_b10_gated/B_seed123/best.pt",
+       "sha256": "0db0b3d4cb644e566b6b87303f64458fc603c7542d3d663de3cfa7c97528f1b6"
+      }
+     ],
+     "config_path": "MODEL/OMNI/hybrid_gnn/omni_b10_gated/B_seed123/config.yaml",
+     "config_sha256": "ab690b5a3e7385298e6e923af51e35addee58f92d972bcfe4973ae657424815e",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "hybrid": "gated",
+       "feat_dim": 9216
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": "omni_b10"
+     }
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.3973,
+      "val_spearman_pooled": 0.4809,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/OMNI/hybrid_gnn/omni_b10_gated/B_seed2026/best.pt",
+       "sha256": "01f309bad6ff0116ae2aa00fc476c831a1e2509f5790cf071c3acd43291b0fc2"
+      }
+     ],
+     "config_path": "MODEL/OMNI/hybrid_gnn/omni_b10_gated/B_seed2026/config.yaml",
+     "config_sha256": "dcc039ade0783f7d3d9eb3191e8e10572778309a2821243cc34844e379f3336d",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "hybrid": "gated",
+       "feat_dim": 9216
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": "omni_b10"
+     }
+    }
+   ],
+   "seeds_by_split": {
+    "B": [
+     42,
+     123,
+     2026
+    ]
+   }
+  },
+  "gnn_hybrid_coral": {
+   "label": "GNN + frozen CORAL features (gated)",
+   "role": "hybrid",
+   "kind": "gnn",
+   "architecture": "GNN + frozen CORAL features (gated)",
+   "experiment_id": "GNN_hybrid_coral_coral_s1_gated",
+   "protocols_valid": "B only",
+   "input_features": "nucleotide graph (A/C/G/U node ids, position embedding, backbone edges, base-pair edges from supplied dot-bracket), protein-id embedding, row scalars if scalars=True (mfe, 3 WT distances, own-WT distance; standardised on train rows)",
+   "target_transformation": {
+    "z": "global z-score from train rows",
+    "rg": "per-protein rank-gauss from train rows only; inverse by per-protein train quantiles",
+    "rg_unseen_pooled": "per-protein rank-gauss on training proteins; pooled train quantiles for a protein without train rows",
+    "rg_global": "single pooled rank-gauss over all train rows"
+   },
+   "hyperparameters": "see per-run hyperparameters",
+   "runs": [
+    {
+     "split": "B",
+     "seed": 42,
+     "registry_reference": {
+      "val_macro_spearman": 0.3508,
+      "val_spearman_pooled": 0.4005,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/CORAL/hybrid_gnn/coral_s1_gated/B_seed42/best.pt",
+       "sha256": "422b0a3f998b3c35c8b3cc0cbe2403dd60e999e62d0340ebcdce0accb0ca7112"
+      }
+     ],
+     "config_path": "MODEL/CORAL/hybrid_gnn/coral_s1_gated/B_seed42/config.yaml",
+     "config_sha256": "938900a122f2062d74877c86fe5a18ded96401c9e6271b860037280e352face7",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "hybrid": "gated",
+       "feat_dim": 3072
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": "coral_s1"
+     }
+    },
+    {
+     "split": "B",
+     "seed": 123,
+     "registry_reference": {
+      "val_macro_spearman": 0.359,
+      "val_spearman_pooled": 0.4369,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/CORAL/hybrid_gnn/coral_s1_gated/B_seed123/best.pt",
+       "sha256": "0fc20af02c3bd994b72ee7925ae24efa491498c0e18f1d9c9c187680b5b34a06"
+      }
+     ],
+     "config_path": "MODEL/CORAL/hybrid_gnn/coral_s1_gated/B_seed123/config.yaml",
+     "config_sha256": "e4fa6176eb596af4246649e9964af282f7d98d7a67773ab5301f5b6eec9d96ea",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "hybrid": "gated",
+       "feat_dim": 3072
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": "coral_s1"
+     }
+    },
+    {
+     "split": "B",
+     "seed": 2026,
+     "registry_reference": {
+      "val_macro_spearman": 0.333,
+      "val_spearman_pooled": 0.413,
+      "source": "experiment_registry.csv"
+     },
+     "mode": "checkpoint",
+     "checkpoints": [
+      {
+       "path": "MODEL/CORAL/hybrid_gnn/coral_s1_gated/B_seed2026/best.pt",
+       "sha256": "121e29feced9a640551bbb20c8710bf7c533040006eba46dbdb3c97d5d515dd7"
+      }
+     ],
+     "config_path": "MODEL/CORAL/hybrid_gnn/coral_s1_gated/B_seed2026/config.yaml",
+     "config_sha256": "e6ad7bc4690c4db009c8d9898b29df0018f9bfa555da3385b72c3e991a543ad1",
+     "hyperparameters": {
+      "model": {
+       "arch": "rel",
+       "edges": "bbbp",
+       "pool": "mean",
+       "cond": "id",
+       "cond_where": "head",
+       "hidden": 128,
+       "layers": 4,
+       "dropout": 0.2,
+       "head_hidden": 256,
+       "hybrid": "gated",
+       "feat_dim": 3072
+      },
+      "train": {
+       "lr": 0.002,
+       "wd": 0.01,
+       "bs": 128,
+       "epochs": 60,
+       "patience": 12,
+       "loss": "huber",
+       "delta": 1.0,
+       "select": "macro",
+       "target": "rg"
+      },
+      "per_protein": false,
+      "feat": "coral_s1"
+     }
+    }
+   ],
+   "seeds_by_split": {
+    "B": [
+     42,
+     123,
+     2026
+    ]
+   }
+  }
+ },
+ "ensembles": {
+  "gnn_ensemble_4arch_x3seed": {
+   "label": "LOCKED GNN ensemble: 4 architectures x 3 seeds, equal-weight mean",
+   "role": "locked_ensemble",
+   "splits": [
+    "B"
+   ],
+   "members": [
+    "gnn_sage_big_rg_scal:seed42",
+    "gnn_sage_big_rg_scal:seed123",
+    "gnn_sage_big_rg_scal:seed2026",
+    "gnn_gat_big_rg_scal:seed42",
+    "gnn_gat_big_rg_scal:seed123",
+    "gnn_gat_big_rg_scal:seed2026",
+    "gnn_gine_big_rg_scal:seed42",
+    "gnn_gine_big_rg_scal:seed123",
+    "gnn_gine_big_rg_scal:seed2026",
+    "gnn_rel_big_rg_scal:seed42",
+    "gnn_rel_big_rg_scal:seed123",
+    "gnn_rel_big_rg_scal:seed2026"
+   ],
+   "weights": "equal weights (1/n_members), arithmetic mean of members' rscore-scale predictions; no validation-fitted weights; members and architecture set selected on B validation (audit m4)",
+   "available_splits_note": "4-architecture ensemble exists only on B because gat/gine/rel big_rg_scal checkpoints exist only on B; A and E have the sage recipe only"
+  },
+  "gnn_sage_3seed_ensemble": {
+   "label": "sage_big_rg_scal 3-seed mean",
+   "role": "seed_ensemble",
+   "splits": [
+    "A",
+    "B",
+    "E"
+   ],
+   "members": [
+    "gnn_sage_big_rg_scal:seed42",
+    "gnn_sage_big_rg_scal:seed123",
+    "gnn_sage_big_rg_scal:seed2026"
+   ],
+   "weights": "equal weights (1/n_members), arithmetic mean of members' rscore-scale predictions; no validation-fitted weights; members and architecture set selected on B validation (audit m4)",
+   "available_splits_note": "4-architecture ensemble exists only on B because gat/gine/rel big_rg_scal checkpoints exist only on B; A and E have the sage recipe only"
+  }
+ },
+ "code": {
+  "build_manifest.py": "bb7e34147c28d07f49ae6f0582627f1b0eeda7e7b5cb9c8cf23c5ee7a910f48a",
+  "final_lib.py": "e1f80b54b2e5f06e65576a1de6f57f50fc4d4e95e5b83f1ed6228df9b76db2d0",
+  "final_specs.py": "dfae5c072095c888fcd71800dc6eab33c0d8870d76438e2f8136aa4c3f247cb0",
+  "run_classical.py": "06b30fe9dbeb3ca3bc127a009c8d74bd0dfa1c232df084c7966814db2a7917b7",
+  "run_coral.py": "d982c42dbdfbe2ed04a7c2fa033b785729ffe012ff4f3404b05f4ac90506dcd9",
+  "run_gnn_family.py": "222ec30ded290db16a1995021385a8a539aed0f2805df9bdc806bae5f8b28fe9",
+  "run_omni.py": "f405bc8371c6328e19cb01a93eb1d2fa71ddcea6613f945e3c3919614f738edc",
+  "run_tl.py": "c9ebdd4b917f14e0d2ab78ca9941ba047fd7d14dbd057fd9cf3734caff87b434"
+ }
+}

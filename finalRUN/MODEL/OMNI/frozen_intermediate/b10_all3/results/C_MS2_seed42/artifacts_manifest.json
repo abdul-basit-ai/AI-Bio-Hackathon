@@ -1,0 +1,21 @@
+{
+ "exp_id": "OMNI_B2_b10_first-prot-rna",
+ "split": "C_MS2",
+ "seed": 42,
+ "files": [
+  "metrics.json",
+  "predictions_val.csv",
+  "training_log.csv"
+ ],
+ "s3_prefix": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_B2_b10_first-prot-rna/C_MS2_seed42",
+ "local": "frozen_intermediate/b10_all3/results/C_MS2_seed42",
+ "split_fingerprint": {
+  "manifest": "C_lopo_MS2.csv",
+  "sha256": "334eb991c50339c97def27423811434a945f156f3d2e3d2100965e9549f0147f",
+  "version": "v1"
+ },
+ "archive": {
+  "ok": true,
+  "uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_B2_b10_first-prot-rna/C_MS2_seed42"
+ }
+}

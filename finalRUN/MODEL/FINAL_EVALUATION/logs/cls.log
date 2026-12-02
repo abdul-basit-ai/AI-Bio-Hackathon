@@ -1,0 +1,42 @@
+ridge_baseline B 42 val_macro 0.3664 registry 0.3664
+ridge_baseline A 42 val_macro 0.3577 registry 0.3577
+ridge_baseline E 42 val_macro 0.2829 registry 0.2829
+ridge_baseline C_PP7 42 val_macro 0.3682 registry 0.3682
+ridge_baseline C_MS2 42 val_macro 0.3708 registry 0.3708
+ridge_baseline C_Qb 42 val_macro 0.337 registry 0.337
+ridge_baseline D_PP7 42 val_macro 0.3704 registry 0.3704
+ridge_baseline D_MS2 42 val_macro 0.3747 registry 0.3747
+ridge_baseline D_Qb 42 val_macro 0.3449 registry 0.3449
+extra_trees_rankgauss A 42 val_macro 0.4417 registry None
+extra_trees_rankgauss A 123 val_macro 0.4403 registry None
+extra_trees_rankgauss A 2026 val_macro 0.4457 registry None
+extra_trees_rankgauss B 42 val_macro 0.4039 registry 0.403934546792553
+extra_trees_rankgauss B 123 val_macro 0.4015 registry None
+extra_trees_rankgauss B 2026 val_macro 0.3999 registry None
+extra_trees_rankgauss E 42 val_macro 0.3089 registry None
+extra_trees_rankgauss E 123 val_macro 0.2978 registry None
+extra_trees_rankgauss E 2026 val_macro 0.3064 registry None
+extra_trees_agnostic_z C_PP7 42 val_macro 0.3678 registry 0.3678
+extra_trees_agnostic_z C_PP7 123 val_macro 0.3713 registry None
+extra_trees_agnostic_z C_PP7 2026 val_macro 0.3693 registry None
+extra_trees_agnostic_z C_MS2 42 val_macro 0.4204 registry 0.4204
+extra_trees_agnostic_z C_MS2 123 val_macro 0.4196 registry None
+extra_trees_agnostic_z C_MS2 2026 val_macro 0.4186 registry None
+extra_trees_agnostic_z C_Qb 42 val_macro 0.3792 registry 0.3792
+extra_trees_agnostic_z C_Qb 123 val_macro 0.3836 registry None
+extra_trees_agnostic_z C_Qb 2026 val_macro 0.3845 registry None
+extra_trees_agnostic_z D_PP7 42 val_macro 0.3626 registry 0.3626
+extra_trees_agnostic_z D_PP7 123 val_macro 0.3641 registry None
+extra_trees_agnostic_z D_PP7 2026 val_macro 0.3683 registry None
+extra_trees_agnostic_z D_MS2 42 val_macro 0.414 registry 0.414
+extra_trees_agnostic_z D_MS2 123 val_macro 0.4142 registry None
+extra_trees_agnostic_z D_MS2 2026 val_macro 0.4134 registry None
+extra_trees_agnostic_z D_Qb 42 val_macro 0.3841 registry 0.3841
+extra_trees_agnostic_z D_Qb 123 val_macro 0.3853 registry None
+extra_trees_agnostic_z D_Qb 2026 val_macro 0.3876 registry None
+tl_data_only 42 selected extra_trees {'lightgbm': 0.3968, 'extra_trees': 0.4039} registry {'lightgbm': 0.3968, 'extra_trees': 0.4039}
+tl_data_only 123 selected lightgbm {'lightgbm': 0.402, 'extra_trees': 0.4015} registry {'lightgbm': 0.402, 'extra_trees': 0.4015}
+tl_data_only 7 selected extra_trees {'lightgbm': 0.3966, 'extra_trees': 0.4034} registry {'lightgbm': 0.3966, 'extra_trees': 0.4034}
+tl_ext_affinity 42 selected extra_trees {'lightgbm': 0.3892, 'extra_trees': 0.4021} registry {'lightgbm': 0.3892, 'extra_trees': 0.4021}
+tl_ext_affinity 123 selected extra_trees {'lightgbm': 0.3985, 'extra_trees': 0.4025} registry {'lightgbm': 0.3985, 'extra_trees': 0.4025}
+tl_ext_affinity 7 selected lightgbm {'lightgbm': 0.4109, 'extra_trees': 0.401} registry {'lightgbm': 0.4109, 'extra_trees': 0.401}

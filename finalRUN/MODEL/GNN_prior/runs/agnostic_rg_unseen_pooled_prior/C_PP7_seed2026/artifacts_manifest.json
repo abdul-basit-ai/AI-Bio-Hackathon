@@ -1,0 +1,21 @@
+{
+ "exp_id": "GNN_PRIOR_gnn_prior_agnostic_rg_unseen_pooled_prior",
+ "split": "C_PP7",
+ "seed": 2026,
+ "status": "Completed",
+ "split_fingerprint": {
+  "manifest": "C_lopo_PP7.csv",
+  "sha256": "f1014733935765c4bf9305096e1655a2729399f8d3cee0d75d462a2491f3b644",
+  "version": "v1"
+ },
+ "files": [
+  "best.pt",
+  "config.yaml",
+  "predictions_val.csv",
+  "repro.sh",
+  "results/metrics.json",
+  "training_log.csv"
+ ],
+ "s3_uri": null,
+ "archive_ok": null
+}

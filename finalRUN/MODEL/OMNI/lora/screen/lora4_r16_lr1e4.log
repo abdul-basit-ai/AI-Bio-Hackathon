@@ -1,0 +1,14 @@
+tag=lora4_r16_lr1e4 extract_block=12 adapted_blocks=[9, 10, 11, 12] mode=lora trainable_pretrained=2752512 head=2376065 total_enc=392878080
+reference before adaptation: val_spearman 0.1433
+grad check: trainable_pretrained_tensors=32 with_nonzero_grad=16 frozen_with_grad=0 head_grad=1.2575
+step 63 epoch 0.50 train_loss 0.2783 val_spearman 0.1351 eval_secs 11
+step 126 epoch 0.99 train_loss 0.2673 val_spearman 0.2367 eval_secs 9
+step 189 epoch 1.49 train_loss 0.2733 val_spearman 0.1245 eval_secs 6
+step 252 epoch 1.98 train_loss 0.2567 val_spearman 0.2757 eval_secs 11
+step 315 epoch 2.48 train_loss 0.2503 val_spearman 0.3343 eval_secs 9
+step 378 epoch 2.98 train_loss 0.2483 val_spearman 0.2233 eval_secs 11
+step 441 epoch 3.47 train_loss 0.2346 val_spearman 0.2471 eval_secs 6
+step 504 epoch 3.97 train_loss 0.2460 val_spearman 0.2614 eval_secs 16
+step 567 epoch 4.46 train_loss 0.2128 val_spearman 0.3330 eval_secs 9
+weights changed: 32/32 tensors, mean absolute change (L2) 5.940e-01
+done lora4_r16_lr1e4 val_spearman 0.3343 macro 0.2788 secs 681

@@ -1,0 +1,36 @@
+exp: "CORAL_A4_lora_rna4_cross"
+folder: "lora"
+split: "B"
+seed: 42
+cross: ""
+rna_blocks: 0
+prot_blocks: 0
+lora_rna: 4
+lora_prot: 0
+lora_cross: true
+lora_r: 8
+feat: "final"
+n_layers: 2
+lr_pre: 2e-05
+lr_lora: 0.0002
+lr_head: 0.0003
+wd: 0.1
+head_h: 1024
+head_dropout: 0.6
+epochs: 12
+patience: 4
+bs: 64
+max_steps: 0
+loss: "huber"
+hyp: "LoRA r8 on last 4 DNABERT-2 blocks and cross layers, backbone frozen"
+no_archive: false
+trainable_cross_layers: []
+grad_check:
+  n_trainable_params: 5106689
+  n_pretrained_trainable: 909312
+  n_head: 4197377
+  tensors_with_grad: 110
+  tensors_zero_grad: []
+  n_pretrained_tensors_changed: 104
+  n_pretrained_tensors_trainable: 104
+  max_change_frozen_probe: 0.0

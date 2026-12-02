@@ -1,0 +1,22 @@
+group: protein_conditioned
+name: rel_bbbp_dist_node
+family: GNN
+model:
+  arch: rel
+  edges: bbbp
+  pool: mean
+  cond: dist
+  cond_where: node
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+per_protein: false
+hypothesis: ''
+split: A
+seed: 42

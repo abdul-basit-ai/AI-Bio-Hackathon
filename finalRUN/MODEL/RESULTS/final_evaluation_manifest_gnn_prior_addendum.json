@@ -1,0 +1,272 @@
+{
+ "locked": true,
+ "version": "addendum-1",
+ "locked_at_utc": "2026-12-02T12:20:12Z",
+ "extends": {
+  "file": "MODEL/RESULTS/final_evaluation_manifest.json",
+  "sha256": "04e4f41562bb20c6e1d585fe03afad9d752064825bce43aac9d4beb5574d3243",
+  "note": "the original locked manifest is not edited"
+ },
+ "statement": "GNN_prior (v2-prior) was added AFTER the original test evaluation had been observed for the v1 baseline. It is a post-hoc addition with pre-registered, unselected features (all 11, no selection, no tuning, rules in MODEL/GNN_prior/VERSION.md written before any result was seen). This limits how far its test numbers can be called an independent confirmation. Written before any GNN_prior test prediction was produced. No model, transform, hyperparameter, checkpoint or ensemble weight may change in response to test results. Validation was used only for early stopping and a sanity check.",
+ "label": "GNN_prior (v2-prior)",
+ "baseline_label": "sage_big_rg_scal (v1)",
+ "registry_family": "GNN_PRIOR",
+ "exp_ids": {
+  "id_form": "GNN_PRIOR_gnn_prior_sage_big_rg_scal_prior",
+  "agnostic_form": "GNN_PRIOR_gnn_prior_agnostic_rg_unseen_pooled_prior"
+ },
+ "architecture": {
+  "id_form": "dense GraphSAGE (self + mean of neighbours) on the RNA graph (backbone + base-pair edges), hidden 128, 4 residual blocks with LayerNorm and GELU, dropout 0.2, mean pooling, 16-d protein-id embedding after pooling, head MLP 256; row scalars 16 (5 baseline + 11 template)",
+  "agnostic_form": "relational (rel) GNN layers as in the baseline agnostic_rg_unseen_pooled, hidden 128, 4 blocks, dropout 0.2, mean pooling, NO protein-id embedding, head MLP 256; row scalars 16",
+  "head_init": "first head layer drawn as in v1, 11 input columns appended",
+  "splits_id_form": [
+   "A",
+   "B",
+   "E"
+  ],
+  "splits_agnostic_form": [
+   "C_PP7",
+   "C_MS2",
+   "C_Qb",
+   "D_PP7",
+   "D_MS2",
+   "D_Qb"
+  ]
+ },
+ "hyperparameters": {
+  "lr": 0.002,
+  "weight_decay": 0.01,
+  "batch_size": 128,
+  "max_epochs": 60,
+  "patience": 12,
+  "early_stopping_metric": "validation macro Spearman",
+  "loss": "Huber delta 1.0",
+  "scheduler": "OneCycle (pct_start 0.1)",
+  "grad_clip": 1.0
+ },
+ "seeds": [
+  42,
+  123,
+  2026
+ ],
+ "features": {
+  "tmpl_columns": [
+   "tmpl_base_id_w",
+   "tmpl_bb_kept_w",
+   "tmpl_n_sub_base",
+   "tmpl_n_del_base",
+   "tmpl_strong_kept",
+   "tmpl_strong_lost",
+   "tmpl_n_insert",
+   "tmpl_n_changed_span",
+   "tmpl_pair_state_w",
+   "tmpl_transversion_w",
+   "tmpl_len_diff"
+  ],
+  "baseline_scalars": [
+   "mfe",
+   "edit_dist_pp7",
+   "edit_dist_ms2",
+   "edit_dist_qb",
+   "edit_dist_own_wt"
+  ],
+  "source": "MODEL/GNN_prior/data/template_features_aligned.csv (own recomputation of the third-party script, equal to the friend CSV on 25,062 rows, supplies the 25,063rd)",
+  "standardisation_rule": "global z-score over the TRAIN rows of the split (all proteins pooled), per column, (x - mean) / (std + 1e-6); same code line as the 5 scalars; val and test use train statistics; not per protein; no selection of features"
+ },
+ "target_transform": {
+  "id_form": "per-protein rank-gauss from train rows only; predictions mapped back to rscore through train quantiles",
+  "agnostic_form": "rg_unseen_pooled: per-protein rank-gauss on the two training proteins, pooled train quantiles for a protein without train rows (the held-out protein); back-mapping with train-only statistics"
+ },
+ "ensemble": {
+  "definition": "3-seed mean prediction (seeds 42, 123, 2026), equal weights, on the rscore scale; file token 'ens'",
+  "weights": "equal, not fitted"
+ },
+ "metrics": [
+  "macro_per_protein_spearman (primary)",
+  "pooled_spearman",
+  "pearson",
+  "r2",
+  "mae",
+  "rmse",
+  "n_test_measurements",
+  "n_unique_test_rna_sites (unique sequence_id)",
+  "per_protein_metrics",
+  "trainable_parameters"
+ ],
+ "metric_notes": "C and D test contain only the held-out protein: rank metrics within that protein are primary; MAE, RMSE, R2 are calibration-dependent. y_pred on the rscore scale via train-only statistics.",
+ "comparison": {
+  "baseline_predictions": "MODEL/FINAL_EVALUATION/predictions/gnn_sage_big_rg_scal (A,B,E) and gnn_agnostic_rg_unseen_pooled (C,D) (read only)",
+  "tool": "MODEL/STATISTICAL_ANALYSIS/paired_bootstrap.py",
+  "groups": "cluster_id (sequence_id as sensitivity)",
+  "n_boot": 2000,
+  "boot_seed": 0,
+  "verdict_rule": "supported: seed-averaged CI excludes zero and all seed differences have the same sign; suggestive: CI excludes zero, seeds disagree; not supported: CI includes zero",
+  "n_comparison_units_primary": 9
+ },
+ "split_manifest_sha256": {
+  "manifests/B_rna_neighbourhood.csv": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519",
+  "manifests/A_rna_site.csv": "0121411656b259356f4afa2e7f577000e8fb51ba4d18fd1d419522b0bb234cf3",
+  "manifests/D_dual_cold_PP7.csv": "2ec24f3f711ab439569d5dcb370c2341f793cb824139dbf7f482f3a2aa892d9f",
+  "manifests/D_dual_cold_MS2.csv": "4cd4a42344ecf7de9a26af2440e3c2b331a9db27066889f99cf44f61760efe86",
+  "manifests/D_dual_cold_Qb.csv": "11adb10c47ff159eeddd77a930fd33fe3d57c9494c9fe164b0df50a453a816d3",
+  "manifests/C_lopo_PP7.csv": "f1014733935765c4bf9305096e1655a2729399f8d3cee0d75d462a2491f3b644",
+  "manifests/C_lopo_MS2.csv": "334eb991c50339c97def27423811434a945f156f3d2e3d2100965e9549f0147f",
+  "manifests/C_lopo_Qb.csv": "eda1cd7c0ab7f666f82eb9d8957e8ed42a3d99c9ae06c401c564d1c763d494fc",
+  "manifests/E_wt_distance.csv": "3c489dfc30d2bd56654d56dfff3808077017d0c5fc17c135e367e6eda3253f2e"
+ },
+ "interactions_sha256": "966779257b538aef9f8f114bc660fb66cc0e11d96b560702eb4e6aee6e1e9ed7",
+ "checkpoints": {
+  "sage_big_rg_scal_prior/A_seed42": {
+   "path": "MODEL/GNN_prior/runs/sage_big_rg_scal_prior/A_seed42/best.pt",
+   "sha256": "8f704e4ad99ab7e017cd63855b3b240ec9eb956cb15677e7bc00aa5b5829a229"
+  },
+  "sage_big_rg_scal_prior/A_seed123": {
+   "path": "MODEL/GNN_prior/runs/sage_big_rg_scal_prior/A_seed123/best.pt",
+   "sha256": "c3f0515905cd68c19d164137b432e522aaf4758bff1454d2df4fdcd9d426bf74"
+  },
+  "sage_big_rg_scal_prior/A_seed2026": {
+   "path": "MODEL/GNN_prior/runs/sage_big_rg_scal_prior/A_seed2026/best.pt",
+   "sha256": "64572931d82a43f5d9a1c587c4baf6e031368133303d4b9ae316741d2eff80a0"
+  },
+  "sage_big_rg_scal_prior/B_seed42": {
+   "path": "MODEL/GNN_prior/runs/sage_big_rg_scal_prior/B_seed42/best.pt",
+   "sha256": "9a6a8be20c07d4c10150ee63839e21fee280414ddbd28df0846f22d116695a64"
+  },
+  "sage_big_rg_scal_prior/B_seed123": {
+   "path": "MODEL/GNN_prior/runs/sage_big_rg_scal_prior/B_seed123/best.pt",
+   "sha256": "966a372fc140e240f23c63bf6ad9d3e817446c00a0570e59bf4c2dde87902ba8"
+  },
+  "sage_big_rg_scal_prior/B_seed2026": {
+   "path": "MODEL/GNN_prior/runs/sage_big_rg_scal_prior/B_seed2026/best.pt",
+   "sha256": "bbb36c85b26cc846031f3b3e003b0303763d798727d8945237e51793f57d723e"
+  },
+  "sage_big_rg_scal_prior/E_seed42": {
+   "path": "MODEL/GNN_prior/runs/sage_big_rg_scal_prior/E_seed42/best.pt",
+   "sha256": "7d9e27e26552ba664f1ae01acfd6563c5dce46e0db5ebe778ae23f6786d335a0"
+  },
+  "sage_big_rg_scal_prior/E_seed123": {
+   "path": "MODEL/GNN_prior/runs/sage_big_rg_scal_prior/E_seed123/best.pt",
+   "sha256": "f93998bbee8f1450809dc21204f67056112a34f505af520383b9fedbffa56185"
+  },
+  "sage_big_rg_scal_prior/E_seed2026": {
+   "path": "MODEL/GNN_prior/runs/sage_big_rg_scal_prior/E_seed2026/best.pt",
+   "sha256": "03bb00c5d73dc517988566caccddc1755330ebe2a8822e2def792e2ea75f075a"
+  },
+  "agnostic_rg_unseen_pooled_prior/C_PP7_seed42": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/C_PP7_seed42/best.pt",
+   "sha256": "bd654b057e75acaeeffa3ba7ba4cb50d15264d4a590738289d75ee00515efff1"
+  },
+  "agnostic_rg_unseen_pooled_prior/C_PP7_seed123": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/C_PP7_seed123/best.pt",
+   "sha256": "14154cb441580e968c325d9b7e04cfde5274bc8c6b7bae612dcb6be3c4848dda"
+  },
+  "agnostic_rg_unseen_pooled_prior/C_PP7_seed2026": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/C_PP7_seed2026/best.pt",
+   "sha256": "f25a82e7e28f97c0dd05cf5a21b284c8af78e6ffd13faae16b40249c6c6f04de"
+  },
+  "agnostic_rg_unseen_pooled_prior/C_MS2_seed42": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/C_MS2_seed42/best.pt",
+   "sha256": "b4ea912c6a3f28f5b28c766d31087d6f583b2f4aec76ecbd19d0daffbf6c0311"
+  },
+  "agnostic_rg_unseen_pooled_prior/C_MS2_seed123": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/C_MS2_seed123/best.pt",
+   "sha256": "fb8193e44d82b1c241b0f5e37d3b0df68c82f66d973e1da75a6cb8b7d1149234"
+  },
+  "agnostic_rg_unseen_pooled_prior/C_MS2_seed2026": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/C_MS2_seed2026/best.pt",
+   "sha256": "e153706d66abce194abd0cb46b87b8a28af6d741f6e3f169a58e68b50d1aae8f"
+  },
+  "agnostic_rg_unseen_pooled_prior/C_Qb_seed42": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/C_Qb_seed42/best.pt",
+   "sha256": "cc43df31ce8af91fa0dd5268dda13166018360b712b59bbfd9e179ea174cc76d"
+  },
+  "agnostic_rg_unseen_pooled_prior/C_Qb_seed123": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/C_Qb_seed123/best.pt",
+   "sha256": "d1d73974ac8676018d3c772c759d35d732ed517b28d805b04e943f85b8af309a"
+  },
+  "agnostic_rg_unseen_pooled_prior/C_Qb_seed2026": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/C_Qb_seed2026/best.pt",
+   "sha256": "941000d69d23bbf7bf8e8a9a8468a9128754e823d9ce45ce9e7275ceba3e92e5"
+  },
+  "agnostic_rg_unseen_pooled_prior/D_PP7_seed42": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/D_PP7_seed42/best.pt",
+   "sha256": "b67d1eac856475c5bd89eaa26aab353dbbad1fcdda6198f621782c76f8e22572"
+  },
+  "agnostic_rg_unseen_pooled_prior/D_PP7_seed123": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/D_PP7_seed123/best.pt",
+   "sha256": "7eb236fcd654ab64c280fbe80577d7d6939fdf08e57a625e60a498880c57fcdd"
+  },
+  "agnostic_rg_unseen_pooled_prior/D_PP7_seed2026": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/D_PP7_seed2026/best.pt",
+   "sha256": "ce17eaecf29e6eb3e70cdfbb995b8a92c72debaf3adccb9f41c128d52113497c"
+  },
+  "agnostic_rg_unseen_pooled_prior/D_MS2_seed42": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/D_MS2_seed42/best.pt",
+   "sha256": "f183130582dbbdc4156e2f480e58faf985eedae02885af2f0bf329525e7ef7a9"
+  },
+  "agnostic_rg_unseen_pooled_prior/D_MS2_seed123": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/D_MS2_seed123/best.pt",
+   "sha256": "5e0361f96a686388123ecff1758b59720443dfc240f2a71ab1fdf362e6251602"
+  },
+  "agnostic_rg_unseen_pooled_prior/D_MS2_seed2026": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/D_MS2_seed2026/best.pt",
+   "sha256": "7145dd0f1adab3a7271e4afedae44327eb14541e6b6716a94c14f7b32ed13a84"
+  },
+  "agnostic_rg_unseen_pooled_prior/D_Qb_seed42": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/D_Qb_seed42/best.pt",
+   "sha256": "d68ceba1c19697572e4a7c0787472f89445b81997d576d1ffe415b02604a93f7"
+  },
+  "agnostic_rg_unseen_pooled_prior/D_Qb_seed123": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/D_Qb_seed123/best.pt",
+   "sha256": "2ae5c00ac10169994bbe57d0be644ff4807563e77d1f4fd82e3f7caa9450ae0d"
+  },
+  "agnostic_rg_unseen_pooled_prior/D_Qb_seed2026": {
+   "path": "MODEL/GNN_prior/runs/agnostic_rg_unseen_pooled_prior/D_Qb_seed2026/best.pt",
+   "sha256": "8c5102e61fd0b83d7afccdc450a0c9436adab86fbf46e9ef6ed54b0f1cb25224"
+  }
+ },
+ "trainable_params": {
+  "sage_big_rg_scal_prior/A_seed42": 184009,
+  "sage_big_rg_scal_prior/A_seed123": 184009,
+  "sage_big_rg_scal_prior/A_seed2026": 184009,
+  "sage_big_rg_scal_prior/B_seed42": 184009,
+  "sage_big_rg_scal_prior/B_seed123": 184009,
+  "sage_big_rg_scal_prior/B_seed2026": 184009,
+  "sage_big_rg_scal_prior/E_seed42": 184009,
+  "sage_big_rg_scal_prior/E_seed123": 184009,
+  "sage_big_rg_scal_prior/E_seed2026": 184009,
+  "agnostic_rg_unseen_pooled_prior/C_PP7_seed42": 245401,
+  "agnostic_rg_unseen_pooled_prior/C_PP7_seed123": 245401,
+  "agnostic_rg_unseen_pooled_prior/C_PP7_seed2026": 245401,
+  "agnostic_rg_unseen_pooled_prior/C_MS2_seed42": 245401,
+  "agnostic_rg_unseen_pooled_prior/C_MS2_seed123": 245401,
+  "agnostic_rg_unseen_pooled_prior/C_MS2_seed2026": 245401,
+  "agnostic_rg_unseen_pooled_prior/C_Qb_seed42": 245401,
+  "agnostic_rg_unseen_pooled_prior/C_Qb_seed123": 245401,
+  "agnostic_rg_unseen_pooled_prior/C_Qb_seed2026": 245401,
+  "agnostic_rg_unseen_pooled_prior/D_PP7_seed42": 245401,
+  "agnostic_rg_unseen_pooled_prior/D_PP7_seed123": 245401,
+  "agnostic_rg_unseen_pooled_prior/D_PP7_seed2026": 245401,
+  "agnostic_rg_unseen_pooled_prior/D_MS2_seed42": 245401,
+  "agnostic_rg_unseen_pooled_prior/D_MS2_seed123": 245401,
+  "agnostic_rg_unseen_pooled_prior/D_MS2_seed2026": 245401,
+  "agnostic_rg_unseen_pooled_prior/D_Qb_seed42": 245401,
+  "agnostic_rg_unseen_pooled_prior/D_Qb_seed123": 245401,
+  "agnostic_rg_unseen_pooled_prior/D_Qb_seed2026": 245401
+ },
+ "code_sha256": {
+  "core.py": "35eaefdeca9554010e5af16d82850d86e9e3a00e4c6f9471c9480a17c454eccc",
+  "models_gnn.py": "daea1fa5ed223e5797e856e3761a2660446c29e8f8d91e50630ab29f4a0ca05b",
+  "models_hybrid.py": "0df6d40d4bd25f9a6841a2bcfc7d56c7447a7305eb81db643a33c3400e806d24",
+  "configs.py": "638a872edbf1f523176a1acbb6dca3071ad5d861adca0d1d66ae1f56feb5c57b",
+  "sweep.py": "569df1752e4b7c1ac301a5d0b467042dc2e1b8caae249160afa3b407a83c04eb",
+  "export.py": "e225fefbd00e7206b406c4b6051814de8548bd8d6ae6751419bc06d3bedf325b",
+  "predict_split.py": "1e0c7b9d91343de7acf2359faf2046e98ffb48f72a7ce3331874a66d56368694",
+  "compute_metrics.py": "4d5c91f9a413213d41585f97377453bb97db80329ca27ce884b18e8fea319603",
+  "compare_v1.py": "0ca40b501befd35cb5c28bdd43cf76085f91fc04f0d0ce319d0870fa82a82eea",
+  "protein_agnostic_cd/agnostic_cd.py": "fb8976fc0503db134e87ac75da1a10815487816be47a3cd0b375c9cdcbe56806",
+  "protein_agnostic_cd/predict_rows.py": "54013233cd0dbfca13bcb5c1d01a9f6470a1514739164e0f87cfec6b9d5d918f",
+  "data/template_features_aligned.csv": "70bd3074353558eda3f4e487b30ebca2856ffe43d1d6b19f0df29c2446841d79",
+  "VERSION.md": "d7f25aa44e693eb671a5629ccf7981a1440010711e81c759114e6f89f679cb8f"
+ }
+}

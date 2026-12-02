@@ -1,0 +1,24 @@
+B0_baseline_s7 B lightgbm macro=0.3966 pooled=0.4221
+B0_baseline_s7 B extra_trees macro=0.4034 pooled=0.4297
+B0_baseline_s7 B avg macro=0.4087
+{'ok': True, 'uri': 's3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/TRANSFER_LEARNING/B0_baseline_s7/B_seed7', 'missing': [], 'n_remote': 5}
+V1_vienna_s7 B lightgbm macro=0.4020 pooled=0.4262
+V1_vienna_s7 B extra_trees macro=0.4138 pooled=0.4396
+V1_vienna_s7 B avg macro=0.4160
+{'ok': True, 'uri': 's3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/TRANSFER_LEARNING/V1_vienna_s7/B_seed7', 'missing': [], 'n_remote': 5}
+X1_ext_affinity_s7 B lightgbm macro=0.4109 pooled=0.4339
+X1_ext_affinity_s7 B extra_trees macro=0.4010 pooled=0.4257
+X1_ext_affinity_s7 B avg macro=0.4149
+{'ok': True, 'uri': 's3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/TRANSFER_LEARNING/X1_ext_affinity_s7/B_seed7', 'missing': [], 'n_remote': 5}
+B0_baseline_s123 B lightgbm macro=0.4020 pooled=0.4266
+B0_baseline_s123 B extra_trees macro=0.4015 pooled=0.4272
+B0_baseline_s123 B avg macro=0.4101
+{'ok': True, 'uri': 's3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/TRANSFER_LEARNING/B0_baseline_s123/B_seed123', 'missing': [], 'n_remote': 5}
+V1_vienna_s123 B lightgbm macro=0.3957 pooled=0.4258
+V1_vienna_s123 B extra_trees macro=0.4065 pooled=0.4312
+V1_vienna_s123 B avg macro=0.4092
+{'ok': True, 'uri': 's3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/TRANSFER_LEARNING/V1_vienna_s123/B_seed123', 'missing': [], 'n_remote': 5}
+X1_ext_affinity_s123 B lightgbm macro=0.3985 pooled=0.4188
+X1_ext_affinity_s123 B extra_trees macro=0.4025 pooled=0.4285
+X1_ext_affinity_s123 B avg macro=0.4082
+{'ok': True, 'uri': 's3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/TRANSFER_LEARNING/X1_ext_affinity_s123/B_seed123', 'missing': [], 'n_remote': 5}

@@ -1,0 +1,62 @@
+check,pass,detail
+raw sha256 RBPs.csv,True,
+raw sha256 interactions.csv,True,
+manifest sha256 A_rna_site,True,
+manifest sha256 B_rna_neighbourhood,True,
+manifest sha256 C_lopo_MS2,True,
+manifest sha256 C_lopo_PP7,True,
+manifest sha256 C_lopo_Qb,True,
+manifest sha256 D_dual_cold_MS2,True,
+manifest sha256 D_dual_cold_PP7,True,
+manifest sha256 D_dual_cold_Qb,True,
+manifest sha256 E_wt_distance,True,
+A_rna_site: identical sequences never straddle partitions,True,0
+A_rna_site: replicate groups never straddle partitions,True,0
+A_rna_site: sequence-protein pairs never straddle,True,0
+B_rna_neighbourhood: identical sequences never straddle partitions,True,0
+B_rna_neighbourhood: replicate groups never straddle partitions,True,0
+B_rna_neighbourhood: sequence-protein pairs never straddle,True,0
+C_lopo_MS2: identical sequences never straddle partitions (train/val only; train-test overlap is intended in C),True,0
+C_lopo_MS2: replicate groups never straddle partitions,True,0
+C_lopo_MS2: sequence-protein pairs never straddle,True,0
+C_lopo_MS2: held-out protein absent from train/val,True,
+C_lopo_MS2: test = held-out protein only,True,
+C_lopo_MS2: test RNAs also in train (intended),True,0.808 of test rows share RNA with train
+C_lopo_PP7: identical sequences never straddle partitions (train/val only; train-test overlap is intended in C),True,0
+C_lopo_PP7: replicate groups never straddle partitions,True,0
+C_lopo_PP7: sequence-protein pairs never straddle,True,0
+C_lopo_PP7: held-out protein absent from train/val,True,
+C_lopo_PP7: test = held-out protein only,True,
+C_lopo_PP7: test RNAs also in train (intended),True,0.802 of test rows share RNA with train
+C_lopo_Qb: identical sequences never straddle partitions (train/val only; train-test overlap is intended in C),True,0
+C_lopo_Qb: replicate groups never straddle partitions,True,0
+C_lopo_Qb: sequence-protein pairs never straddle,True,0
+C_lopo_Qb: held-out protein absent from train/val,True,
+C_lopo_Qb: test = held-out protein only,True,
+C_lopo_Qb: test RNAs also in train (intended),True,0.804 of test rows share RNA with train
+D_dual_cold_MS2: identical sequences never straddle partitions,True,0
+D_dual_cold_MS2: replicate groups never straddle partitions,True,0
+D_dual_cold_MS2: sequence-protein pairs never straddle,True,0
+D_dual_cold_MS2: held-out protein absent from train/val,True,
+D_dual_cold_MS2: test = held-out protein only,True,
+D_dual_cold_PP7: identical sequences never straddle partitions,True,0
+D_dual_cold_PP7: replicate groups never straddle partitions,True,0
+D_dual_cold_PP7: sequence-protein pairs never straddle,True,0
+D_dual_cold_PP7: held-out protein absent from train/val,True,
+D_dual_cold_PP7: test = held-out protein only,True,
+D_dual_cold_Qb: identical sequences never straddle partitions,True,0
+D_dual_cold_Qb: replicate groups never straddle partitions,True,0
+D_dual_cold_Qb: sequence-protein pairs never straddle,True,0
+D_dual_cold_Qb: held-out protein absent from train/val,True,
+D_dual_cold_Qb: test = held-out protein only,True,
+E_wt_distance: identical sequences never straddle partitions,True,0
+E_wt_distance: replicate groups never straddle partitions,True,0
+E_wt_distance: sequence-protein pairs never straddle,True,0
+B exact Levenshtein min val->train >= 3,True,3
+B exact Levenshtein min test->train >= 3,True,3
+B exact Levenshtein min val->test >= 3,True,3
+independent pure-python Levenshtein agrees with rapidfuzz on 200 closest val-train pairs,True,
+B: no <=1-edit cluster split,True,
+B excluded rows have reasons,True,{'buffer_within_2_edits_of_other_partition': 1974}
+data.train_val returns only train and val row_ids,True,
+every registry prediction file covers exactly the val rows of its split (none in test/train/excluded),True,"631 prediction files checked, 0 deviating"

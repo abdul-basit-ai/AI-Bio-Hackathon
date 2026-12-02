@@ -1,0 +1,40 @@
+{
+ "updated": "2026-12-02 08:23:37",
+ "primary_benchmark": "B",
+ "registry_rows": 654,
+ "by_family": {
+  "CLASSICAL_ML": 72,
+  "CORAL": 74,
+  "DEEP_LEARNING": 81,
+  "ENSEMBLE": 2,
+  "GNN": 264,
+  "INTERPRETABILITY": 4,
+  "OMNI": 146,
+  "TRANSFER_LEARNING": 11
+ },
+ "by_status": {
+  "Completed": 577,
+  "Failed": 2,
+  "Screening only": 71,
+  "Skipped": 4
+ },
+ "agents": {
+  "CORAL": "done",
+  "OMNI": "done",
+  "TRANSFER_LEARNING": "done",
+  "INTERPRETABILITY": "done",
+  "GNN": "done"
+ },
+ "best_B_macro_spearman": {
+  "GNN_row_scalars_rank_gauss": 0.451,
+  "GNN_3seed_ensemble": 0.465,
+  "ridge_stack_all_families": 0.437,
+  "trees_rank_gauss": 0.404,
+  "CNN": 0.393,
+  "Omni_frozen_b10": 0.323,
+  "CORAL_A4": 0.306,
+  "GNN_locked_sage_big_rg_scal": 0.458,
+  "GNN_4arch_ensemble": 0.47
+ },
+ "test_partitions_used": false
+}

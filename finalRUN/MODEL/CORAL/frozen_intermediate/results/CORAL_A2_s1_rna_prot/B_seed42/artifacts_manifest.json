@@ -1,0 +1,16 @@
+{
+  "exp_id": "CORAL_A2_s1_rna_prot",
+  "split": "B",
+  "seed": 42,
+  "command": "python MODEL/CORAL/common/run_frozen.py --exp CORAL_A2_s1_rna_prot --folder frozen_intermediate --spec s1_rna_mean,s1_rna_cls,s1_rna_max,s1_prot_mean --layers_desc after cross layer 1: RNA mean/cls/max, protein mean --hyp Representation after first cross-modal layer",
+  "files": [
+    "README.md",
+    "artifacts_manifest.json",
+    "config.yaml",
+    "metrics.json",
+    "predictions_val.csv",
+    "training_log.csv"
+  ],
+  "s3_uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/CORAL/CORAL_A2_s1_rna_prot/B_seed42",
+  "archive_status": "Archived to S3"
+}

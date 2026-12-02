@@ -1,0 +1,21 @@
+{
+ "exp_id": "GNN_protein_conditioned_rel_bbbp_id_head_big_rankgauss",
+ "split": "D_PP7",
+ "seed": 2026,
+ "status": "Completed",
+ "split_fingerprint": {
+  "manifest": "D_dual_cold_PP7.csv",
+  "sha256": "2ec24f3f711ab439569d5dcb370c2341f793cb824139dbf7f482f3a2aa892d9f",
+  "version": "v1"
+ },
+ "files": [
+  "best.pt",
+  "config.yaml",
+  "predictions_val.csv",
+  "repro.sh",
+  "results/metrics.json",
+  "training_log.csv"
+ ],
+ "s3_uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss/D_PP7_seed2026",
+ "archive_ok": true
+}

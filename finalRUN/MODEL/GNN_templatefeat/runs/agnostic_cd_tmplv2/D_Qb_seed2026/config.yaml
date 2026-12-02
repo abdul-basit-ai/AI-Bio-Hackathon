@@ -1,0 +1,32 @@
+group: templatefeat
+name: agnostic_cd_tmplv2
+family: GNN_TEMPLATE
+model:
+  arch: rel
+  edges: bbbp
+  pool: mean
+  cond: none
+  cond_where: head
+  hidden: 128
+  layers: 4
+  dropout: 0.2
+  head_hidden: 256
+  scalars: true
+  tmpl: true
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+  target: rg_unseen_pooled
+per_protein: false
+hypothesis: agnostic_scal_tmpl (v2); template features 11 label-free crystal-template
+  features
+version: v2
+feature_mode: tmpl
+split: D_Qb
+seed: 2026

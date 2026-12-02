@@ -1,0 +1,11 @@
+experiment: B3_shallow_adaptation
+extract_block: 12
+adapted_blocks: [12]
+adapt_mode: full fine-tuning of one transformer block (94.4M parameters, fp32 master weights, bf16 autocast)
+frozen_upstream: blocks 1-11 (hidden state after block 11 read from cache/hid_b11.npy because producing parameters are frozen; equivalence with full recompute verified, identical reference val spearman 0.3366)
+recomputed_each_step: adapted block 12 and pooling
+head: dropout -> Linear(9216,256) -> GELU -> dropout -> Linear(256,64) -> GELU -> dropout -> Linear(64,1), cold start, lr 3e-4
+pretrained_lr: 1e-6
+control: same pipeline with pretrained lr 0 (cold_ctrl_lr0)
+loss: huber, batch 128, up to 10-14 epochs, eval every half epoch, patience 4-6 evals
+seeds: [42, 123]

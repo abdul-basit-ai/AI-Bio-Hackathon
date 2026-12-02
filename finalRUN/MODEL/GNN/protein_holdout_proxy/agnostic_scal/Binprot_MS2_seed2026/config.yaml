@@ -1,0 +1,28 @@
+group: protein_holdout_proxy
+name: agnostic_scal
+family: GNN
+model:
+  arch: rel
+  edges: bbbp
+  pool: mean
+  cond: none
+  cond_where: head
+  hidden: 128
+  layers: 4
+  dropout: 0.2
+  head_hidden: 256
+  scalars: true
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+  target: rg
+per_protein: false
+hypothesis: ''
+split: Binprot_MS2
+seed: 2026

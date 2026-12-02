@@ -1,0 +1,21 @@
+{
+ "exp_id": "GNN_ensemble_diversity_sage_big_rg_scal",
+ "split": "E",
+ "seed": 2026,
+ "status": "Completed",
+ "split_fingerprint": {
+  "manifest": "E_wt_distance.csv",
+  "sha256": "3c489dfc30d2bd56654d56dfff3808077017d0c5fc17c135e367e6eda3253f2e",
+  "version": "v1"
+ },
+ "files": [
+  "best.pt",
+  "config.yaml",
+  "predictions_val.csv",
+  "repro.sh",
+  "results/metrics.json",
+  "training_log.csv"
+ ],
+ "s3_uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/GNN/ensemble_diversity/sage_big_rg_scal/E_seed2026",
+ "archive_ok": true
+}

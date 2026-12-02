@@ -1,0 +1,11 @@
+OMNI_B1_fin_first B 42 0.3366 0.2793
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_B1_fin_first/B_seed42
+OMNI_B1_fin_first-rna B 42 0.3454 0.2775
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_B1_fin_first-rna/B_seed42
+OMNI_B2_b10_first-prot-rna B 42 0.3734 0.3098
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_B2_b10_first-prot-rna/B_seed42
+OMNI_B2_b22_first-prot-rna B 42 0.3778 0.3027
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_B2_b22_first-prot-rna/B_seed42
+OMNI_B2_concat_b4_b10 B 42 0.382 0.3061
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_B2_concat_b4_b10/B_seed42
+common/run_official_b.sh: line 11: 119772 Killed                  $F --folder frozen_intermediate/wsum_spread --exp_id OMNI_B2_wsum_spread --layers b4 b8 b12 b16 b20 --parts first prot rna --cfg '{"wsum":true}' --hyp "B2 learnable softmax-weighted combination of blocks 4,8,12,16,20"

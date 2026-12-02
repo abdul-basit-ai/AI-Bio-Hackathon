@@ -1,0 +1,7 @@
+partition,exclusion_reason,n
+excluded,dev_protein_on_test_neighbourhood,2333
+excluded,heldout_protein_on_dev_neighbourhood,6265
+excluded,split_B_buffer,1974
+test,,1101
+train,,11002
+val,,2388

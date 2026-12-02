@@ -1,0 +1,15 @@
+- {id: C1_rankgauss_vs_z_rel_big, a: gnn_rel_big_rg, b: gnn_rel_big_z, desc: "A=per-protein rank-gauss, B=global-z; same rel big id-head GNN, Huber, seeds 42/123/2026"}
+- {id: C2_gnn_vs_cnn, a: gnn_sage_big_rg_scal, b: cnn_ss_id_rg_scal, desc: "A=locked sage GNN, B=CNN with structure; both rank-gauss with row scalars and protein-id, seeds 42/123/2026"}
+- {id: C3a_gnn_vs_extratrees_rg, a: gnn_sage_big_rg_scal, b: et_rg, desc: "A=locked GNN, B=ExtraTrees rank-gauss (re-run, seeds 42/123/2026)"}
+- {id: C3b_gnn_vs_lightgbm_rg, a: gnn_sage_big_rg_scal, b: lgbm_rg, desc: "A=locked GNN, B=LightGBM rank-gauss (re-run, seeds 42/123/2026)"}
+- {id: C3c_gnn_vs_extratrees_z_seed42, a: gnn_sage_big_rg_scal, b: et_z_seed42, desc: "A=locked GNN, B=registry ExtraTrees z-target seed 42 only (target not matched)"}
+- {id: C4a_bbbp_vs_bb_rel_big_z, a: gnn_rel_big_z, b: gnn_rel_big_bb_z, desc: "A=backbone+base-pair, B=backbone-only; rel big id-head z-target, independently trained, seeds 42/123/2026"}
+- {id: C4b_bbbp_vs_bb_rel_mean_z, a: gnn_rel_bbbp_mean_z, b: gnn_rel_bb_mean_z, desc: "A=backbone+base-pair, B=backbone-only; rel id both z-target"}
+- {id: C4c_bbbp_vs_bb_sage_mean_z, a: gnn_sage_bbbp_mean_z, b: gnn_sage_bb_mean_z, desc: "A=backbone+base-pair, B=backbone-only; sage id both z-target"}
+- {id: C5a_gnn_coral_concat_vs_gnn, a: gnn_rel_big_rg_coral_concat, b: gnn_rel_big_rg, desc: "A=GNN+frozen CORAL s1 concat, B=rel big rank-gauss GNN"}
+- {id: C5b_gnn_coral_gated_vs_gnn, a: gnn_rel_big_rg_coral_gated, b: gnn_rel_big_rg, desc: "A=GNN+frozen CORAL s1 gated, B=rel big rank-gauss GNN"}
+- {id: C6a_gnn_omni_concat_vs_gnn, a: gnn_rel_big_rg_omni_concat, b: gnn_rel_big_rg, desc: "A=GNN+frozen Omni block10 concat, B=rel big rank-gauss GNN"}
+- {id: C6b_gnn_omni_gated_vs_gnn, a: gnn_rel_big_rg_omni_gated, b: gnn_rel_big_rg, desc: "A=GNN+frozen Omni block10 gated, B=rel big rank-gauss GNN"}
+- {id: C7a_ext_affinity_vs_data_only, a: tl_ext_affinity, b: tl_data_only, rank_only: true, desc: "A=trees+external MS2 affinity feature, B=trees data only; seeds 42/123/7; rank-average predictions so only Spearman metrics are valid"}
+- {id: C7b_vienna_vs_data_only, a: tl_vienna, b: tl_data_only, rank_only: true, desc: "A=trees+ViennaRNA features, B=trees data only; seeds 42/123/7"}
+- {id: C8_gnn_ensemble_vs_single, a: gnn_sage_big_rg_scal, b: gnn_sage_big_rg_scal, a_mode: mean, desc: "A=mean of the three seeds, B=each single seed; locked sage GNN"}

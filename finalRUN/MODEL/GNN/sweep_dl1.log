@@ -1,0 +1,12 @@
+cnn cnn_onehot_id B 42 0.3837 0.3492
+cnn cnn_plain_id B 42 0.3619 0.3499
+cnn cnn_onehot_agnostic B 42 0.3376 0.3361
+cnn_ss cnn_ss_id B 42 0.4358 0.3899
+cnn_ss cnn_ss_agnostic B 42 0.3674 0.3677
+cnn_ss cnn_ss_idhead B 42 0.3828 0.3809
+transformer tf_seq_id B 42 0.4375 0.3716
+transformer tf_ss_id B 42 0.4275 0.3702
+gru gru_ss_id B 42 0.3791 0.3376
+multitask cnn_ss_multihead B 42 0.3738 0.3704
+multitask cnn_ss_separate B 42 0.4139 0.3779
+multitask cnn_onehot_separate B 42 0.359 0.3411

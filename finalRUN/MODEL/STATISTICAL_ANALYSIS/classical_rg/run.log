@@ -1,0 +1,6 @@
+extra_trees 42 0.4039 0.4726
+extra_trees 123 0.4015 0.4728
+extra_trees 2026 0.3999 0.4709
+lightgbm 42 0.3968 0.4709
+lightgbm 123 0.402 0.472
+lightgbm 2026 0.3965 0.4705

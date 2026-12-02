@@ -1,0 +1,147 @@
+cnn_ss_separate_rankgauss A 42 checkpoint val_macro 0.4104 registry 0.4104 dev 0.0
+cnn_ss_separate_rankgauss A 123 retrain val_macro 0.415
+cnn_ss_separate_rankgauss A 2026 retrain val_macro 0.4219
+cnn_ss_separate_rankgauss B 42 checkpoint val_macro 0.3878 registry 0.3878 dev -0.0
+cnn_ss_separate_rankgauss B 123 checkpoint val_macro 0.3907 registry 0.3907 dev -0.0
+cnn_ss_separate_rankgauss B 2026 checkpoint val_macro 0.3981 registry 0.3981 dev -0.0
+cnn_ss_separate_rankgauss E 42 checkpoint val_macro 0.3257 registry 0.3257 dev -0.0
+cnn_ss_separate_rankgauss E 123 retrain val_macro 0.3128
+cnn_ss_separate_rankgauss E 2026 retrain val_macro 0.3248
+cnn_ss_agnostic C_PP7 42 checkpoint val_macro 0.3743 registry 0.3743 dev -0.0
+cnn_ss_agnostic C_PP7 123 retrain val_macro 0.3623
+cnn_ss_agnostic C_PP7 2026 retrain val_macro 0.36
+cnn_ss_agnostic C_MS2 42 checkpoint val_macro 0.369 registry 0.369 dev 0.0
+cnn_ss_agnostic C_MS2 123 retrain val_macro 0.3649
+cnn_ss_agnostic C_MS2 2026 retrain val_macro 0.3759
+cnn_ss_agnostic C_Qb 42 checkpoint val_macro 0.3604 registry 0.3604 dev 0.0
+cnn_ss_agnostic C_Qb 123 retrain val_macro 0.3724
+cnn_ss_agnostic C_Qb 2026 retrain val_macro 0.3808
+cnn_ss_agnostic D_PP7 42 checkpoint val_macro 0.3638 registry 0.3638 dev 0.0
+cnn_ss_agnostic D_PP7 123 retrain val_macro 0.3615
+cnn_ss_agnostic D_PP7 2026 retrain val_macro 0.3529
+cnn_ss_agnostic D_MS2 42 checkpoint val_macro 0.3723 registry 0.3723 dev 0.0
+cnn_ss_agnostic D_MS2 123 retrain val_macro 0.3712
+cnn_ss_agnostic D_MS2 2026 retrain val_macro 0.3678
+cnn_ss_agnostic D_Qb 42 checkpoint val_macro 0.3635 registry 0.3635 dev -0.0
+cnn_ss_agnostic D_Qb 123 retrain val_macro 0.3736
+cnn_ss_agnostic D_Qb 2026 retrain val_macro 0.3573
+gnn_backbone_only_rel_mean A 42 retrain val_macro 0.4049
+gnn_backbone_only_rel_mean A 123 retrain val_macro 0.409
+gnn_backbone_only_rel_mean A 2026 retrain val_macro 0.4054
+gnn_backbone_only_rel_mean B 42 checkpoint val_macro 0.4011 registry 0.4011 dev 0.0
+gnn_backbone_only_rel_mean B 123 checkpoint val_macro 0.374 registry 0.374 dev -0.0
+gnn_backbone_only_rel_mean B 2026 checkpoint val_macro 0.3768 registry 0.3768 dev -0.0
+gnn_backbone_only_rel_mean E 42 retrain val_macro 0.3263
+gnn_backbone_only_rel_mean E 123 retrain val_macro 0.3474
+gnn_backbone_only_rel_mean E 2026 retrain val_macro 0.3494
+gnn_backbone_basepair_rel_mean A 42 retrain val_macro 0.4086
+gnn_backbone_basepair_rel_mean A 123 retrain val_macro 0.4188
+gnn_backbone_basepair_rel_mean A 2026 retrain val_macro 0.4201
+gnn_backbone_basepair_rel_mean B 42 checkpoint val_macro 0.3938 registry 0.3938 dev 0.0
+gnn_backbone_basepair_rel_mean B 123 checkpoint val_macro 0.3785 registry 0.3785 dev -0.0
+gnn_backbone_basepair_rel_mean B 2026 checkpoint val_macro 0.3891 registry 0.3891 dev -0.0
+gnn_backbone_basepair_rel_mean E 42 retrain val_macro 0.3139
+gnn_backbone_basepair_rel_mean E 123 retrain val_macro 0.3236
+gnn_backbone_basepair_rel_mean E 2026 retrain val_macro 0.3331
+gnn_rel_big_z A 42 checkpoint val_macro 0.434 registry 0.434 dev -0.0
+gnn_rel_big_z A 123 retrain val_macro 0.4502
+gnn_rel_big_z A 2026 retrain val_macro 0.43
+gnn_rel_big_z B 42 checkpoint val_macro 0.3963 registry 0.3963 dev -0.0
+gnn_rel_big_z B 123 checkpoint val_macro 0.392 registry 0.392 dev 0.0
+gnn_rel_big_z B 2026 checkpoint val_macro 0.4043 registry 0.4043 dev 0.0
+gnn_rel_big_z E 42 checkpoint val_macro 0.3392 registry 0.3392 dev 0.0
+gnn_rel_big_z E 123 retrain val_macro 0.341
+gnn_rel_big_z E 2026 retrain val_macro 0.3309
+gnn_rel_big_rankgauss A 42 checkpoint val_macro 0.4778 registry 0.4778 dev -0.0
+gnn_rel_big_rankgauss A 123 checkpoint val_macro 0.4731 registry 0.4731 dev 0.0
+gnn_rel_big_rankgauss A 2026 checkpoint val_macro 0.4736 registry 0.4736 dev 0.0
+gnn_rel_big_rankgauss B 42 checkpoint val_macro 0.4406 registry 0.4406 dev -0.0
+gnn_rel_big_rankgauss B 123 checkpoint val_macro 0.4491 registry 0.4491 dev 0.0
+gnn_rel_big_rankgauss B 2026 checkpoint val_macro 0.4383 registry 0.4383 dev 0.0
+gnn_rel_big_rankgauss E 42 checkpoint val_macro 0.3523 registry 0.3523 dev 0.0
+gnn_rel_big_rankgauss E 123 checkpoint val_macro 0.3642 registry 0.3642 dev 0.0
+gnn_rel_big_rankgauss E 2026 checkpoint val_macro 0.3424 registry 0.3424 dev -0.0
+gnn_sage_big_rg_scal A 42 checkpoint val_macro 0.4713 registry 0.4713 dev 0.0
+gnn_sage_big_rg_scal A 123 checkpoint val_macro 0.4784 registry 0.4784 dev -0.0
+gnn_sage_big_rg_scal A 2026 checkpoint val_macro 0.4704 registry 0.4704 dev 0.0
+gnn_sage_big_rg_scal B 42 checkpoint val_macro 0.458 registry 0.458 dev -0.0
+gnn_sage_big_rg_scal B 123 checkpoint val_macro 0.461 registry 0.461 dev -0.0
+gnn_sage_big_rg_scal B 2026 checkpoint val_macro 0.4553 registry 0.4553 dev 0.0
+gnn_sage_big_rg_scal E 42 checkpoint val_macro 0.3765 registry 0.3765 dev -0.0
+gnn_sage_big_rg_scal E 123 checkpoint val_macro 0.3664 registry 0.3664 dev -0.0
+gnn_sage_big_rg_scal E 2026 checkpoint val_macro 0.3704 registry 0.3704 dev 0.0
+gnn_gat_big_rg_scal B 42 checkpoint val_macro 0.4451 registry 0.4451 dev 0.0
+gnn_gat_big_rg_scal B 123 checkpoint val_macro 0.4667 registry 0.4667 dev 0.0
+gnn_gat_big_rg_scal B 2026 checkpoint val_macro 0.4429 registry 0.4429 dev 0.0
+gnn_gine_big_rg_scal B 42 checkpoint val_macro 0.4409 registry 0.4409 dev 0.0
+gnn_gine_big_rg_scal B 123 checkpoint val_macro 0.4415 registry 0.4415 dev 0.0
+gnn_gine_big_rg_scal B 2026 checkpoint val_macro 0.4333 registry 0.4333 dev 0.0
+gnn_rel_big_rg_scal B 42 checkpoint val_macro 0.4492 registry 0.4492 dev -0.0
+gnn_rel_big_rg_scal B 123 checkpoint val_macro 0.4519 registry 0.4519 dev 0.0
+gnn_rel_big_rg_scal B 2026 checkpoint val_macro 0.4523 registry 0.4523 dev 0.0
+gnn_agnostic_rg_unseen_pooled C_PP7 42 checkpoint val_macro 0.4107 registry 0.4107 dev 0.0
+gnn_agnostic_rg_unseen_pooled C_PP7 123 checkpoint val_macro 0.4111 registry 0.4111 dev -0.0
+gnn_agnostic_rg_unseen_pooled C_PP7 2026 checkpoint val_macro 0.3987 registry 0.3987 dev -0.0
+gnn_agnostic_rg_unseen_pooled C_MS2 42 checkpoint val_macro 0.4554 registry 0.4554 dev 0.0
+gnn_agnostic_rg_unseen_pooled C_MS2 123 checkpoint val_macro 0.461 registry 0.461 dev -0.0
+gnn_agnostic_rg_unseen_pooled C_MS2 2026 checkpoint val_macro 0.46 registry 0.46 dev 0.0
+gnn_agnostic_rg_unseen_pooled C_Qb 42 checkpoint val_macro 0.4622 registry 0.4622 dev -0.0
+gnn_agnostic_rg_unseen_pooled C_Qb 123 checkpoint val_macro 0.4364 registry 0.4364 dev 0.0
+gnn_agnostic_rg_unseen_pooled C_Qb 2026 checkpoint val_macro 0.447 registry 0.447 dev -0.0
+gnn_agnostic_rg_unseen_pooled D_PP7 42 checkpoint val_macro 0.3965 registry 0.3965 dev 0.0
+gnn_agnostic_rg_unseen_pooled D_PP7 123 checkpoint val_macro 0.3978 registry 0.3978 dev -0.0
+gnn_agnostic_rg_unseen_pooled D_PP7 2026 checkpoint val_macro 0.4094 registry 0.4094 dev 0.0
+gnn_agnostic_rg_unseen_pooled D_MS2 42 checkpoint val_macro 0.4466 registry 0.4466 dev -0.0
+gnn_agnostic_rg_unseen_pooled D_MS2 123 checkpoint val_macro 0.4613 registry 0.4613 dev -0.0
+gnn_agnostic_rg_unseen_pooled D_MS2 2026 checkpoint val_macro 0.4451 registry 0.4451 dev -0.0
+gnn_agnostic_rg_unseen_pooled D_Qb 42 checkpoint val_macro 0.4368 registry 0.4368 dev -0.0
+gnn_agnostic_rg_unseen_pooled D_Qb 123 checkpoint val_macro 0.4218 registry 0.4218 dev -0.0
+gnn_agnostic_rg_unseen_pooled D_Qb 2026 checkpoint val_macro 0.4202 registry 0.4202 dev -0.0
+gnn_agnostic_rg_global C_PP7 42 checkpoint val_macro 0.4051 registry 0.4051 dev -0.0
+gnn_agnostic_rg_global C_MS2 42 checkpoint val_macro 0.4572 registry 0.4572 dev -0.0
+gnn_agnostic_rg_global C_Qb 42 checkpoint val_macro 0.4475 registry 0.4475 dev -0.0
+gnn_agnostic_rg_global D_PP7 42 checkpoint val_macro 0.3668 registry 0.3668 dev 0.0
+gnn_agnostic_rg_global D_MS2 42 checkpoint val_macro 0.4541 registry 0.4541 dev 0.0
+gnn_agnostic_rg_global D_Qb 42 checkpoint val_macro 0.4354 registry 0.4354 dev 0.0
+gnn_hybrid_omni B 42 checkpoint val_macro 0.4198 registry 0.4198 dev -0.0
+gnn_hybrid_omni B 123 checkpoint val_macro 0.4114 registry 0.4114 dev -0.0
+gnn_hybrid_omni B 2026 checkpoint val_macro 0.3973 registry 0.3973 dev 0.0
+gnn_hybrid_coral B 42 checkpoint val_macro 0.3508 registry 0.3508 dev -0.0
+gnn_hybrid_coral B 123 checkpoint val_macro 0.359 registry 0.359 dev 0.0
+gnn_hybrid_coral B 2026 checkpoint val_macro 0.333 registry 0.333 dev 0.0
+omni_b10_z B 42 val_macro 0.3098 registry 0.3098
+omni_b10_z B 123 val_macro 0.3129 registry 0.3129
+omni_b10_z B 2026 val_macro 0.3133 registry 0.3133
+omni_b10_z A 42 val_macro 0.3436 registry 0.3436
+omni_b10_z A 123 val_macro 0.3208 registry None
+omni_b10_z A 2026 val_macro 0.3305 registry None
+omni_b10_z E 42 val_macro 0.258 registry 0.258
+omni_b10_z E 123 val_macro 0.2583 registry None
+omni_b10_z E 2026 val_macro 0.2542 registry None
+omni_b10_z C_PP7 42 val_macro 0.2735 registry 0.2735
+omni_b10_z C_PP7 123 val_macro 0.2937 registry None
+omni_b10_z C_PP7 2026 val_macro 0.2696 registry None
+omni_b10_z C_MS2 42 val_macro 0.3434 registry 0.3434
+omni_b10_z C_MS2 123 val_macro 0.3343 registry None
+omni_b10_z C_MS2 2026 val_macro 0.333 registry None
+omni_b10_z C_Qb 42 val_macro 0.3306 registry 0.3306
+omni_b10_z C_Qb 123 val_macro 0.3269 registry None
+omni_b10_z C_Qb 2026 val_macro 0.323 registry None
+omni_b10_z D_PP7 42 val_macro 0.2749 registry 0.2749
+omni_b10_z D_PP7 123 val_macro 0.2861 registry None
+omni_b10_z D_PP7 2026 val_macro 0.2632 registry None
+omni_b10_z D_MS2 42 val_macro 0.3257 registry 0.3257
+omni_b10_z D_MS2 123 val_macro 0.3225 registry None
+omni_b10_z D_MS2 2026 val_macro 0.332 registry None
+omni_b10_z D_Qb 42 val_macro 0.3231 registry 0.3231
+omni_b10_z D_Qb 123 val_macro 0.2767 registry None
+omni_b10_z D_Qb 2026 val_macro 0.3138 registry None
+omni_b10_rg A 42 val_macro 0.3518 registry 0.3518
+omni_b10_rg A 123 val_macro 0.3565 registry None
+omni_b10_rg A 2026 val_macro 0.3648 registry None
+omni_b10_rg B 42 val_macro 0.3284 registry 0.3284
+omni_b10_rg B 123 val_macro 0.3262 registry 0.3262
+omni_b10_rg B 2026 val_macro 0.3142 registry 0.3142
+omni_b10_rg E 42 val_macro 0.2494 registry 0.2494
+omni_b10_rg E 123 val_macro 0.2382 registry None
+omni_b10_rg E 2026 val_macro 0.2473 registry None

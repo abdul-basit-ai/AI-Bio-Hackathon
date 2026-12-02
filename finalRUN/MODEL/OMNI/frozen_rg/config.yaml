@@ -1,0 +1,6 @@
+experiment: B2_frozen_block10_rankgauss
+features: cache/block10.npy, first + protein-mean + RNA-mean pooling
+target: per-protein rank-gauss fit on train rows, predictions mapped back through train quantiles per protein (same as GNN core.py target rg)
+variants: base (p 0.1, wd 0.01), hireg (0.5, 0.1), vhireg (in 0.6 hidden 0.5 wd 0.3), phead (three output units, one per protein), phead_hireg
+early_stopping: val spearman of mapped-back predictions
+seeds: [42, 123, 2026]

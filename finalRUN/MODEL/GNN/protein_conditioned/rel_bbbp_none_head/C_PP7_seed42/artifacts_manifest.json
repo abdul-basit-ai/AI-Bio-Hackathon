@@ -1,0 +1,21 @@
+{
+ "exp_id": "GNN_protein_conditioned_rel_bbbp_none_head",
+ "split": "C_PP7",
+ "seed": 42,
+ "status": "Completed",
+ "split_fingerprint": {
+  "manifest": "C_lopo_PP7.csv",
+  "sha256": "f1014733935765c4bf9305096e1655a2729399f8d3cee0d75d462a2491f3b644",
+  "version": "v1"
+ },
+ "files": [
+  "best.pt",
+  "config.yaml",
+  "predictions_val.csv",
+  "repro.sh",
+  "results/metrics.json",
+  "training_log.csv"
+ ],
+ "s3_uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/GNN/protein_conditioned/rel_bbbp_none_head/C_PP7_seed42",
+ "archive_ok": true
+}

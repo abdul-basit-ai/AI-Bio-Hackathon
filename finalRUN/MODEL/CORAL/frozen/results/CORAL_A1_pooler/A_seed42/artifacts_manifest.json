@@ -1,0 +1,15 @@
+{
+  "exp_id": "CORAL_A1_pooler",
+  "split": "A",
+  "seed": 42,
+  "command": "python MODEL/CORAL/common/run_frozen.py --exp CORAL_A1_pooler --folder frozen --spec pooler --split A --layers_desc pooler output --hyp Frozen CORAL pooled output with regression MLP",
+  "files": [
+    "README.md",
+    "config.yaml",
+    "metrics.json",
+    "predictions_val.csv",
+    "training_log.csv"
+  ],
+  "s3_uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/CORAL/CORAL_A1_pooler/A_seed42",
+  "archive_status": "Archived to S3"
+}

@@ -1,0 +1,10 @@
+C PP7 clusters with sequences in both train and val: ['U00207', 'U00923']
+  cluster U00207 train seqs 1 val seqs 1 min edit train-val inside cluster 3 cluster size in library 6
+  cluster U00923 train seqs 1 val seqs 2 min edit train-val inside cluster 3 cluster size in library 12
+C MS2 clusters with sequences in both train and val: ['U00207', 'U00923']
+  cluster U00207 train seqs 1 val seqs 1 min edit train-val inside cluster 3 cluster size in library 6
+  cluster U00923 train seqs 1 val seqs 2 min edit train-val inside cluster 3 cluster size in library 12
+C Qb clusters with sequences in both train and val: ['U00207', 'U00923']
+  cluster U00207 train seqs 1 val seqs 1 min edit train-val inside cluster 3 cluster size in library 6
+  cluster U00923 train seqs 1 val seqs 2 min edit train-val inside cluster 3 cluster size in library 12
+B excluded sequences that belong to a cluster with kept sequences: 267 of 796

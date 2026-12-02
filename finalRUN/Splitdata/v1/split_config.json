@@ -1,0 +1,85 @@
+{
+  "distance": "Levenshtein edit distance, exact all-pairs (rapidfuzz)",
+  "fingerprints": {
+    "RBPs.csv": {
+      "bytes": 2477,
+      "sha256": "1604fed7f3610fa213c781a9eb6217e186c0565f1e5d4ae9b73a43d599881c4f"
+    },
+    "interactions.csv": {
+      "bytes": 3760101,
+      "sha256": "966779257b538aef9f8f114bc660fb66cc0e11d96b560702eb4e6aee6e1e9ed7"
+    }
+  },
+  "manifest_sha256": {
+    "A_rna_site": "0121411656b259356f4afa2e7f577000e8fb51ba4d18fd1d419522b0bb234cf3",
+    "B_rna_neighbourhood": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519",
+    "C_lopo_MS2": "334eb991c50339c97def27423811434a945f156f3d2e3d2100965e9549f0147f",
+    "C_lopo_PP7": "f1014733935765c4bf9305096e1655a2729399f8d3cee0d75d462a2491f3b644",
+    "C_lopo_Qb": "eda1cd7c0ab7f666f82eb9d8957e8ed42a3d99c9ae06c401c564d1c763d494fc",
+    "D_dual_cold_MS2": "4cd4a42344ecf7de9a26af2440e3c2b331a9db27066889f99cf44f61760efe86",
+    "D_dual_cold_PP7": "2ec24f3f711ab439569d5dcb370c2341f793cb824139dbf7f482f3a2aa892d9f",
+    "D_dual_cold_Qb": "11adb10c47ff159eeddd77a930fd33fe3d57c9494c9fe164b0df50a453a816d3",
+    "E_wt_distance": "3c489dfc30d2bd56654d56dfff3808077017d0c5fc17c135e367e6eda3253f2e"
+  },
+  "n_rows": 25063,
+  "n_sequences": 9850,
+  "protocols": {
+    "A_rna_site": {
+      "method": "random allocation within strata (design family x proteins measured)",
+      "unit": "unique aptamer_rna"
+    },
+    "B_rna_neighbourhood": {
+      "allocation_target_before_buffer": {
+        "test": 0.18,
+        "train": 0.64,
+        "val": 0.18
+      },
+      "chosen_candidate": 104,
+      "chosen_score": 0.6255447958040534,
+      "community_cap_sequences": 300,
+      "edge_weight_by_edit": {
+        "2": 4.0,
+        "3": 1.0
+      },
+      "excluded_sequences": 796,
+      "graph_max_edit": 3,
+      "largest_community": 294,
+      "largest_unit": 252,
+      "median_candidate_score": 0.9281920764561635,
+      "method": "units = connected components at <=1 edit (never split); unit graph weighted by cross-unit pairs at 2 edits (weight 4) and 3 edits (weight 1); capped Louvain communities; deficit-greedy allocation of whole communities within design family; best of candidate orderings by input-only balance score; GraphPart-style removal of val/test sequences with any sequence <=2 edits away in another partition",
+      "n_candidates": 200,
+      "n_communities": 1677,
+      "n_units": 7685,
+      "resolution": 1.0,
+      "resolution_step": 1.5,
+      "separation_min_edit": 3,
+      "unit_max_edit": 1
+    },
+    "C_leave_one_protein_out": {
+      "note": "RNA overlap between development and test is intentional",
+      "test": "all rows of the held-out protein",
+      "train_val": "rows of the two development proteins; val = split B val sequences, train = split B train and test sequences plus B buffer sequences not within 2 edits of val"
+    },
+    "D_dual_cold": {
+      "excluded": "everything else, with a reason per row",
+      "test": "held-out protein on split B test sequences",
+      "train": "development proteins on split B train sequences",
+      "val": "development proteins on split B val sequences"
+    },
+    "E_wt_distance": {
+      "distance": "edit distance to the wild type of the design family the variant was made from (control: minimum over the three wild types)",
+      "test_min_parent_wt_dist": 10,
+      "threshold_rule": "contiguous cut points minimising sum of absolute deviations from 70/15/15 sequence shares",
+      "train_max_parent_wt_dist": 8,
+      "val_max_parent_wt_dist": 9
+    }
+  },
+  "seed": 42,
+  "sequence_key": "aptamer_rna (exact string); sequence_id assigned in sorted order",
+  "target_proportions": {
+    "test": 0.15,
+    "train": 0.7,
+    "val": 0.15
+  },
+  "version": "v1"
+}

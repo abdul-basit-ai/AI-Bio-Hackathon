@@ -1,0 +1,143 @@
+{
+  "aptamer_id_with_multiple_sequences": 0,
+  "aptamer_id_with_multiple_variant_id": 24,
+  "cluster_threshold_scan": [
+    {
+      "largest": 252,
+      "largest_share": 0.025583756345177663,
+      "max_edit": 1,
+      "n_components": 7685,
+      "pairs_within_threshold": 3685,
+      "second": 126,
+      "singletons": 6993,
+      "top2_share": 0.038375634517766495
+    },
+    {
+      "largest": 4135,
+      "largest_share": 0.4197969543147208,
+      "max_edit": 2,
+      "n_components": 2972,
+      "pairs_within_threshold": 25681,
+      "second": 2169,
+      "singletons": 2708,
+      "top2_share": 0.64
+    },
+    {
+      "largest": 8225,
+      "largest_share": 0.8350253807106599,
+      "max_edit": 3,
+      "n_components": 1447,
+      "pairs_within_threshold": 92357,
+      "second": 16,
+      "singletons": 1333,
+      "top2_share": 0.8366497461928935
+    }
+  ],
+  "constant_or_redundant_columns": {
+    "position": 1,
+    "prefix": 1
+  },
+  "fingerprints": {
+    "RBPs.csv": {
+      "bytes": 2477,
+      "sha256": "1604fed7f3610fa213c781a9eb6217e186c0565f1e5d4ae9b73a43d599881c4f"
+    },
+    "interactions.csv": {
+      "bytes": 3760101,
+      "sha256": "966779257b538aef9f8f114bc660fb66cc0e11d96b560702eb4e6aee6e1e9ed7"
+    }
+  },
+  "giant_components_at_2_edits_by_family": {
+    "control": {
+      "giant_1": 0,
+      "giant_2": 0,
+      "small": 8
+    },
+    "ms2": {
+      "giant_1": 2158,
+      "giant_2": 2,
+      "small": 973
+    },
+    "pp7": {
+      "giant_1": 1977,
+      "giant_2": 0,
+      "small": 1609
+    },
+    "qb": {
+      "giant_1": 0,
+      "giant_2": 2167,
+      "small": 956
+    }
+  },
+  "grouping_columns": {
+    "measurement": "row_id (0-based row of interactions.csv)",
+    "pair": "aptamer_rna + rbp",
+    "replicates": "replicate_group (one sequence and one protein per group)",
+    "rna_site": "aptamer_rna (exact sequence; aptamer_id is not one-to-one with sequence)"
+  },
+  "length_by_family_median": {
+    "control": 23.0,
+    "ms2": 19.0,
+    "pp7": 25.0,
+    "qb": 20.0
+  },
+  "length_min_max": [
+    14,
+    27
+  ],
+  "min_wt_dist_share_le4_rows": 0.18301879264254078,
+  "nearest_neighbour_edit_counts": {
+    "1": 2857,
+    "2": 4285,
+    "3": 1375,
+    "4": 965,
+    "5": 261,
+    "6": 90,
+    "7": 8,
+    "8": 7,
+    "9": 1,
+    "10": 1
+  },
+  "pairs_measured_more_than_once": 55,
+  "parent_wt_dist_by_giant_vs_small_mean": {
+    "giant_1": 5.96,
+    "giant_2": 6.2,
+    "small": 8.11
+  },
+  "parent_wt_dist_median_mean_max": [
+    7.0,
+    6.786091370558376,
+    18
+  ],
+  "proteins": {
+    "MS2": 8526,
+    "PP7": 8542,
+    "Qb": 7995
+  },
+  "repeated_pairs_without_replicate_label": 0,
+  "replicate_distinct_sequences": 24,
+  "replicate_groups": 55,
+  "replicate_rows": 155,
+  "rows": 25063,
+  "rows_in_repeated_pairs": 155,
+  "rows_sharing_sequence_with_another_row": 0.9704744045006584,
+  "sequences_by_proteins_measured": {
+    "MS2": 213,
+    "MS2+Qb": 888,
+    "PP7": 285,
+    "PP7+MS2": 1388,
+    "PP7+MS2+Qb": 6003,
+    "PP7+Qb": 831,
+    "Qb": 242
+  },
+  "sequences_with_multiple_aptamer_id": 1,
+  "sequences_with_multiple_design_family": 7,
+  "share_sequences_with_neighbour_le1": 0.2900507614213198,
+  "share_sequences_with_neighbour_le2": 0.7250761421319797,
+  "suffix_share_rows_matching_length_modal_suffix": 0.9999601005466225,
+  "unique_aptamer_id": 9851,
+  "unique_sequence_protein_pairs": 24963,
+  "unique_sequences": 9850,
+  "unique_variant_id": 9896,
+  "variant_id_with_multiple_aptamer_id": 1
+}

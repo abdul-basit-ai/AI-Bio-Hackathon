@@ -1,0 +1,8 @@
+exp: "X1_ext_affinity_s123"
+split: "B"
+feats: ["ext"]
+ext_exclusion: "strict"
+seed: 123
+target: "per-protein rank-gauss"
+models: ["lightgbm", "extra_trees"]
+manifest: {"manifest": "B_rna_neighbourhood.csv", "sha256": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519", "version": "v1"}

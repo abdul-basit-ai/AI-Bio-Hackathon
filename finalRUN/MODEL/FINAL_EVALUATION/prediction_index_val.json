@@ -1,0 +1,274 @@
+{
+ "cnn_ss_agnostic": [
+  "predictions/cnn_ss_agnostic/C_MS2_seed123_val.csv",
+  "predictions/cnn_ss_agnostic/C_MS2_seed2026_val.csv",
+  "predictions/cnn_ss_agnostic/C_MS2_seed42_val.csv",
+  "predictions/cnn_ss_agnostic/C_PP7_seed123_val.csv",
+  "predictions/cnn_ss_agnostic/C_PP7_seed2026_val.csv",
+  "predictions/cnn_ss_agnostic/C_PP7_seed42_val.csv",
+  "predictions/cnn_ss_agnostic/C_Qb_seed123_val.csv",
+  "predictions/cnn_ss_agnostic/C_Qb_seed2026_val.csv",
+  "predictions/cnn_ss_agnostic/C_Qb_seed42_val.csv",
+  "predictions/cnn_ss_agnostic/D_MS2_seed123_val.csv",
+  "predictions/cnn_ss_agnostic/D_MS2_seed2026_val.csv",
+  "predictions/cnn_ss_agnostic/D_MS2_seed42_val.csv",
+  "predictions/cnn_ss_agnostic/D_PP7_seed123_val.csv",
+  "predictions/cnn_ss_agnostic/D_PP7_seed2026_val.csv",
+  "predictions/cnn_ss_agnostic/D_PP7_seed42_val.csv",
+  "predictions/cnn_ss_agnostic/D_Qb_seed123_val.csv",
+  "predictions/cnn_ss_agnostic/D_Qb_seed2026_val.csv",
+  "predictions/cnn_ss_agnostic/D_Qb_seed42_val.csv"
+ ],
+ "cnn_ss_separate_rankgauss": [
+  "predictions/cnn_ss_separate_rankgauss/A_seed123_val.csv",
+  "predictions/cnn_ss_separate_rankgauss/A_seed2026_val.csv",
+  "predictions/cnn_ss_separate_rankgauss/A_seed42_val.csv",
+  "predictions/cnn_ss_separate_rankgauss/B_seed123_val.csv",
+  "predictions/cnn_ss_separate_rankgauss/B_seed2026_val.csv",
+  "predictions/cnn_ss_separate_rankgauss/B_seed42_val.csv",
+  "predictions/cnn_ss_separate_rankgauss/E_seed123_val.csv",
+  "predictions/cnn_ss_separate_rankgauss/E_seed2026_val.csv",
+  "predictions/cnn_ss_separate_rankgauss/E_seed42_val.csv"
+ ],
+ "coral_a4_rna4_cross0_rg": [
+  "predictions/coral_a4_rna4_cross0_rg/A_seed42_val.csv",
+  "predictions/coral_a4_rna4_cross0_rg/B_seed123_val.csv",
+  "predictions/coral_a4_rna4_cross0_rg/B_seed2026_val.csv",
+  "predictions/coral_a4_rna4_cross0_rg/B_seed42_val.csv",
+  "predictions/coral_a4_rna4_cross0_rg/C_MS2_seed42_val.csv",
+  "predictions/coral_a4_rna4_cross0_rg/C_PP7_seed42_val.csv",
+  "predictions/coral_a4_rna4_cross0_rg/C_Qb_seed42_val.csv",
+  "predictions/coral_a4_rna4_cross0_rg/D_MS2_seed42_val.csv",
+  "predictions/coral_a4_rna4_cross0_rg/D_PP7_seed42_val.csv",
+  "predictions/coral_a4_rna4_cross0_rg/D_Qb_seed42_val.csv",
+  "predictions/coral_a4_rna4_cross0_rg/E_seed42_val.csv"
+ ],
+ "extra_trees_agnostic_z": [
+  "predictions/extra_trees_agnostic_z/C_MS2_seed123_val.csv",
+  "predictions/extra_trees_agnostic_z/C_MS2_seed2026_val.csv",
+  "predictions/extra_trees_agnostic_z/C_MS2_seed42_val.csv",
+  "predictions/extra_trees_agnostic_z/C_PP7_seed123_val.csv",
+  "predictions/extra_trees_agnostic_z/C_PP7_seed2026_val.csv",
+  "predictions/extra_trees_agnostic_z/C_PP7_seed42_val.csv",
+  "predictions/extra_trees_agnostic_z/C_Qb_seed123_val.csv",
+  "predictions/extra_trees_agnostic_z/C_Qb_seed2026_val.csv",
+  "predictions/extra_trees_agnostic_z/C_Qb_seed42_val.csv",
+  "predictions/extra_trees_agnostic_z/D_MS2_seed123_val.csv",
+  "predictions/extra_trees_agnostic_z/D_MS2_seed2026_val.csv",
+  "predictions/extra_trees_agnostic_z/D_MS2_seed42_val.csv",
+  "predictions/extra_trees_agnostic_z/D_PP7_seed123_val.csv",
+  "predictions/extra_trees_agnostic_z/D_PP7_seed2026_val.csv",
+  "predictions/extra_trees_agnostic_z/D_PP7_seed42_val.csv",
+  "predictions/extra_trees_agnostic_z/D_Qb_seed123_val.csv",
+  "predictions/extra_trees_agnostic_z/D_Qb_seed2026_val.csv",
+  "predictions/extra_trees_agnostic_z/D_Qb_seed42_val.csv"
+ ],
+ "extra_trees_rankgauss": [
+  "predictions/extra_trees_rankgauss/A_seed123_val.csv",
+  "predictions/extra_trees_rankgauss/A_seed2026_val.csv",
+  "predictions/extra_trees_rankgauss/A_seed42_val.csv",
+  "predictions/extra_trees_rankgauss/B_seed123_val.csv",
+  "predictions/extra_trees_rankgauss/B_seed2026_val.csv",
+  "predictions/extra_trees_rankgauss/B_seed42_val.csv",
+  "predictions/extra_trees_rankgauss/E_seed123_val.csv",
+  "predictions/extra_trees_rankgauss/E_seed2026_val.csv",
+  "predictions/extra_trees_rankgauss/E_seed42_val.csv"
+ ],
+ "gnn_agnostic_rg_global": [
+  "predictions/gnn_agnostic_rg_global/C_MS2_seed42_val.csv",
+  "predictions/gnn_agnostic_rg_global/C_PP7_seed42_val.csv",
+  "predictions/gnn_agnostic_rg_global/C_Qb_seed42_val.csv",
+  "predictions/gnn_agnostic_rg_global/D_MS2_seed42_val.csv",
+  "predictions/gnn_agnostic_rg_global/D_PP7_seed42_val.csv",
+  "predictions/gnn_agnostic_rg_global/D_Qb_seed42_val.csv"
+ ],
+ "gnn_agnostic_rg_unseen_pooled": [
+  "predictions/gnn_agnostic_rg_unseen_pooled/C_MS2_seed123_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/C_MS2_seed2026_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/C_MS2_seed42_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/C_PP7_seed123_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/C_PP7_seed2026_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/C_PP7_seed42_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/C_Qb_seed123_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/C_Qb_seed2026_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/C_Qb_seed42_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/D_MS2_seed123_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/D_MS2_seed2026_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/D_MS2_seed42_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/D_PP7_seed123_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/D_PP7_seed2026_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/D_PP7_seed42_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/D_Qb_seed123_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/D_Qb_seed2026_val.csv",
+  "predictions/gnn_agnostic_rg_unseen_pooled/D_Qb_seed42_val.csv"
+ ],
+ "gnn_backbone_basepair_rel_mean": [
+  "predictions/gnn_backbone_basepair_rel_mean/A_seed123_val.csv",
+  "predictions/gnn_backbone_basepair_rel_mean/A_seed2026_val.csv",
+  "predictions/gnn_backbone_basepair_rel_mean/A_seed42_val.csv",
+  "predictions/gnn_backbone_basepair_rel_mean/B_seed123_val.csv",
+  "predictions/gnn_backbone_basepair_rel_mean/B_seed2026_val.csv",
+  "predictions/gnn_backbone_basepair_rel_mean/B_seed42_val.csv",
+  "predictions/gnn_backbone_basepair_rel_mean/E_seed123_val.csv",
+  "predictions/gnn_backbone_basepair_rel_mean/E_seed2026_val.csv",
+  "predictions/gnn_backbone_basepair_rel_mean/E_seed42_val.csv"
+ ],
+ "gnn_backbone_only_rel_mean": [
+  "predictions/gnn_backbone_only_rel_mean/A_seed123_val.csv",
+  "predictions/gnn_backbone_only_rel_mean/A_seed2026_val.csv",
+  "predictions/gnn_backbone_only_rel_mean/A_seed42_val.csv",
+  "predictions/gnn_backbone_only_rel_mean/B_seed123_val.csv",
+  "predictions/gnn_backbone_only_rel_mean/B_seed2026_val.csv",
+  "predictions/gnn_backbone_only_rel_mean/B_seed42_val.csv",
+  "predictions/gnn_backbone_only_rel_mean/E_seed123_val.csv",
+  "predictions/gnn_backbone_only_rel_mean/E_seed2026_val.csv",
+  "predictions/gnn_backbone_only_rel_mean/E_seed42_val.csv"
+ ],
+ "gnn_ensemble_4arch_x3seed": [
+  "predictions/gnn_ensemble_4arch_x3seed/B_seedens_val.csv"
+ ],
+ "gnn_gat_big_rg_scal": [
+  "predictions/gnn_gat_big_rg_scal/B_seed123_val.csv",
+  "predictions/gnn_gat_big_rg_scal/B_seed2026_val.csv",
+  "predictions/gnn_gat_big_rg_scal/B_seed42_val.csv"
+ ],
+ "gnn_gine_big_rg_scal": [
+  "predictions/gnn_gine_big_rg_scal/B_seed123_val.csv",
+  "predictions/gnn_gine_big_rg_scal/B_seed2026_val.csv",
+  "predictions/gnn_gine_big_rg_scal/B_seed42_val.csv"
+ ],
+ "gnn_hybrid_coral": [
+  "predictions/gnn_hybrid_coral/B_seed123_val.csv",
+  "predictions/gnn_hybrid_coral/B_seed2026_val.csv",
+  "predictions/gnn_hybrid_coral/B_seed42_val.csv"
+ ],
+ "gnn_hybrid_omni": [
+  "predictions/gnn_hybrid_omni/B_seed123_val.csv",
+  "predictions/gnn_hybrid_omni/B_seed2026_val.csv",
+  "predictions/gnn_hybrid_omni/B_seed42_val.csv"
+ ],
+ "gnn_rel_big_rankgauss": [
+  "predictions/gnn_rel_big_rankgauss/A_seed123_val.csv",
+  "predictions/gnn_rel_big_rankgauss/A_seed2026_val.csv",
+  "predictions/gnn_rel_big_rankgauss/A_seed42_val.csv",
+  "predictions/gnn_rel_big_rankgauss/B_seed123_val.csv",
+  "predictions/gnn_rel_big_rankgauss/B_seed2026_val.csv",
+  "predictions/gnn_rel_big_rankgauss/B_seed42_val.csv",
+  "predictions/gnn_rel_big_rankgauss/E_seed123_val.csv",
+  "predictions/gnn_rel_big_rankgauss/E_seed2026_val.csv",
+  "predictions/gnn_rel_big_rankgauss/E_seed42_val.csv"
+ ],
+ "gnn_rel_big_rg_scal": [
+  "predictions/gnn_rel_big_rg_scal/B_seed123_val.csv",
+  "predictions/gnn_rel_big_rg_scal/B_seed2026_val.csv",
+  "predictions/gnn_rel_big_rg_scal/B_seed42_val.csv"
+ ],
+ "gnn_rel_big_z": [
+  "predictions/gnn_rel_big_z/A_seed123_val.csv",
+  "predictions/gnn_rel_big_z/A_seed2026_val.csv",
+  "predictions/gnn_rel_big_z/A_seed42_val.csv",
+  "predictions/gnn_rel_big_z/B_seed123_val.csv",
+  "predictions/gnn_rel_big_z/B_seed2026_val.csv",
+  "predictions/gnn_rel_big_z/B_seed42_val.csv",
+  "predictions/gnn_rel_big_z/E_seed123_val.csv",
+  "predictions/gnn_rel_big_z/E_seed2026_val.csv",
+  "predictions/gnn_rel_big_z/E_seed42_val.csv"
+ ],
+ "gnn_sage_3seed_ensemble": [
+  "predictions/gnn_sage_3seed_ensemble/A_seedens_val.csv",
+  "predictions/gnn_sage_3seed_ensemble/B_seedens_val.csv",
+  "predictions/gnn_sage_3seed_ensemble/E_seedens_val.csv"
+ ],
+ "gnn_sage_big_rg_scal": [
+  "predictions/gnn_sage_big_rg_scal/A_seed123_val.csv",
+  "predictions/gnn_sage_big_rg_scal/A_seed2026_val.csv",
+  "predictions/gnn_sage_big_rg_scal/A_seed42_val.csv",
+  "predictions/gnn_sage_big_rg_scal/B_seed123_val.csv",
+  "predictions/gnn_sage_big_rg_scal/B_seed2026_val.csv",
+  "predictions/gnn_sage_big_rg_scal/B_seed42_val.csv",
+  "predictions/gnn_sage_big_rg_scal/E_seed123_val.csv",
+  "predictions/gnn_sage_big_rg_scal/E_seed2026_val.csv",
+  "predictions/gnn_sage_big_rg_scal/E_seed42_val.csv"
+ ],
+ "omni_b10_rg": [
+  "predictions/omni_b10_rg/A_seed123_val.csv",
+  "predictions/omni_b10_rg/A_seed2026_val.csv",
+  "predictions/omni_b10_rg/A_seed42_val.csv",
+  "predictions/omni_b10_rg/B_seed123_val.csv",
+  "predictions/omni_b10_rg/B_seed2026_val.csv",
+  "predictions/omni_b10_rg/B_seed42_val.csv",
+  "predictions/omni_b10_rg/E_seed123_val.csv",
+  "predictions/omni_b10_rg/E_seed2026_val.csv",
+  "predictions/omni_b10_rg/E_seed42_val.csv"
+ ],
+ "omni_b10_z": [
+  "predictions/omni_b10_z/A_seed123_val.csv",
+  "predictions/omni_b10_z/A_seed2026_val.csv",
+  "predictions/omni_b10_z/A_seed42_val.csv",
+  "predictions/omni_b10_z/B_seed123_val.csv",
+  "predictions/omni_b10_z/B_seed2026_val.csv",
+  "predictions/omni_b10_z/B_seed42_val.csv",
+  "predictions/omni_b10_z/C_MS2_seed123_val.csv",
+  "predictions/omni_b10_z/C_MS2_seed2026_val.csv",
+  "predictions/omni_b10_z/C_MS2_seed42_val.csv",
+  "predictions/omni_b10_z/C_PP7_seed123_val.csv",
+  "predictions/omni_b10_z/C_PP7_seed2026_val.csv",
+  "predictions/omni_b10_z/C_PP7_seed42_val.csv",
+  "predictions/omni_b10_z/C_Qb_seed123_val.csv",
+  "predictions/omni_b10_z/C_Qb_seed2026_val.csv",
+  "predictions/omni_b10_z/C_Qb_seed42_val.csv",
+  "predictions/omni_b10_z/D_MS2_seed123_val.csv",
+  "predictions/omni_b10_z/D_MS2_seed2026_val.csv",
+  "predictions/omni_b10_z/D_MS2_seed42_val.csv",
+  "predictions/omni_b10_z/D_PP7_seed123_val.csv",
+  "predictions/omni_b10_z/D_PP7_seed2026_val.csv",
+  "predictions/omni_b10_z/D_PP7_seed42_val.csv",
+  "predictions/omni_b10_z/D_Qb_seed123_val.csv",
+  "predictions/omni_b10_z/D_Qb_seed2026_val.csv",
+  "predictions/omni_b10_z/D_Qb_seed42_val.csv",
+  "predictions/omni_b10_z/E_seed123_val.csv",
+  "predictions/omni_b10_z/E_seed2026_val.csv",
+  "predictions/omni_b10_z/E_seed42_val.csv"
+ ],
+ "ridge_baseline": [
+  "predictions/ridge_baseline/A_seed42_val.csv",
+  "predictions/ridge_baseline/B_seed42_val.csv",
+  "predictions/ridge_baseline/C_MS2_seed42_val.csv",
+  "predictions/ridge_baseline/C_PP7_seed42_val.csv",
+  "predictions/ridge_baseline/C_Qb_seed42_val.csv",
+  "predictions/ridge_baseline/D_MS2_seed42_val.csv",
+  "predictions/ridge_baseline/D_PP7_seed42_val.csv",
+  "predictions/ridge_baseline/D_Qb_seed42_val.csv",
+  "predictions/ridge_baseline/E_seed42_val.csv"
+ ],
+ "tl_data_only": [
+  "predictions/tl_data_only/B_seed123_val.csv",
+  "predictions/tl_data_only/B_seed42_val.csv",
+  "predictions/tl_data_only/B_seed7_val.csv"
+ ],
+ "tl_data_only_extra_trees": [
+  "predictions/tl_data_only_extra_trees/B_seed123_val.csv",
+  "predictions/tl_data_only_extra_trees/B_seed42_val.csv",
+  "predictions/tl_data_only_extra_trees/B_seed7_val.csv"
+ ],
+ "tl_data_only_lightgbm": [
+  "predictions/tl_data_only_lightgbm/B_seed123_val.csv",
+  "predictions/tl_data_only_lightgbm/B_seed42_val.csv",
+  "predictions/tl_data_only_lightgbm/B_seed7_val.csv"
+ ],
+ "tl_ext_affinity": [
+  "predictions/tl_ext_affinity/B_seed123_val.csv",
+  "predictions/tl_ext_affinity/B_seed42_val.csv",
+  "predictions/tl_ext_affinity/B_seed7_val.csv"
+ ],
+ "tl_ext_affinity_extra_trees": [
+  "predictions/tl_ext_affinity_extra_trees/B_seed123_val.csv",
+  "predictions/tl_ext_affinity_extra_trees/B_seed42_val.csv",
+  "predictions/tl_ext_affinity_extra_trees/B_seed7_val.csv"
+ ],
+ "tl_ext_affinity_lightgbm": [
+  "predictions/tl_ext_affinity_lightgbm/B_seed123_val.csv",
+  "predictions/tl_ext_affinity_lightgbm/B_seed42_val.csv",
+  "predictions/tl_ext_affinity_lightgbm/B_seed7_val.csv"
+ ]
+}

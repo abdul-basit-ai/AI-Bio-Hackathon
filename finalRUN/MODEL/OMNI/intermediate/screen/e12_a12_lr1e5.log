@@ -1,0 +1,10 @@
+tag=e12_a12_lr1e5 extract_block=12 adapted_blocks=[12] mode=full trainable_pretrained=94384128 head=2376065 total_enc=1145198592
+warm start head best_epoch 3 val_sp 0.34513052943761574
+reference before adaptation: val_spearman 0.3453
+grad check: trainable_pretrained_tensors=8 with_nonzero_grad=8 frozen_with_grad=0 head_grad=3.4688
+step 126 epoch 0.25 train_loss 0.2626 val_spearman 0.3083 eval_secs 15
+step 252 epoch 0.50 train_loss 0.2612 val_spearman 0.1357 eval_secs 16
+step 378 epoch 0.75 train_loss 0.2424 val_spearman 0.2698 eval_secs 22
+step 504 epoch 1.00 train_loss 0.2538 val_spearman 0.2298 eval_secs 21
+weights changed: 8/8 tensors, mean absolute change (L2) 1.773e-01
+done e12_a12_lr1e5 val_spearman 0.3083 macro 0.2837 secs 270

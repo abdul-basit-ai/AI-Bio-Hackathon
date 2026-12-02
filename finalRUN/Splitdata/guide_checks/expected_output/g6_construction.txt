@@ -1,0 +1,42 @@
+rows 25063 unique sequences 9850 aptamer_id 9851 variant_id 9896
+rows per protein {'PP7': 8542, 'MS2': 8526, 'Qb': 7995} rscore min/max/median -249.02485876842 42.7374213661156 -0.859
+unique RNA-protein pairs 24963
+share of rows sharing sequence with another row 0.9705
+sequences measured against 3 proteins 6003 2 3107 1 740
+length range 14 27
+share of sequences with another sequence within 1 edit 0.2901 within 2 0.7251
+single-linkage at <=1 edits: clusters 7685, largest 252, share in two largest 0.038
+single-linkage at <=2 edits: clusters 2972, largest 4135, share in two largest 0.640
+single-linkage at <=3 edits: clusters 1447, largest 8225, share in two largest 0.837
+sequence table units (cluster_id) 7685 largest 252
+sequence table communities (community_id) 1677 largest 294
+communities above 300 0
+split_A {'train': 6894, 'test': 1480, 'val': 1476}
+split_B {'train': 6313, 'val': 1387, 'test': 1354, 'excluded': 796}
+split_E {'train': 7594, 'test': 1584, 'val': 672}
+split_A communities spread over more than one partition (excluded counted as a partition) 267
+split_B communities spread over more than one partition (excluded counted as a partition) 46
+split_E communities spread over more than one partition (excluded counted as a partition) 186
+split_B communities with kept sequences in more than one partition 0 of 1669
+kept B shares {'train': 0.6973, 'val': 0.1532, 'test': 0.1495}
+family   split_B
+control  train      0.7500
+         test       0.2500
+ms2      train      0.7251
+         test       0.1498
+         val        0.1251
+pp7      train      0.6770
+         val        0.1719
+         test       0.1511
+qb       train      0.6942
+         val        0.1587
+         test       0.1471
+excluded sequences 796 rows 1974
+E: train max parent_wt_dist 8 val range 9 9 test min 10
+E family share of test {'pp7': 0.577, 'qb': 0.246, 'ms2': 0.172, 'control': 0.005}
+B candidates 200 best candidate 104 best score 0.6255 median score 0.9282 excluded range 796 1247
+ graph_max_edit  community_cap  train_seq  val_seq  test_seq  excluded_seq  val_nn_median  val_nn_ge4  test_nn_median  test_nn_ge4  min_cross_edit  selected
+              2            300       6295     1367      1343           845              3         NaN               3          NaN               3     False
+              2            400       6223     1352      1376           899              3       0.470               4        0.543               3     False
+              3            400       6173     1364      1310          1003              4       0.644               4        0.602               3     False
+              3            300       6313     1387      1354           796              4       0.655               4        0.714               3      True

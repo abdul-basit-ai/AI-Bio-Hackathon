@@ -1,0 +1,14 @@
+experiment: B1_frozen
+model: omnibinder-XL (OmniBioTA encoder, 24 blocks, d=3072, 2.28B parameters, bf16)
+checkpoint: /home/ec2-user/SageMaker/cml_work/work/omni_w/omnibinder-XL.pt
+input: "<protein>{aa}<EOS>" then "<RNA>{seq with U->T}<EOS>", sentencepiece tokenizers, right padded, bidirectional attention with padding mask
+representation: final ln_f output (original pre-head representation), pooled
+pooling_variants: [first_token, first_token+rna_mean]
+original_head_and_rescaling: bypassed (proj_head and binding-energy stats not used)
+pretrained_layers_trainable: none
+head: dropout -> Linear(d,256) -> GELU -> dropout -> Linear(256,64) -> GELU -> dropout -> Linear(64,1)
+loss: huber on train-standardized rscore
+optimizer: AdamW lr 3e-4, batch 128, max 60 epochs, patience 10 on val spearman
+feature_standardization: per-dimension mean/std from train rows only
+seeds: [42, 123, 2026]
+cache: MODEL/OMNI/cache/final_ln.npy

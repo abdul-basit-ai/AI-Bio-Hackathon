@@ -1,0 +1,32 @@
+group: hybrid_omni_proxy
+name: omni_prot_concat
+family: GNN
+model:
+  arch: rel
+  edges: bbbp
+  pool: mean
+  cond: none
+  cond_where: head
+  hidden: 128
+  layers: 4
+  dropout: 0.2
+  head_hidden: 256
+  hybrid: concat
+  feat_dim: 3072
+  use_id: false
+  scalars: true
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+  target: rg
+per_protein: false
+hypothesis: ''
+feat: omni_b10_prot
+split: Bproxy_PP7
+seed: 42

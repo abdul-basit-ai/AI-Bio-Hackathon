@@ -1,0 +1,85 @@
+{
+ "selection": {
+  "v3a_roles": {
+   "seed_diffs": [
+    -0.0017,
+    0.0039,
+    -0.0178
+   ],
+   "seedavg_diff": -0.0052,
+   "n_pos": 1,
+   "ens_diff": -0.004955125274471284,
+   "ens_ci": [
+    -0.01729006986151739,
+    0.007483138450553828
+   ],
+   "verdict": "not supported",
+   "qualifies": false
+  },
+  "v3b_softpairs": {
+   "seed_diffs": [
+    0.0022,
+    -0.0035,
+    -0.0219
+   ],
+   "seedavg_diff": -0.0077333333333333325,
+   "n_pos": 1,
+   "ens_diff": -0.005344084017757378,
+   "ens_ci": [
+    -0.016863727639711917,
+    0.00738633348458831
+   ],
+   "verdict": "not supported",
+   "qualifies": false
+  },
+  "v3c_wtstruct": {
+   "seed_diffs": [
+    0.0039,
+    -0.0028,
+    -0.0079
+   ],
+   "seedavg_diff": -0.002266666666666667,
+   "n_pos": 1,
+   "ens_diff": -0.0016716504660769793,
+   "ens_ci": [
+    -0.013687540456810905,
+    0.0097359833286431
+   ],
+   "verdict": "not supported",
+   "qualifies": false
+  },
+  "v3d_typededges": {
+   "seed_diffs": [
+    -0.002,
+    0.004,
+    -0.0238
+   ],
+   "seedavg_diff": -0.007266666666666667,
+   "n_pos": 1,
+   "ens_diff": -0.004544790907554386,
+   "ens_ci": [
+    -0.015876943603675267,
+    0.007250230886779091
+   ],
+   "verdict": "not supported",
+   "qualifies": false
+  },
+  "v3e_flank": {
+   "seed_diffs": [
+    -0.002,
+    0.0031,
+    0.0045
+   ],
+   "seedavg_diff": 0.0018666666666666664,
+   "n_pos": 2,
+   "ens_diff": 0.00793731459845004,
+   "ens_ci": [
+    -0.0030395628377693426,
+    0.019776492476572847
+   ],
+   "verdict": "not supported",
+   "qualifies": false
+  }
+ },
+ "members": []
+}

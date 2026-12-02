@@ -1,0 +1,16 @@
+OMNI_RG_B2_b10_base A 42 0.3982 0.3518
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_base/A_seed42
+OMNI_RG_B2_b10_base D_PP7 42 0.3778 0.2877
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_base/D_PP7_seed42
+OMNI_RG_B2_b10_base D_MS2 42 0.3483 0.3326
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_base/D_MS2_seed42
+OMNI_RG_B2_b10_base D_Qb 42 0.4052 0.3468
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_base/D_Qb_seed42
+OMNI_RG_B2_b10_base C_PP7 42 0.3788 0.2884
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_base/C_PP7_seed42
+OMNI_RG_B2_b10_base C_MS2 42 0.346 0.3419
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_base/C_MS2_seed42
+OMNI_RG_B2_b10_base C_Qb 42 0.4091 0.3565
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_base/C_Qb_seed42
+OMNI_RG_B2_b10_base E 42 0.3299 0.2494
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_base/E_seed42

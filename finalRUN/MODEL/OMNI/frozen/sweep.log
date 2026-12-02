@@ -1,0 +1,15 @@
+fin_first_base 0.3109 0.262 11 10.9
+fin_first_lowreg 0.3339 0.2751 27 15.7
+fin_first_hireg 0.3013 0.258 23 14.7
+fin_rna_base 0.3047 0.2545 10 10.5
+fin_rna_lowreg 0.2791 0.2607 7 11.7
+fin_rna_hireg 0.3017 0.2621 32 22.5
+fin_prot_base 0.2447 0.2034 16 13.8
+fin_prot_lowreg 0.2476 0.1846 2 8.8
+fin_prot_hireg 0.1522 0.1886 18 18.2
+fin_first-rna_base 0.3401 0.27 21 20.8
+fin_first-rna_lowreg 0.3077 0.2744 9 16.3
+fin_first-rna_hireg 0.3426 0.2699 29 29.2
+fin_first-prot-rna_base 0.3418 0.2801 27 30.6
+fin_first-prot-rna_lowreg 0.297 0.2374 3 15.0
+fin_first-prot-rna_hireg 0.3187 0.2706 32 33.2

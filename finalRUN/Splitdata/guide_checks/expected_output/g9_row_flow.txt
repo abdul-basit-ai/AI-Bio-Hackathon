@@ -1,0 +1,84 @@
+C_lopo PP7: rows by (protein role, split B partition) -> partition in this protocol
+to                      excluded  test  train   val
+role          B                                    
+PP7(held-out) excluded         0   682      0     0
+              test             0  1159      0     0
+              train            0  5508      0     0
+              val              0  1193      0     0
+dev protein   excluded       521     0    771     0
+              test             0     0   2275     0
+              train            0     0  10640     0
+              val              0     0      0  2314
+
+D_dual_cold PP7: rows by (protein role, split B partition) -> partition in this protocol
+to                      excluded  test  train   val
+role          B                                    
+PP7(held-out) excluded       682     0      0     0
+              test             0  1159      0     0
+              train         5508     0      0     0
+              val           1193     0      0     0
+dev protein   excluded      1292     0      0     0
+              test          2275     0      0     0
+              train            0     0  10640     0
+              val              0     0      0  2314
+
+C_lopo MS2: rows by (protein role, split B partition) -> partition in this protocol
+to                      excluded  test  train   val
+role          B                                    
+MS2(held-out) excluded         0   663      0     0
+              test             0  1174      0     0
+              train            0  5494      0     0
+              val              0  1195      0     0
+dev protein   excluded       534     0    777     0
+              test             0     0   2260     0
+              train            0     0  10654     0
+              val              0     0      0  2312
+
+D_dual_cold MS2: rows by (protein role, split B partition) -> partition in this protocol
+to                      excluded  test  train   val
+role          B                                    
+MS2(held-out) excluded       663     0      0     0
+              test             0  1174      0     0
+              train         5494     0      0     0
+              val           1195     0      0     0
+dev protein   excluded      1311     0      0     0
+              test          2260     0      0     0
+              train            0     0  10654     0
+              val              0     0      0  2312
+
+C_lopo Qb: rows by (protein role, split B partition) -> partition in this protocol
+to                     excluded  test  train   val
+role         B                                    
+Qb(held-out) excluded         0   629      0     0
+             test             0  1101      0     0
+             train            0  5146      0     0
+             val              0  1119      0     0
+dev protein  excluded       549     0    796     0
+             test             0     0   2333     0
+             train            0     0  11002     0
+             val              0     0      0  2388
+
+D_dual_cold Qb: rows by (protein role, split B partition) -> partition in this protocol
+to                     excluded  test  train   val
+role         B                                    
+Qb(held-out) excluded       629     0      0     0
+             test             0  1101      0     0
+             train         5146     0      0     0
+             val           1119     0      0     0
+dev protein  excluded      1345     0      0     0
+             test          2333     0      0     0
+             train            0     0  11002     0
+             val              0     0      0  2388
+
+A partition x B partition (rows)
+partition  excluded  test  train   val
+partition                             
+test            314   548   2445   464
+train          1363  2420  11205  2555
+val             297   466   2498   488
+E partition x B partition (rows)
+partition  excluded  test  train   val
+partition                             
+test             76   861   2667   434
+train          1878  2212  12406  2873
+val              20   361   1075   200

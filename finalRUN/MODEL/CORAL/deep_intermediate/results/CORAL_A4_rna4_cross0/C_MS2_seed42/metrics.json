@@ -1,0 +1,46 @@
+{
+  "overall": {
+    "pearson": 0.3832972370123238,
+    "spearman": 0.3230319599249439,
+    "r2": 0.07895185326385712,
+    "rmse": 25.17511988072166,
+    "mae": 12.327693111460727,
+    "n": 2312
+  },
+  "per_protein": {
+    "PP7": {
+      "pearson": 0.4016008382616874,
+      "spearman": 0.3395789216411802,
+      "r2": 0.0892608033218939,
+      "rmse": 18.835500496926713,
+      "mae": 8.85029811044663,
+      "n": 1193
+    },
+    "Qb": {
+      "pearson": 0.3654407463992592,
+      "spearman": 0.29282044985109323,
+      "r2": 0.05276847503331139,
+      "rmse": 30.516361922544267,
+      "mae": 16.03504989091543,
+      "n": 1119
+    }
+  },
+  "macro_pearson": 0.3835207923304733,
+  "macro_spearman": 0.3161996857461367,
+  "macro_r2": 0.07101463917760265,
+  "macro_rmse": 24.675931209735488,
+  "macro_mae": 12.44267400068103,
+  "train_overall": {
+    "pearson": 0.5051653031198909,
+    "spearman": 0.43811771102208097,
+    "r2": 0.20048498534415393,
+    "rmse": 25.32018798959615,
+    "mae": 11.989639466383935,
+    "n": 4000
+  },
+  "trainable_params": 60877313,
+  "train_seconds": 288.1042320728302,
+  "peak_gpu_mb": 4542,
+  "extracted_layers": "RNA encoder, protein encoder, cross layers 0-1 pooled: final",
+  "adapted_layers": "cross layers [0]; rna blocks last 4; prot blocks last 0; lora rna/prot/cross 0/0/False"
+}

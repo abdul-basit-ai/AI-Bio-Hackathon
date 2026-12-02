@@ -1,0 +1,5 @@
+{
+ "id_embedding_for_heldout_protein_is_untrained": "pemb is nn.Embedding(3,16) indexed by protein id; in C_X/D_X the held-out id never occurs in train/val batches, its row receives zero gradient and keeps its random initialisation (only AdamW weight decay acts on it)",
+ "rank_gauss_unseen_protein": "make_target builds stats only for proteins with train rows; the inverse leaves predictions for any other protein untransformed (identity), so the output is in gaussian units not rscore units",
+ "uses_heldout_labels": false
+}

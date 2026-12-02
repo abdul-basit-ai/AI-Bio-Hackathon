@@ -1,0 +1,22 @@
+model,protein,region,n_pos,mean_abs_shap_per_nt
+lightgbm,PP7,5' overhang,300,0.03445074110564327
+lightgbm,PP7,outer stem (closes bulge),10054,0.01595888597581159
+lightgbm,PP7,stem (no bulge),1454,0.022705202035378045
+lightgbm,PP7,bulge/internal loop,1152,0.01230626930809309
+lightgbm,PP7,inner stem (loop side),7438,0.013801044404399892
+lightgbm,PP7,hairpin loop,5609,0.019681256532925132
+lightgbm,PP7,3' overhang,261,0.015322622951338823
+lightgbm,MS2,5' overhang,264,0.033429377545303264
+lightgbm,MS2,outer stem (closes bulge),10184,0.016082280627754027
+lightgbm,MS2,stem (no bulge),1344,0.022180202357365994
+lightgbm,MS2,bulge/internal loop,1154,0.012012556568392186
+lightgbm,MS2,inner stem (loop side),7666,0.01437271974196023
+lightgbm,MS2,hairpin loop,5583,0.020383868178689656
+lightgbm,MS2,3' overhang,272,0.015127450432658465
+lightgbm,Qb,5' overhang,283,0.03214135857960713
+lightgbm,Qb,outer stem (closes bulge),9480,0.01659272676259366
+lightgbm,Qb,stem (no bulge),1290,0.02229283356168768
+lightgbm,Qb,bulge/internal loop,1079,0.011419573693556128
+lightgbm,Qb,inner stem (loop side),7092,0.01406106544535896
+lightgbm,Qb,hairpin loop,5254,0.019498001802285166
+lightgbm,Qb,3' overhang,295,0.0162545285018915

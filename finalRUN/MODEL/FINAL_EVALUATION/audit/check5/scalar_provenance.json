@@ -1,0 +1,17 @@
+{
+ "wt_pp7_n_unique_zero_distance_sequences": 1,
+ "edit_dist_pp7_equals_levenshtein_to_wt": true,
+ "wt_ms2_n_unique_zero_distance_sequences": 1,
+ "edit_dist_ms2_equals_levenshtein_to_wt": true,
+ "wt_qb_n_unique_zero_distance_sequences": 1,
+ "edit_dist_qb_equals_levenshtein_to_wt": true,
+ "mfe_edit_dist_structure_are_functions_of_sequence_only": true,
+ "scalar_columns_identical_across_rbps_of_same_sequence": true,
+ "own_wt_distance_definition": "edit distance of the RNA to the wild type of the row's own protein (one of the three table columns chosen by the rbp column)",
+ "own_dist_mean_PP7": 11.863849215640366,
+ "own_dist_mean_MS2": 10.675111423879898,
+ "own_dist_mean_Qb": 10.507066916823014,
+ "target_derived": "no: all five scalars are deterministic functions of the RNA sequence (and, for own-WT distance, of which protein the row is); none uses rscore",
+ "unseen_protein_note": "for a held-out protein the own-WT distance equals its table column, computed from the held-out protein's wild-type sequence, which is public design metadata; the agnostic model never saw a row for which own equals that column during training, so the value is an extrapolation but carries no held-out label",
+ "mfe_vs_local_ViennaRNA_corr_on_500_sequences": 0.9604911512874998
+}

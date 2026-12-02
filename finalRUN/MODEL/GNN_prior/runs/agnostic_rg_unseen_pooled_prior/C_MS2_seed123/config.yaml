@@ -1,0 +1,31 @@
+group: gnn_prior
+name: agnostic_rg_unseen_pooled_prior
+family: GNN_PRIOR
+model:
+  arch: rel
+  edges: bbbp
+  pool: mean
+  cond: none
+  cond_where: head
+  hidden: 128
+  layers: 4
+  dropout: 0.2
+  head_hidden: 256
+  scalars: true
+  n_extra: 11
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+  target: rg_unseen_pooled
+per_protein: false
+hypothesis: GNN_prior (v2-prior) protein-agnostic GNN with 11 template features, per-protein
+  rank-gauss on training proteins, pooled train quantiles for any protein without
+  train rows
+split: C_MS2
+seed: 123

@@ -1,0 +1,15 @@
+{
+  "exp_id": "CORAL_A4_rna4_cross0_rg",
+  "split": "C_PP7",
+  "seed": 42,
+  "command": "python MODEL/CORAL/common/train_adapt.py --exp CORAL_A4_rna4_cross0_rg --folder deep_intermediate_rg --rna_blocks 4 --cross 0 --n_layers 1 --split C_PP7 --target rg --hyp Last 4 DNABERT-2 blocks plus cross layer 1 with per-protein rank-gauss target",
+  "files": [
+    "README.md",
+    "config.yaml",
+    "metrics.json",
+    "predictions_val.csv",
+    "training_log.csv"
+  ],
+  "s3_uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/CORAL/CORAL_A4_rna4_cross0_rg/C_PP7_seed42",
+  "archive_status": "Archived to S3"
+}

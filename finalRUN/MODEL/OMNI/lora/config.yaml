@@ -1,0 +1,8 @@
+experiment: B4_lora
+extract_block: 12
+adapted_blocks: [9, 10, 11, 12]
+lora: rank 16, alpha 32, dropout 0.05, targets c_attn, attn c_proj, mlp c_fc, mlp c_proj, A/B in fp32, base weights frozen bf16
+lora_lr: 1e-4
+frozen_upstream: blocks 1-8 read from cache/hid_b8.npy
+head: cold start MLP lr 3e-4
+seed: 42

@@ -1,0 +1,4 @@
+OMNI_B2_wsum_spread B 42 0.3764 0.3044
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_B2_wsum_spread/B_seed42
+OMNI_B2_wsum_spread B 123 0.3704 0.295
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_B2_wsum_spread/B_seed123

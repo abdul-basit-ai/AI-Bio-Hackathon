@@ -1,0 +1,30 @@
+group: hybrid_omni
+name: omni_b10_concat
+family: GNN
+model:
+  arch: rel
+  edges: bbbp
+  pool: mean
+  cond: id
+  cond_where: head
+  hidden: 128
+  layers: 4
+  dropout: 0.2
+  head_hidden: 256
+  hybrid: concat
+  feat_dim: 9216
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+  target: rg
+per_protein: false
+hypothesis: ''
+feat: omni_b10
+split: B
+seed: 123

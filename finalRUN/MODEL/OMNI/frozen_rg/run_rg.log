@@ -1,0 +1,30 @@
+OMNI_RG_B2_b10_base B 42 0.3955 0.3284
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_base/B_seed42
+OMNI_RG_B2_b10_base B 123 0.3994 0.3262
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_base/B_seed123
+OMNI_RG_B2_b10_base B 2026 0.382 0.3142
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_base/B_seed2026
+OMNI_RG_B2_b10_hireg B 42 0.3867 0.3181
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_hireg/B_seed42
+OMNI_RG_B2_b10_hireg B 123 0.3756 0.3137
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_hireg/B_seed123
+OMNI_RG_B2_b10_hireg B 2026 0.3697 0.3069
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_hireg/B_seed2026
+OMNI_RG_B2_b10_vhireg B 42 0.3795 0.316
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_vhireg/B_seed42
+OMNI_RG_B2_b10_vhireg B 123 0.374 0.3118
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_vhireg/B_seed123
+OMNI_RG_B2_b10_vhireg B 2026 0.3874 0.3192
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_vhireg/B_seed2026
+OMNI_RG_B2_b10_phead B 42 0.4037 0.3224
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_phead/B_seed42
+OMNI_RG_B2_b10_phead B 123 0.3921 0.321
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_phead/B_seed123
+OMNI_RG_B2_b10_phead B 2026 0.3816 0.3097
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_phead/B_seed2026
+OMNI_RG_B2_b10_phead_hireg B 42 0.3806 0.3185
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_phead_hireg/B_seed42
+OMNI_RG_B2_b10_phead_hireg B 123 0.3789 0.3117
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_phead_hireg/B_seed123
+OMNI_RG_B2_b10_phead_hireg B 2026 0.3656 0.3123
+archive True s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/OMNI/OMNI_RG_B2_b10_phead_hireg/B_seed2026

@@ -1,0 +1,14 @@
+experiment: B2_frozen_intermediate
+model: omnibinder-XL (OmniBioTA encoder, 24 blocks, d=3072, 2.28B parameters, bf16)
+checkpoint: /home/ec2-user/SageMaker/cml_work/work/omni_w/omnibinder-XL.pt
+layers_screened: block outputs 1,2,3,4,6,8,10,12,14,16,18,20,22,24 (pre ln_f) and final ln_f output
+pooling: first_token, protein_mean (masked), rna_mean (masked), all three concatenated
+layer_combinations: concat_b4_b10, learnable softmax weights over blocks (per pooling part)
+pretrained_layers_trainable: none
+head: dropout -> Linear(d,256) -> GELU -> dropout -> Linear(256,64) -> GELU -> dropout -> Linear(64,1)
+loss: huber on train-standardized rscore
+optimizer: AdamW lr 3e-4, batch 128, max 60 epochs, patience 10 on val spearman
+feature_standardization: per-dimension mean/std from train rows only
+selected_for_official_runs: b10_all3 (low regularisation p=0.1, wd=0.01), b22_all3, concat_b4_b10, wsum_spread
+seeds: [42, 123, 2026]
+cache: MODEL/OMNI/cache/block*.npy

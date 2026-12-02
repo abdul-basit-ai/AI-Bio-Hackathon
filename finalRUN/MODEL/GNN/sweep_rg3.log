@@ -1,0 +1,5 @@
+multitask cnn_ss_separate_rankgauss A 42 0.4478 0.4104
+multitask cnn_ss_separate_rankgauss E 42 0.3877 0.3257
+multitask cnn_ss_separate_rankgauss D_PP7 42 0.4636 0.371
+multitask cnn_ss_separate_rankgauss D_MS2 42 0.4142 0.406
+multitask cnn_ss_separate_rankgauss D_Qb 42 0.4561 0.4126

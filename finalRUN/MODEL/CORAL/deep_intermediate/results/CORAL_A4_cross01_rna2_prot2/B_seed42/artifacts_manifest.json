@@ -1,0 +1,16 @@
+{
+  "exp_id": "CORAL_A4_cross01_rna2_prot2",
+  "split": "B",
+  "seed": 42,
+  "command": "python MODEL/CORAL/common/train_adapt.py --exp CORAL_A4_cross01_rna2_prot2 --folder deep_intermediate --cross 0,1 --rna_blocks 2 --prot_blocks 2 --hyp Both cross layers plus last 2 RNA and last 2 ESM-2 blocks (rerun after fixing missing protein-encoder gradients)",
+  "files": [
+    "README.md",
+    "artifacts_manifest.json",
+    "config.yaml",
+    "metrics.json",
+    "predictions_val.csv",
+    "training_log.csv"
+  ],
+  "s3_uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/CORAL/CORAL_A4_cross01_rna2_prot2/B_seed42",
+  "archive_status": "Archived to S3"
+}

@@ -1,0 +1,22 @@
+group: ensemble_diversity
+name: cnn_ss_id_rg_scal
+family: DEEP_LEARNING
+model:
+  type: cnn
+  struct: true
+  cond: id
+  scalars: true
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+  target: rg
+per_protein: false
+hypothesis: ''
+split: B
+seed: 2026

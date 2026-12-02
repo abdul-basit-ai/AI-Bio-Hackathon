@@ -1,0 +1,20 @@
+{
+ "python_files_calling_torch.load": [
+  "MODEL/OMNI/deep_intermediate/scripts/adapt_runner.py",
+  "MODEL/OMNI/deep_intermediate/scripts/omni_lib.py",
+  "MODEL/OMNI/frozen_intermediate/scripts/omni_lib.py",
+  "MODEL/OMNI/frozen/scripts/omni_lib.py",
+  "MODEL/OMNI/intermediate/scripts/adapt_runner.py",
+  "MODEL/OMNI/intermediate/scripts/omni_lib.py",
+  "MODEL/OMNI/frozen_rg/scripts/adapt_runner.py",
+  "MODEL/OMNI/frozen_rg/scripts/omni_lib.py",
+  "MODEL/OMNI/lora/scripts/adapt_runner.py",
+  "MODEL/OMNI/lora/scripts/omni_lib.py",
+  "MODEL/OMNI/common/adapt_runner.py",
+  "MODEL/OMNI/common/omni_lib.py",
+  "MODEL/INTERPRETABILITY/scripts/gnn_lib.py",
+  "MODEL/INTERPRETABILITY/final/scripts/qc_probe_extract.py",
+  "MODEL/GNN/export.py",
+  "MODEL/GNN/protein_agnostic_cd/predict_rows.py"
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "bucket": "interfacehack-a51-905180523122-us-west-2",
+ "prefix": "finalRUN/MODEL/",
+ "listing_command": "aws s3 ls s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/ --recursive --summarize",
+ "listing_date": "2026-12-02",
+ "listing_scope": "top-level families of the report; the listing was taken after uploading the final report files and before uploading this manifest",
+ "total_objects_in_scope": 5735,
+ "total_bytes_in_scope": 885361950,
+ "per_top_level_family": {
+  "(root)": {
+   "objects": 1,
+   "bytes": 5371
+  },
+  "CLASSICAL_ML": {
+   "objects": 152,
+   "bytes": 8196036
+  },
+  "COMMON": {
+   "objects": 6,
+   "bytes": 9852
+  },
+  "CORAL": {
+   "objects": 438,
+   "bytes": 8643682
+  },
+  "DEEP_LEARNING": {
+   "objects": 672,
+   "bytes": 70203033
+  },
+  "ENSEMBLE": {
+   "objects": 2,
+   "bytes": 12343
+  },
+  "FINAL_EVALUATION": {
+   "objects": 586,
+   "bytes": 107155671
+  },
+  "GNN": {
+   "objects": 2368,
+   "bytes": 336749521
+  },
+  "INTERPRETABILITY": {
+   "objects": 272,
+   "bytes": 118229549
+  },
+  "OMNI": {
+   "objects": 948,
+   "bytes": 113359397
+  },
+  "PRESENTATION": {
+   "objects": 41,
+   "bytes": 5292496
+  },
+  "RESULTS": {
+   "objects": 64,
+   "bytes": 11674765
+  },
+  "STATISTICAL_ANALYSIS": {
+   "objects": 46,
+   "bytes": 5843679
+  },
+  "TRANSFER_LEARNING": {
+   "objects": 139,
+   "bytes": 99986555
+  }
+ },
+ "checkpoint_counts": {
+  "locked_sage_big_rg_scal_best_pt": 27,
+  "protein_agnostic_cd_best_pt": 30,
+  "final_evaluation_retrained_checkpoint_files": 68,
+  "all_best_pt_under_MODEL": 427
+ },
+ "key_artifacts": {
+  "locked_evaluation_manifest": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/final_evaluation_manifest.json",
+  "final_tables": {
+   "final_test_metrics.csv": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/final_test_metrics.csv",
+   "final_model_comparison.csv": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/final_model_comparison.csv",
+   "per_protein_results.csv": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/per_protein_results.csv",
+   "ablation_results.csv": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/ablation_results.csv",
+   "final_seed_reconciliation.csv": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/final_seed_reconciliation.csv",
+   "val_test_gap.csv": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/val_test_gap.csv"
+  },
+  "statistics": {
+   "statistical_uncertainty.csv": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/statistical_uncertainty.csv",
+   "statistical_model_ci_test.csv": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/statistical_model_ci_test.csv"
+  },
+  "statistical_analysis_folder": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/STATISTICAL_ANALYSIS/",
+  "reports": {
+   "FINAL_RESEARCH_REPORT.md": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/FINAL_RESEARCH_REPORT.md",
+   "EXECUTIVE_SUMMARY.md": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/EXECUTIVE_SUMMARY.md",
+   "limitations.md": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/limitations.md",
+   "scientific_findings.md": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/scientific_findings.md",
+   "researchreportsimple.md": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/researchreportsimple.md",
+   "RESEARCH_REPORT.md": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/RESEARCH_REPORT.md",
+   "leakage_audit.md": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/leakage_audit.md",
+   "experiment_registry.csv": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/experiment_registry.csv"
+  },
+  "predictions_test_and_val": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/FINAL_EVALUATION/predictions/",
+  "prediction_indexes": {
+   "prediction_index.json": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/FINAL_EVALUATION/prediction_index.json",
+   "prediction_index_val.json": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/FINAL_EVALUATION/prediction_index_val.json",
+   "prediction_index_full.json": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/FINAL_EVALUATION/prediction_index_full.json",
+   "run_log.jsonl": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/FINAL_EVALUATION/run_log.jsonl",
+   "retrained_checkpoints_sha256.json": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/FINAL_EVALUATION/retrained_checkpoints_sha256.json"
+  },
+  "retrained_checkpoints": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/FINAL_EVALUATION/retrained_checkpoints/",
+  "locked_gnn_checkpoints": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/GNN/ensemble_diversity/sage_big_rg_scal/",
+  "protein_agnostic_cd_checkpoints": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/GNN/protein_agnostic_cd/",
+  "audit": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/FINAL_EVALUATION/audit/",
+  "interpretability": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/INTERPRETABILITY/FINAL_FINDINGS.md",
+  "presentation": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/PRESENTATION/",
+  "split_guide": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/Splitdata/SPLIT_AND_LEAKAGE_GUIDE.md"
+ },
+ "archive_status": "Verified on 2026-12-02 with `aws s3 ls --recursive --summarize` and `aws s3 sync --dryrun`: 5735 objects, 0.89 GB in the listed MODEL families; no pending uploads for FINAL_EVALUATION (predictions, retrained checkpoints, audit), STATISTICAL_ANALYSIS, INTERPRETABILITY, PRESENTATION and GNN/protein_agnostic_cd (30 checkpoints); 27 locked sage_big_rg_scal checkpoints present; all final report files uploaded and sizes compared with the local copies. Known differences: the S3 copy of experiment_registry.csv is older than the local one (registry is still being written by the evaluation tooling) and four README.md files under GNN/ensemble_diversity differ from local. This manifest was listed before it was itself uploaded, so counts exclude its own update.",
+ "verification": {
+  "dryrun_clean": [
+   "FINAL_EVALUATION",
+   "STATISTICAL_ANALYSIS",
+   "INTERPRETABILITY",
+   "PRESENTATION",
+   "GNN/protein_agnostic_cd"
+  ],
+  "known_differences": [
+   "RESULTS/experiment_registry.csv (S3 older than local)",
+   "GNN/ensemble_diversity README.md files (4)"
+  ],
+  "size_check_files": "compared after final upload, see worklog entry"
+ }
+}

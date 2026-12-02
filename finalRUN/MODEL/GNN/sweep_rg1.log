@@ -1,0 +1,15 @@
+protein_conditioned rel_bbbp_id_head_big_rankgauss B 42 0.515 0.4406
+protein_conditioned rel_bbbp_id_head_big_rankgauss B 123 0.5225 0.4491
+protein_conditioned rel_bbbp_id_head_big_rankgauss B 2026 0.5271 0.4383
+protein_conditioned rel_bbbp_id_head_big_pz B 42 0.3624 0.3795
+protein_conditioned rel_bbbp_id_head_big_pz B 123 0.4721 0.4083
+protein_conditioned rel_bbbp_id_head_big_pz B 2026 0.4893 0.4055
+protein_conditioned rel_bbbp_id_head_big_rg_mse B 42 0.5156 0.4369
+protein_conditioned rel_bbbp_id_head_big_rg_mse B 123 0.5157 0.4436
+protein_conditioned rel_bbbp_id_head_big_rg_mse B 2026 0.4999 0.4368
+protein_conditioned rel_bbbp_id_head_big_rg_rank B 42 0.5202 0.4447
+protein_conditioned rel_bbbp_id_head_big_rg_rank B 123 0.5273 0.4433
+protein_conditioned rel_bbbp_id_head_big_rg_rank B 2026 0.513 0.4372
+protein_conditioned rel_bbbp_id_head_big_z_rank B 42 0.4742 0.4302
+protein_conditioned rel_bbbp_id_head_big_z_rank B 123 0.4511 0.4335
+protein_conditioned rel_bbbp_id_head_big_z_rank B 2026 0.4602 0.427

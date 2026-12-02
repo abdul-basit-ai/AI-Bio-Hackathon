@@ -1,0 +1,16 @@
+tag=full2_lr1e6 extract_block=12 adapted_blocks=[11, 12] mode=full trainable_pretrained=188768256 head=2376065 total_enc=390125568
+reference before adaptation: val_spearman 0.0011
+grad check: trainable_pretrained_tensors=16 with_nonzero_grad=16 frozen_with_grad=0 head_grad=1.4991
+step 63 epoch 0.50 train_loss 0.2860 val_spearman 0.0159 eval_secs 14
+step 126 epoch 0.99 train_loss 0.2696 val_spearman 0.1689 eval_secs 7
+step 189 epoch 1.49 train_loss 0.2730 val_spearman 0.2259 eval_secs 9
+step 252 epoch 1.98 train_loss 0.2569 val_spearman 0.1903 eval_secs 13
+step 315 epoch 2.48 train_loss 0.2558 val_spearman 0.2981 eval_secs 8
+step 378 epoch 2.98 train_loss 0.2550 val_spearman 0.1784 eval_secs 13
+step 441 epoch 3.47 train_loss 0.2454 val_spearman 0.3092 eval_secs 9
+step 504 epoch 3.97 train_loss 0.2638 val_spearman 0.2727 eval_secs 13
+step 567 epoch 4.46 train_loss 0.2407 val_spearman 0.2859 eval_secs 16
+step 630 epoch 4.96 train_loss 0.2506 val_spearman 0.2812 eval_secs 13
+step 693 epoch 5.46 train_loss 0.2532 val_spearman 0.2759 eval_secs 13
+weights changed: 16/16 tensors, mean absolute change (L2) 4.813e-02
+done full2_lr1e6 val_spearman 0.3092 macro 0.2814 secs 892

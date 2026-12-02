@@ -1,0 +1,14 @@
+{
+ "groups_by_sequence_protein_ge2": 55,
+ "measurements_in_those_groups": 155,
+ "group_size_distribution": {
+  "2": 46,
+  "6": 4,
+  "7": 1,
+  "8": 4
+ },
+ "groups_by_replicate_group_column": 55,
+ "measurements_with_replicate_group": 155,
+ "same_set_of_groups": true,
+ "distinct_sequences": 24
+}

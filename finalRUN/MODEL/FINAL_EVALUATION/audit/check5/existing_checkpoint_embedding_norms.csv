@@ -1,0 +1,15 @@
+exp,split,seed,cond,scalars,target,emb_norm_PP7,emb_norm_MS2,emb_norm_Qb
+GNN/ensemble_diversity/sage_big_rg_scal,C_PP7,42,id,True,rg,4.520567893981934,2.336509943008423,3.162299871444702
+GNN/ensemble_diversity/sage_big_rg_scal,C_MS2,42,id,True,rg,3.9077725410461426,2.8572237491607666,2.9691104888916016
+GNN/ensemble_diversity/sage_big_rg_scal,C_Qb,42,id,True,rg,3.839311122894287,2.344512462615967,3.8583931922912598
+GNN/ensemble_diversity/sage_big_rg_scal,D_PP7,42,id,True,rg,4.607577323913574,2.5094547271728516,3.430950403213501
+GNN/ensemble_diversity/sage_big_rg_scal,D_MS2,42,id,True,rg,4.01631498336792,2.9005026817321777,3.112720012664795
+GNN/ensemble_diversity/sage_big_rg_scal,D_Qb,42,id,True,rg,4.046470642089844,2.336017608642578,3.9153366088867188
+GNN/ensemble_diversity/sage_big_rg_scal,B,42,id,True,rg,3.8950090408325195,2.4931561946868896,3.0936026573181152
+GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss,C_PP7,42,id,False,rg,4.5555195808410645,2.6056020259857178,3.5687785148620605
+GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss,C_MS2,42,id,False,rg,4.104491710662842,2.8775553703308105,3.412632465362549
+GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss,C_Qb,42,id,False,rg,4.209663391113281,2.6131832599639893,3.846907615661621
+GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss,D_PP7,42,id,False,rg,4.607577323913574,2.711003303527832,3.7724673748016357
+GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss,D_MS2,42,id,False,rg,4.319152355194092,2.905526638031006,3.4734559059143066
+GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss,D_Qb,42,id,False,rg,4.416529178619385,2.7904365062713623,3.9342117309570312
+GNN/protein_conditioned/rel_bbbp_id_head_big_rankgauss,B,42,id,False,rg,4.284379482269287,2.873615026473999,3.4637839794158936

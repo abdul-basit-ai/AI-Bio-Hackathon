@@ -1,0 +1,1 @@
+/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python /home/ec2-user/SageMaker/finalRUN/MODEL/GNN/sweep.py --name sage_big_rg_scal --split C_PP7 --seed 123

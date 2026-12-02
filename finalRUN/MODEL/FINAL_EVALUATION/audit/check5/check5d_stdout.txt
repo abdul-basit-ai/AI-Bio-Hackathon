@@ -1,0 +1,45 @@
+                                               exp_id       split  n_seeds  macro_mean  macro_sd  pooled      r2      mae
+0             GNN_ensemble_diversity_sage_big_rg_scal       C_MS2        3      0.4869    0.0068  0.5112  0.2312  10.9026
+1             GNN_ensemble_diversity_sage_big_rg_scal       C_PP7        3      0.4427    0.0089  0.5325  0.2145   9.1858
+2             GNN_ensemble_diversity_sage_big_rg_scal        C_Qb        3      0.4679    0.0071  0.5125  0.1706   6.5174
+3             GNN_ensemble_diversity_sage_big_rg_scal       D_MS2        3      0.4667    0.0049  0.4901  0.1988  11.0938
+4             GNN_ensemble_diversity_sage_big_rg_scal       D_PP7        3      0.4221    0.0107  0.5142  0.2017   9.3654
+5             GNN_ensemble_diversity_sage_big_rg_scal        D_Qb        3      0.4508    0.0071  0.5004  0.1692   6.5652
+6          GNN_protein_agnostic_cd_agnostic_rg_global  Bproxy_MS2        1      0.2947       NaN  0.2947 -0.6128   6.6786
+7          GNN_protein_agnostic_cd_agnostic_rg_global  Bproxy_PP7        1      0.3605       NaN  0.3605  0.0728  10.7296
+8          GNN_protein_agnostic_cd_agnostic_rg_global   Bproxy_Qb        1      0.3616       NaN  0.3616  0.0327  15.8816
+9          GNN_protein_agnostic_cd_agnostic_rg_global       C_MS2        1      0.4572       NaN  0.4788  0.1849  11.3948
+10         GNN_protein_agnostic_cd_agnostic_rg_global       C_PP7        1      0.4051       NaN  0.4936  0.1763   9.6082
+11         GNN_protein_agnostic_cd_agnostic_rg_global        C_Qb        1      0.4475       NaN  0.4933  0.1793   6.5511
+12         GNN_protein_agnostic_cd_agnostic_rg_global       D_MS2        1      0.4541       NaN  0.4733  0.1052  11.4724
+13         GNN_protein_agnostic_cd_agnostic_rg_global       D_PP7        1      0.3668       NaN  0.4242  0.1547  10.2976
+14         GNN_protein_agnostic_cd_agnostic_rg_global        D_Qb        1      0.4354       NaN  0.4741  0.1282   6.7455
+15  GNN_protein_agnostic_cd_agnostic_rg_unseen_pooled  Bproxy_MS2        1      0.3332       NaN  0.3332 -0.8761   6.8402
+16  GNN_protein_agnostic_cd_agnostic_rg_unseen_pooled  Bproxy_PP7        1      0.3539       NaN  0.3539  0.0702   9.9123
+17  GNN_protein_agnostic_cd_agnostic_rg_unseen_pooled   Bproxy_Qb        1      0.3836       NaN  0.3836 -0.0017  15.9098
+18  GNN_protein_agnostic_cd_agnostic_rg_unseen_pooled       C_MS2        3      0.4588    0.0030  0.4788  0.2030  11.1389
+19  GNN_protein_agnostic_cd_agnostic_rg_unseen_pooled       C_PP7        3      0.4068    0.0070  0.5206  0.2244   9.2364
+20  GNN_protein_agnostic_cd_agnostic_rg_unseen_pooled        C_Qb        3      0.4485    0.0130  0.5011  0.2054   6.4059
+21  GNN_protein_agnostic_cd_agnostic_rg_unseen_pooled       D_MS2        3      0.4510    0.0090  0.4617  0.1464  11.4148
+22  GNN_protein_agnostic_cd_agnostic_rg_unseen_pooled       D_PP7        3      0.4012    0.0071  0.5147  0.2085   9.3240
+23  GNN_protein_agnostic_cd_agnostic_rg_unseen_pooled        D_Qb        3      0.4263    0.0092  0.4825  0.1534   6.6778
+24         GNN_protein_conditioned_rel_bbbp_none_head       C_MS2        1      0.4091       NaN  0.4119  0.1860  11.7129
+25         GNN_protein_conditioned_rel_bbbp_none_head       C_PP7        1      0.3829       NaN  0.3907  0.1453  10.2628
+26         GNN_protein_conditioned_rel_bbbp_none_head        C_Qb        1      0.3795       NaN  0.3685  0.1880   6.6572
+27         GNN_protein_conditioned_rel_bbbp_none_head       D_MS2        1      0.4062       NaN  0.4121  0.1776  12.2800
+28         GNN_protein_conditioned_rel_bbbp_none_head       D_PP7        1      0.3783       NaN  0.3875  0.1786  11.1017
+29         GNN_protein_conditioned_rel_bbbp_none_head        D_Qb        1      0.3717       NaN  0.3584  0.1207   6.7411
+30            GNN_protein_holdout_proxy_agnostic_scal  Bproxy_MS2        3      0.3308    0.0134  0.3308 -0.1694   5.6143
+31            GNN_protein_holdout_proxy_agnostic_scal  Bproxy_PP7        3      0.3324    0.0223  0.3324 -0.0914   9.3173
+32            GNN_protein_holdout_proxy_agnostic_scal   Bproxy_Qb        3      0.3881    0.0096  0.3881 -0.1627  16.6880
+                                                           n      sp      r2      mae
+exp_id                                            heldout                            
+GNN_protein_agnostic_cd_agnostic_rg_global        MS2      1  0.2947 -0.6128   6.6786
+                                                  PP7      1  0.3605  0.0728  10.7296
+                                                  Qb       1  0.3616  0.0327  15.8816
+GNN_protein_agnostic_cd_agnostic_rg_unseen_pooled MS2      1  0.3332 -0.8761   6.8402
+                                                  PP7      1  0.3539  0.0702   9.9123
+                                                  Qb       1  0.3836 -0.0017  15.9098
+GNN_protein_holdout_proxy_agnostic_scal           MS2      3  0.3308 -0.1694   5.6143
+                                                  PP7      3  0.3324 -0.0914   9.3173
+                                                  Qb       3  0.3881 -0.1627  16.6880

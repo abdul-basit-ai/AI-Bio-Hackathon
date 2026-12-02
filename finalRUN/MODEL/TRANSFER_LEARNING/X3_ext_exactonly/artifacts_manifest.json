@@ -1,0 +1,9 @@
+{
+ "files": [
+  "config.yaml",
+  "results/metrics.json",
+  "predictions_val.csv",
+  "README.md"
+ ],
+ "repro": "python TRANSFER_LEARNING/run.py --exp X3_ext_exactonly --split B --feats ext --mode exact --seed 42"
+}

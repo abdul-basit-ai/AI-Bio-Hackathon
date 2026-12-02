@@ -1,0 +1,21 @@
+{
+ "exp_id": "DEEP_LEARNING_transformer_tf_seq_id",
+ "split": "A",
+ "seed": 42,
+ "status": "Completed",
+ "split_fingerprint": {
+  "manifest": "A_rna_site.csv",
+  "sha256": "0121411656b259356f4afa2e7f577000e8fb51ba4d18fd1d419522b0bb234cf3",
+  "version": "v1"
+ },
+ "files": [
+  "best.pt",
+  "config.yaml",
+  "predictions_val.csv",
+  "repro.sh",
+  "results/metrics.json",
+  "training_log.csv"
+ ],
+ "s3_uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/DEEP_LEARNING/transformer/tf_seq_id/A_seed42",
+ "archive_ok": true
+}

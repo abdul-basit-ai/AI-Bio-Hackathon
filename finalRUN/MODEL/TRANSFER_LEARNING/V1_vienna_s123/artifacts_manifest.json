@@ -1,0 +1,9 @@
+{
+ "files": [
+  "config.yaml",
+  "results/metrics.json",
+  "predictions_val.csv",
+  "README.md"
+ ],
+ "repro": "python TRANSFER_LEARNING/run.py --exp V1_vienna_s123 --split B --feats vienna --mode strict --seed 123"
+}

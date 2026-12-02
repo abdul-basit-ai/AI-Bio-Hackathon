@@ -1,0 +1,22 @@
+group: backbone_only
+name: rel_mean
+family: GNN
+model:
+  arch: rel
+  edges: bb
+  pool: mean
+  cond: id
+  cond_where: both
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: huber
+  delta: 1.0
+  select: macro
+per_protein: false
+hypothesis: rel bb protein-id conditioned
+split: E
+seed: 42

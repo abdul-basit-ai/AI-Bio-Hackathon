@@ -1,0 +1,54 @@
+protocol,fold,parts_checked,seq_straddle,aptamer_id_straddle,variant_id_straddle,replicate_group_straddle,seq_protein_pair_straddle,le1_cluster_straddle,rows_total,rows_missing_or_dup
+A_rna_site,all,train/val/test,0,0,0,0,0,411,25063,0
+B_rna_neighbourhood,all,train/val/test,0,0,0,0,0,0,25063,0
+C_lopo_PP7,heldout_PP7,train/val,0,0,0,0,0,2,25063,0
+C_lopo_MS2,heldout_MS2,train/val,0,0,0,0,0,2,25063,0
+C_lopo_Qb,heldout_Qb,train/val,0,0,0,0,0,2,25063,0
+D_dual_cold_PP7,heldout_PP7,train/val/test,0,0,0,0,0,0,25063,0
+D_dual_cold_MS2,heldout_MS2,train/val/test,0,0,0,0,0,0,25063,0
+D_dual_cold_Qb,heldout_Qb,train/val/test,0,0,0,0,0,0,25063,0
+E_wt_distance,all,train/val/test,0,0,0,0,0,54,25063,0
+
+replicate groups: n_groups, n_rows, n_sequences, partition of each group in A,B,E (counts of groups per partition)
+55 155 24
+A_rna_site {'train': 42, 'val': 7, 'test': 6}
+B_rna_neighbourhood {'train': 53, 'test': 2}
+E_wt_distance {'train': 40, 'test': 15}
+
+structure (exact dot-bracket) seen in train: share of val/test sequences
+A_rna_site val 1476 0.9804
+A_rna_site test 1480 0.9851
+B_rna_neighbourhood val 1387 0.9776
+B_rna_neighbourhood test 1354 0.9631
+E_wt_distance val 672 0.9777
+E_wt_distance test 1584 0.9609
+D_dual_cold_PP7 val 1336 0.9783
+D_dual_cold_PP7 test 1159 0.9664
+D_dual_cold_MS2 val 1352 0.9778
+D_dual_cold_MS2 test 1173 0.9676
+D_dual_cold_Qb val 1356 0.9771
+D_dual_cold_Qb test 1100 0.9655
+
+same RNA in other partitions through other proteins (sequence-level, any protein), share of sequences of partition X also present in partition Y
+A_rna_site all test_in_train=0.0000 test_in_val=0.0000 val_in_train=0.0000
+B_rna_neighbourhood all test_in_train=0.0000 test_in_val=0.0000 val_in_train=0.0000
+C_lopo_PP7 heldout_PP7 test_in_train=0.8012 test_in_val=0.1342 val_in_train=0.0000
+C_lopo_MS2 heldout_MS2 test_in_train=0.8077 test_in_val=0.1366 val_in_train=0.0000
+C_lopo_Qb heldout_Qb test_in_train=0.8027 test_in_val=0.1366 val_in_train=0.0000
+D_dual_cold_PP7 heldout_PP7 test_in_train=0.0000 test_in_val=0.0000 val_in_train=0.0000
+D_dual_cold_MS2 heldout_MS2 test_in_train=0.0000 test_in_val=0.0000 val_in_train=0.0000
+D_dual_cold_Qb heldout_Qb test_in_train=0.0000 test_in_val=0.0000 val_in_train=0.0000
+E_wt_distance all test_in_train=0.0000 test_in_val=0.0000 val_in_train=0.0000
+
+excluded rows: reasons
+A_rna_site {}
+B_rna_neighbourhood {'buffer_within_2_edits_of_other_partition': 1974}
+C_lopo_PP7 {'buffer_within_2_edits_of_val': 521}
+C_lopo_MS2 {'buffer_within_2_edits_of_val': 534}
+C_lopo_Qb {'buffer_within_2_edits_of_val': 549}
+D_dual_cold_PP7 {'heldout_protein_on_dev_neighbourhood': 6701, 'dev_protein_on_test_neighbourhood': 2275, 'split_B_buffer': 1974}
+D_dual_cold_MS2 {'heldout_protein_on_dev_neighbourhood': 6689, 'dev_protein_on_test_neighbourhood': 2260, 'split_B_buffer': 1974}
+D_dual_cold_Qb {'heldout_protein_on_dev_neighbourhood': 6265, 'dev_protein_on_test_neighbourhood': 2333, 'split_B_buffer': 1974}
+E_wt_distance {}
+
+label column present in any manifest: False

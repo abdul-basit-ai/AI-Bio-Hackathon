@@ -1,0 +1,36 @@
+PASS core rg: train targets of protein 0 approx N(0,1) mean -0.003 sd 0.995
+PASS core rg: monotone in y for protein 0 (all rows) 
+PASS core rg: train targets of protein 1 approx N(0,1) mean -0.003 sd 0.995
+PASS core rg: monotone in y for protein 1 (all rows) 
+PASS core rg: train targets of protein 2 approx N(0,1) mean -0.003 sd 0.995
+PASS core rg: monotone in y for protein 2 (all rows) 
+PASS core rg: round-trip on train rows (inverse via train quantiles) median abs err 0.013, spearman 1.00000
+PASS core rg: round-trip on in-range val rows median abs err 0.024
+PASS core rg: train-row targets and inverse unchanged when non-train labels are replaced (stats fitted on train only) 
+PASS core rg: val labels never needed for fitted statistics stats dict built from y[trn][pr[trn]==k] only
+PASS core rg: protein with no train rows -> targets zero unseen-protein targets are 0 (not used in training)
+PASS core rg: protein with no train rows -> inverse is identity (prediction stays in gaussian space, NOT mapped to rscore scale) inverse output for unseen protein equals input; e.g. [-2.       -1.997998 -1.995996]
+PASS CORAL fit_rg: unseen protein falls back to pooled train quantiles range -112.0..47.2
+PASS CORAL fit_rg: train rows round trip 
+PASS OMNI make_rg: unseen protein inverse returns zeros (invalid mapping) returns constant 0 for a protein with no train rows
+PASS classical/TL per-protein rank-gauss equals core transform (train quantiles) 
+PASS core global z: inverse exact 
+PASS core global z: works for unseen protein (global train mean/sd) 
+                                       0          1           2
+protein                              PP7        MS2          Qb
+n_train                             5508       5494        5146
+train_gauss_mean               -0.000675  -0.000677   -0.000723
+train_gauss_sd                  0.998682   0.998679    0.998614
+train_roundtrip_spearman             1.0        1.0         1.0
+train_roundtrip_median_abs      0.001306   0.000931    0.001851
+val_roundtrip_spearman          0.999999   0.999999    0.999999
+val_in_range_median_abs         0.002589   0.001798    0.003008
+val_frac_outside_train_range         0.0        0.0         0.0
+val_min                      -171.497255 -70.304672 -204.123888
+train_min                    -220.479769 -86.424962 -234.453108
+n_tied_train_values                    0          0           0
+PASS real B: rank-gauss round trip monotone/high Spearman on val 
+PASS metrics.full per-protein Spearman/Pearson/R2/MAE/RMSE equals independent recomputation on original scale 
+PASS macro Spearman is mean of per-protein Spearman 
+PASS stored predictions_val y_true equals raw rscore for those row_ids (original scale) 
+PASS recomputed metrics from stored predictions match stored metrics.json (macro, MAE, RMSE, R2) macro 0.4580

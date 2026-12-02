@@ -1,0 +1,15 @@
+tag=cold_ctrl_lr0_seed123 extract_block=12 adapted_blocks=[12] mode=full trainable_pretrained=94384128 head=2376065 total_enc=106973184
+reference before adaptation: val_spearman -0.0693
+grad check: trainable_pretrained_tensors=8 with_nonzero_grad=8 frozen_with_grad=0 head_grad=1.4806
+step 63 epoch 0.50 train_loss 0.2719 val_spearman 0.0302 eval_secs 17
+step 126 epoch 0.99 train_loss 0.2850 val_spearman 0.0034 eval_secs 15
+step 189 epoch 1.49 train_loss 0.2861 val_spearman 0.1388 eval_secs 4
+step 252 epoch 1.98 train_loss 0.2509 val_spearman 0.2688 eval_secs 8
+step 315 epoch 2.48 train_loss 0.2639 val_spearman 0.1030 eval_secs 7
+step 378 epoch 2.98 train_loss 0.2620 val_spearman 0.3248 eval_secs 8
+step 441 epoch 3.47 train_loss 0.2533 val_spearman 0.2089 eval_secs 8
+step 504 epoch 3.97 train_loss 0.2509 val_spearman 0.1587 eval_secs 5
+step 567 epoch 4.46 train_loss 0.2532 val_spearman 0.2486 eval_secs 8
+step 630 epoch 4.96 train_loss 0.2558 val_spearman 0.2735 eval_secs 8
+weights changed: 0/8 tensors, mean absolute change (L2) 0.000e+00
+done cold_ctrl_lr0_seed123 val_spearman 0.3248 macro 0.2803 secs 591

@@ -1,0 +1,23 @@
+{
+ "exp_id": "DEEP_LEARNING_multitask_cnn_ss_separate_pz",
+ "split": "B",
+ "seed": 42,
+ "status": "Completed",
+ "split_fingerprint": {
+  "manifest": "B_rna_neighbourhood.csv",
+  "sha256": "85c65d014bdbc8923f7c3d4e6e0914cb03873ae5dfa4212a5a6c4bdc60f7c519",
+  "version": "v1"
+ },
+ "files": [
+  "best_MS2.pt",
+  "best_PP7.pt",
+  "best_Qb.pt",
+  "config.yaml",
+  "predictions_val.csv",
+  "repro.sh",
+  "results/metrics.json",
+  "training_log.csv"
+ ],
+ "s3_uri": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_pz/B_seed42",
+ "archive_ok": true
+}

@@ -1,0 +1,5 @@
+graph_max_edit,community_cap,train_seq,val_seq,test_seq,excluded_seq,val_nn_median,val_nn_ge4,test_nn_median,test_nn_ge4,min_cross_edit,selected
+2,300,6295,1367,1343,845,3,,3,,3,False
+2,400,6223,1352,1376,899,3,0.470,4,0.543,3,False
+3,400,6173,1364,1310,1003,4,0.644,4,0.602,3,False
+3,300,6313,1387,1354,796,4,0.655,4,0.714,3,True

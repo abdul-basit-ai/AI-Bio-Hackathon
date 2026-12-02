@@ -1,0 +1,16 @@
+cnn_ss cnn_ss_id B 123 0.4337 0.3737
+cnn_ss cnn_ss_id B 2026 0.4404 0.3782
+cnn_ss cnn_ss_agnostic B 123 0.3715 0.3684
+cnn_ss cnn_ss_agnostic B 2026 0.364 0.3626
+cnn_ss cnn_ss_idhead B 123 0.4532 0.3799
+cnn_ss cnn_ss_idhead B 2026 0.3678 0.3785
+transformer tf_seq_id B 123 0.3996 0.3698
+transformer tf_seq_id B 2026 0.3677 0.3614
+transformer tf_ss_id B 123 0.4444 0.3801
+transformer tf_ss_id B 2026 0.4145 0.3787
+multitask cnn_ss_multihead B 123 0.4516 0.3811
+multitask cnn_ss_multihead B 2026 0.3805 0.3889
+multitask cnn_ss_separate B 123 0.3662 0.3848
+multitask cnn_ss_separate B 2026 0.3971 0.3827
+multitask cnn_onehot_separate B 123 0.4212 0.3536
+multitask cnn_onehot_separate B 2026 0.3149 0.3398

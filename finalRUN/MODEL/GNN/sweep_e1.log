@@ -1,0 +1,12 @@
+ensemble_diversity gine_big_rg_scal B 42 0.5283 0.4409
+ensemble_diversity gine_big_rg_scal B 123 0.5228 0.4415
+ensemble_diversity gine_big_rg_scal B 2026 0.5287 0.4333
+ensemble_diversity gat_big_rg_scal B 42 0.5244 0.4451
+ensemble_diversity gat_big_rg_scal B 123 0.5451 0.4667
+ensemble_diversity gat_big_rg_scal B 2026 0.527 0.4429
+ensemble_diversity sage_big_rg_scal B 42 0.5405 0.458
+ensemble_diversity sage_big_rg_scal B 123 0.5296 0.461
+ensemble_diversity sage_big_rg_scal B 2026 0.5373 0.4553
+ensemble_diversity cnn_ss_id_rg_scal B 42 0.4755 0.4
+ensemble_diversity cnn_ss_id_rg_scal B 123 0.4861 0.4033
+ensemble_diversity cnn_ss_id_rg_scal B 2026 0.4597 0.3871

@@ -1,0 +1,21 @@
+group: multitask
+name: cnn_ss_separate_rg_mse
+family: DEEP_LEARNING
+model:
+  type: cnn
+  struct: true
+  cond: none
+train:
+  lr: 0.002
+  wd: 0.01
+  bs: 128
+  epochs: 60
+  patience: 12
+  loss: mse
+  delta: 1.0
+  select: macro
+  target: rg
+per_protein: true
+hypothesis: ''
+split: B
+seed: 123
