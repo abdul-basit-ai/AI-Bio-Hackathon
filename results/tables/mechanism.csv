@@ -1,0 +1,64 @@
+max_edits,feature,protein,n,spearman
+1,edit distance to wild type (closer = better),PP7,39,0.48522306843967156
+1,edit distance to wild type (closer = better),MS2,34,0.6291221515007774
+1,edit distance to wild type (closer = better),Qb,22,0.14478512671975208
+1,crystal template: base-contact identity kept,PP7,39,0.14207257815923585
+1,crystal template: base-contact identity kept,MS2,34,0.4309276661132273
+1,crystal template: base-contact identity kept,Qb,22,-0.017353620003765318
+1,crystal template: 6 strongest contacts kept,PP7,39,0.1157936992155965
+1,crystal template: 6 strongest contacts kept,MS2,34,0.4704992450061506
+1,crystal template: 6 strongest contacts kept,Qb,22,-0.03217447260438934
+1,contact model: total predicted contact,PP7,39,-0.20798950152971182
+1,contact model: total predicted contact,MS2,34,0.1489089993381622
+1,contact model: total predicted contact,Qb,22,-0.24580636764267447
+1,contact model: contact at crystal base-contact sites (vs wt),PP7,39,-0.3572059813972942
+1,contact model: contact at crystal base-contact sites (vs wt),MS2,34,0.11520531636038887
+1,contact model: contact at crystal base-contact sites (vs wt),Qb,22,0.1864934622254166
+1,contact model: contact profile similar to wt (cosine),PP7,39,0.33081395094452454
+1,contact model: contact profile similar to wt (cosine),MS2,34,0.3416327865474298
+1,contact model: contact profile similar to wt (cosine),Qb,22,0.3119630698388467
+1,contact model (cprof_main4_base.npz): base-readout at crystal sites (vs wt),PP7,39,-0.12840737893366788
+1,contact model (cprof_main4_base.npz): base-readout at crystal sites (vs wt),MS2,34,-0.18046790249007724
+1,contact model (cprof_main4_base.npz): base-readout at crystal sites (vs wt),Qb,22,0.5149957076133064
+3,edit distance to wild type (closer = better),PP7,197,0.2601281005306875
+3,edit distance to wild type (closer = better),MS2,263,0.04661754989273799
+3,edit distance to wild type (closer = better),Qb,168,-0.16073441563389756
+3,crystal template: base-contact identity kept,PP7,197,0.27473054153442905
+3,crystal template: base-contact identity kept,MS2,263,0.17286544445105903
+3,crystal template: base-contact identity kept,Qb,168,0.16165430602105132
+3,crystal template: 6 strongest contacts kept,PP7,197,0.26885957130922844
+3,crystal template: 6 strongest contacts kept,MS2,263,0.13946899165009455
+3,crystal template: 6 strongest contacts kept,Qb,168,0.12978382121114276
+3,contact model: total predicted contact,PP7,197,0.03489338525602649
+3,contact model: total predicted contact,MS2,263,0.013816664830845055
+3,contact model: total predicted contact,Qb,168,-0.20451604703161666
+3,contact model: contact at crystal base-contact sites (vs wt),PP7,197,-0.10850853933260707
+3,contact model: contact at crystal base-contact sites (vs wt),MS2,263,-0.0620691156487884
+3,contact model: contact at crystal base-contact sites (vs wt),Qb,168,-0.07700576988359879
+3,contact model: contact profile similar to wt (cosine),PP7,197,0.19340008025935834
+3,contact model: contact profile similar to wt (cosine),MS2,263,0.10360684546825134
+3,contact model: contact profile similar to wt (cosine),Qb,168,-0.016714195237996665
+3,contact model (cprof_main4_base.npz): base-readout at crystal sites (vs wt),PP7,197,0.06951522055032142
+3,contact model (cprof_main4_base.npz): base-readout at crystal sites (vs wt),MS2,263,-0.05293210803016654
+3,contact model (cprof_main4_base.npz): base-readout at crystal sites (vs wt),Qb,168,0.08007324484248009
+6,edit distance to wild type (closer = better),PP7,1328,-0.019144700805230126
+6,edit distance to wild type (closer = better),MS2,1578,-0.005030942714102174
+6,edit distance to wild type (closer = better),Qb,1140,-0.032719559464680206
+6,crystal template: base-contact identity kept,PP7,1328,0.17891308274572887
+6,crystal template: base-contact identity kept,MS2,1578,0.2810772335073664
+6,crystal template: base-contact identity kept,Qb,1140,0.05418260337876485
+6,crystal template: 6 strongest contacts kept,PP7,1328,0.19856576727886052
+6,crystal template: 6 strongest contacts kept,MS2,1578,0.2138922898969987
+6,crystal template: 6 strongest contacts kept,Qb,1140,0.07252470897462651
+6,contact model: total predicted contact,PP7,1328,0.028831670774947568
+6,contact model: total predicted contact,MS2,1578,0.037044599722441805
+6,contact model: total predicted contact,Qb,1140,-0.09535662303583022
+6,contact model: contact at crystal base-contact sites (vs wt),PP7,1328,-0.025753044447762143
+6,contact model: contact at crystal base-contact sites (vs wt),MS2,1578,-0.13613234659915457
+6,contact model: contact at crystal base-contact sites (vs wt),Qb,1140,-0.11698472110580463
+6,contact model: contact profile similar to wt (cosine),PP7,1328,0.10592146186523343
+6,contact model: contact profile similar to wt (cosine),MS2,1578,0.03253547630632995
+6,contact model: contact profile similar to wt (cosine),Qb,1140,0.0654479458475029
+6,contact model (cprof_main4_base.npz): base-readout at crystal sites (vs wt),PP7,1328,0.05900738376133573
+6,contact model (cprof_main4_base.npz): base-readout at crystal sites (vs wt),MS2,1578,-0.10713797274829573
+6,contact model (cprof_main4_base.npz): base-readout at crystal sites (vs wt),Qb,1140,-0.011364652112250411
