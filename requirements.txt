@@ -1,0 +1,19 @@
+# Python 3.11. Tested with these versions on aarch64 (NVIDIA GB10) and x86-64.
+torch>=2.4            # 2.12.0+cu130 used
+numpy
+pandas
+scipy
+scikit-learn          # HistGradientBoostingRegressor for the k-mer boosting baseline
+gemmi                 # mmCIF / PDB parsing
+rapidfuzz             # edit distances
+joblib
+matplotlib
+nbformat
+nbclient
+ipykernel
+fair-esm              # ESM-2 (650M) protein embeddings, MIT licence
+ViennaRNA             # python module `RNA`: MFE folding, base-pair probabilities (own build or conda)
+# not pip-installable, needed only for rebuilding hairpin structures from scratch (scripts/00b):
+#   RhoFold+  https://github.com/ml4bio/RhoFold  (Apache-2.0)
+# only for protein clustering (scripts/02):
+#   mmseqs2   (conda env, GPLv3, used as an external tool only)

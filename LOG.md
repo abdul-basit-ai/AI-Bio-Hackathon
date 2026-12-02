@@ -1,0 +1,32 @@
+# Overnight log (newest last). Times are UTC, spark (aarch64 GB10).
+- 00:16 folder + isolated venv (system-site-packages of surrogate-gpu + fair-esm, rapidfuzz, gemmi); mmseqs2 in conda env a51-mmseqs.
+- 00:20 PDB parse: 1,761 mmCIF -> 2,248 samples (RNA chain + touching protein chains), 0 failures.
+- 00:24 mmseqs2: only 17 PDB chains are homologs of PP7/MS2/Qb (all coat-protein complexes). They are removed from training and kept as the 'coat' validation set (59 samples).
+- 00:26 grouped split (30% identity clusters, components): train 1751 / val 219 / test 219 / coat 59.
+- 00:30 ESM2-650M embeddings for 1,782 unique chains. Hairpin + dimer features written (data/assay).
+- 00:35 model written; rotation invariance verified (max |d logit| 3e-7).
+- 00:37 training runs started in tmux: a51_train_{main,noesm,no3d}. Note: first --no_geo run killed (it still had FA coordinates; replaced by no3d = --no_fa --no_geo).
+- 00:50 results/preds/ holds a few stale group-less baseline files from a first run (the harness blocked a glob rm); the real out-of-fold predictions are in results/oof/.
+- 01:05 stage-1 (contact model) trained: main best epoch 19. Held-out protein families: test AUPRC 0.089 (prevalence 0.012), AUROC 0.848; coat-protein complexes (homologs removed from training) AUPRC 0.053, AUROC 0.795; assay dimers (native crystal hairpin) AUPRC 0.059, per-residue interface AUROC PP7 0.87 / MS2 0.79 / Qb 0.88. Sequence-only ablation (no 3D): 0.045 / 0.021 / 0.031. Random init: ~prevalence.
+- 01:20 baseline ladder (macro Spearman, OOF): gbm_seq random .39, newseq .285, newshape .242, lopo .339, lopo_strict .255; wtdist ~0.002 everywhere.
+- 01:28 PILOT: global contact summaries from an intermediate checkpoint add nothing to gbm_seq (newseq -0.006 [-0.011,0.000], lopo -0.004).
+- 01:35 PILOT outside-information rungs: crystal template +0.012 [0.006,0.016] newseq, +0.018 [0.013,0.023] lopo; phys ~0; RhoFold embedding +0.008 lopo.
+- 01:40 added per-nucleotide contact profiles + RNA-node embeddings to the extraction; neural embedding head; random-init control.
+- 02:05 main contact model final: also see results/contact_validation.json. Pilot of contact rungs on top of data-only: global summaries / template-aligned profiles ~0 (newseq +0.003, lopo -0.011). Crystal template rung is the only positive one so far (+0.012 / +0.018).
+- 02:10 my first CNN was far weaker than the Katz CNN of the team notebooks (0.20 vs ~0.36 strict). Re-implemented the Katz CNN faithfully (9x50 input incl. 5 structure roles, Conv24x5, Dense45, Adam 1e-3, bs16, 30 ep, one net per protein) and a twin with extra channels from the frozen contact-model embeddings (katz@main). The old cnn results stay in results/oof/cnn__* but are NOT used in the paper tables.
+- 02:12 started main4: contact model with extra base-contact and backbone-contact heads (n_out=4).
+- 02:30 mutation-sensitivity check: the contact model's predicted contact at crystal base-contact sites does not track rscore near the wild type; the template identity does. -> explains the null transfer (scripts/16_mechanism.py).
+- 02:35 faithful Katz CNN: newseq 0.313, lopo 0.352 macro Spearman. Its twin with frozen contact embeddings is worse (-0.023 / -0.021).
+- 02:40 GBM ladder re-run with controls on all five regimes (85 prediction files). Killed my own stuck joblib workers by PID (a blanket `pkill -f loky` was rightly blocked by the harness, it could have hit other users' workers).
+- 03:00 paired deltas vs data-only twin (macro Spearman, 95% CI): template +0.014 A, +0.006 B, +0.017 C, +0.017 D; physics ~0; RhoFold embedding ~0; frozen contact model ~0 or negative; controls shuffled / no3d ~0; untrained-network control +0.023 on A (!), so contact-feature gains on A are not evidence of learned contacts.
+- 03:08 added explicit 3D geometry descriptors of the RhoFold hairpins (15 numbers): slightly harmful (-0.004 to -0.015).
+- 03:10 main4 (base/backbone heads) finished: coat AUROC 0.85, dimers 0.83; base-readout at crystal sites still does not track rscore.
+- 03:20 Katz + scalar template features: +0.021 C, +0.011 B, -0.006 A. End-to-end fine-tuning (pretrained main vs random init, 4 epochs): A 0.275 vs 0.236 (+0.039 [0.013, 0.053] paired), C 0.313 vs 0.311.
+- 03:30 ensembles (standardised mean of OOF predictions): katz + boosting beats both members by +0.037..+0.039 on A/B; adding the template gives +0.027 C, +0.016 D, +0.009 B, +0.003 A (paired vs data-only ensemble). Best model = ens_tmpl.
+- 03:40 design stage: smoke test showed random sequences did not fold into the designed hairpin -> objective now penalises 3 per base pair of MFE-structure mismatch (all designs valid afterwards). GNRPA vs best-of-N, budget 3,000, 8 seeds: GNRPA wins on model A, not on independent judge B (PP7 -0.08, MS2 -0.29, Qb +0.18); template prior on MS2: +1.16, 8/8. Trust-region variant does not fix the proxy gap.
+- 03:55 figures 1-5, executed notebook, README, THIRD_PARTY, requirements, .gitignore. Stale pilot outputs (oof_pilot, tmp_eval, preds) removed.
+- 04:05 started: newshape fine-tuning (pretrained vs scratch) and 3 extra seeds of the Katz CNN (with and without template), to make the ensemble comparison fairer; if they finish they replace nothing, they extend results/tables via tag `seeds`.
+- 04:25 newshape fine-tuning done: pretrained vs scratch +0.005 [-0.005, 0.022] (n.s.). So pretraining helps fine-tuning only on new sequence neighbourhoods (+0.039).
+- 04:30 per-protein template deltas: the gain is concentrated in PP7 (and Q-beta on new proteins); MS2 ~0 on new proteins; Q-beta loses on new design classes. README claims tempered accordingly.
+- 05:00 3 extra seeds of the Katz CNN (with/without template). Averaging 4 seeds = +0.039 A, +0.040 B, +0.018 C, +0.034 D over one seed: most of the earlier "ensemble" gain was seed variance. Re-paired the template against the seed-averaged twin: +0.005 A, +0.003 B (n.s.), +0.031 C, +0.021 D. Best model = ens4_tmpl (macro Spearman 0.368 / 0.327 / 0.400 / 0.342 on A / B / C / D).
+- 05:10 figures 1-6, notebook (13 code cells, 0 errors) and README rebuilt from results/tables. Out-of-fold predictions (results/oof*, ~110 MB) are git-ignored; scripts regenerate them.
