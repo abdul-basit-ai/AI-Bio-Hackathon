@@ -2,7 +2,7 @@
 
 Question: can outside information (pretrained RNA-protein models, external affinity data, folding software) improve assay-specific function prediction beyond models trained on the hackathon data alone? Answer, within what was tested: no reliable improvement; the gains came from target handling and a structure-aware graph model.
 
-Start here: `MODEL/RESULTS/EXECUTIVE_SUMMARY.md` (1 to 2 pages), then `MODEL/RESULTS/FINAL_RESEARCH_REPORT.md` (full report with confidence intervals, errata and reproduction), `MODEL/RESULTS/limitations.md`, and the plain-language `MODEL/RESULTS/researchreportsimple.md`. Splits and leakage guide: `Splitdata/SPLIT_AND_LEAKAGE_GUIDE.md`.
+Start here: `MODEL/RESULTS/EXECUTIVE_SUMMARY.md` (1 to 2 pages), then `MODEL/RESULTS/FINAL_RESEARCH_REPORT.md` (full report with confidence intervals, errata and reproduction), `MODEL/RESULTS/limitations.md`, and the plain-language `MODEL/RESULTS/FINAL_RESEARCH_REPORT.md (Appendix A)`. Splits and leakage guide: `Splitdata/SPLIT_AND_LEAKAGE_GUIDE.md`.
 
 ## Strongest verified results (held-out TEST; macro per-protein Spearman; 95% paired grouped-bootstrap CIs)
 
