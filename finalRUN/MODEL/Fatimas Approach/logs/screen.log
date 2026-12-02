@@ -1,9 +1,0 @@
-B_b4_esm_s42 macro 0.3226 pooled 0.3983 ep 4 params 758243 t 42
-B_b11_esm_s42 macro 0.3588 pooled 0.4288 ep 4 params 758243 t 43
-B_b8_omniprot_s42 macro 0.3371 pooled 0.4119 ep 4 params 991203 t 38
-B_b8_nocross_s42 macro 0.3423 pooled 0.4172 ep 4 params 625635 t 31
-B_b8_nobio_s42 macro 0.3277 pooled 0.3975 ep 4 params 744675 t 38
-B_b8_nostruct_s42 macro 0.3568 pooled 0.4289 ep 4 params 745763 t 33
-B_b8_noprot_pid_s42 macro 0.3397 pooled 0.4023 ep 9 params 459362 t 29
-B_b8_noprot_s42 macro 0.3467 pooled 0.4239 ep 4 params 458978 t 22
-B_b8_nobio_nostruct_s42 macro 0.3369 pooled 0.4136 ep 4 params 732195 t 37
