@@ -13,6 +13,14 @@
 
 </div>
 
+<p align="center">
+  <a href="https://youtu.be/UTiiLsoFF9Q">
+    <img src="https://img.youtube.com/vi/UTiiLsoFF9Q/maxresdefault.jpg" width="72%" alt="Video story of the project on YouTube">
+  </a>
+  <br>
+  <a href="https://youtu.be/UTiiLsoFF9Q"><img src="https://img.shields.io/badge/%E2%96%B6%20Watch-the%20video%20story%20of%20the%20project-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch on YouTube"></a>
+</p>
+
 > **Problem.** Given an RNA hairpin (sequence + secondary structure) and a phage coat protein (PP7, MS2 or Qβ), predict how strongly they bind (`rscore`), and test whether **outside information** (pretrained foundation models, external affinity data, folding software) beats models trained on the hackathon data alone.
 >
 > **Answer.** A **structure-aware graph neural network** trained on the hackathon data wins. Pretrained foundation models and external data did **not** reliably help.
@@ -73,6 +81,20 @@ Each RNA becomes a graph: one node per nucleotide, with **backbone edges** and *
 |:---:|---|---|:---:|:---:|:---:|:---:|:---:|
 | 🥇 | **GNN_prior** (v2) | v1 + 11 wild-type template prior features at the head | **0.423** | 0.446 | 0.405 | **0.383** | **0.330** |
 | 🥈 | **GNN naive** (v1, locked) | `sage_big_rg_scal`; protein-agnostic form for C/D | 0.407 | **0.449** | **0.415** | 0.361 | 0.323 |
+
+#### 🏗️ GNN architecture
+
+<p align="center">
+  <a href="MODEL/PRESENTATION/video/out/pp7_gnn_template_15s.mp4">
+    <img src="MODEL/PRESENTATION/video/out/pp7_gnn_template_15s_preview.gif" width="85%" alt="Animation: PP7 crystal template turned into the RNA graph used by the GNN">
+  </a>
+</p>
+<p align="center"><sub>🎞️ <b>From crystal to graph (15 s).</b> PP7 bound to its RNA hairpin (crystal 2QUX), nucleotides coloured by protein contacts. The hairpin becomes a graph (nucleotide nodes, backbone and base-pair edges, plus the protein-contact footprint), and message passing pools it into one RNA vector. <a href="MODEL/PRESENTATION/video/out/pp7_gnn_template_15s.mp4">Full-quality MP4</a></sub></p>
+
+<p align="center">
+  <img src="MODEL/PRESENTATION/video/out/fig7_gnn_template_pipeline.png" width="100%" alt="GNN_prior architecture pipeline">
+</p>
+<p align="center"><sub>🧭 <b>GNN_prior, end to end.</b> <b>Top:</b> RNA sequence + fold → graph → GraphSAGE × 4 blocks → mean pool (128). <b>Middle, orange (our addition):</b> the protein footprint from the crystal structures (PP7 2QUX, MS2 1ZDI, Qβ 4L8H) is compared between variant and wild type and summarised into 11 template features. <b>Bottom:</b> protein-id embedding (16) and 5 global numbers. All are concatenated (160) → MLP head (256 hidden) → rank-gauss prediction, mapped back to rscore and averaged over 3 seeds.</sub></p>
 
 - **GNN_prior** improves on held-out proteins (supported on C_MS2 and C_Qb) and is suggestive on B (+0.016, CI 0.001 to 0.032). It is a post-hoc addendum, run after the v1 test numbers were known.
 - **Why the GNN wins:** on validation, base-pair edges add +0.016 and the rank-gauss target adds +0.043 (right panel of the first figure).
