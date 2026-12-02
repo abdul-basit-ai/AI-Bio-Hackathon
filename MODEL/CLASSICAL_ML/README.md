@@ -6,52 +6,29 @@ We ran 8 classical regressors on the same 213 features, on all frozen splits (A,
 We then tried per-protein target transforms and added OMNI embedding PCA components to the trees (split B only).
 Headline: all models sit at about 0.36 to 0.38 validation macro Spearman on B. ExtraTrees with rank-gauss target is the strongest on locked test B (0.376, 3 seeds), below the locked GNN (about 0.40). Ridge is the floor (test 0.343).
 
-## Models we tried
+## Models we tried and results
 
-| Name | Idea | Key setting |
-|---|---|---|
-| ridge | Linear, L2 | alpha=10 |
-| elastic_net | Linear, L1+L2 | alpha=0.01, l1_ratio=0.3, max_iter=5000 |
-| random_forest | Bagged trees | 300 trees, min_samples_leaf=3, max_features=0.3 |
-| extra_trees | Random-split trees | 400 trees, min_samples_leaf=2, max_features=0.5 |
-| lightgbm | Gradient boosting | 600 trees, lr 0.03, 31 leaves, subsample 0.8, colsample 0.5, lambda 1 |
-| xgboost | Gradient boosting | 600 trees, lr 0.03, depth 6, subsample 0.8, colsample 0.5, hist |
-| catboost | Gradient boosting | 800 iterations, lr 0.05, depth 6 |
-| svr | Kernel regression | RBF, C=3, epsilon=0.1, gamma=scale |
-| kernel_ridge | Kernel ridge, RBF | alpha=1; defined in the script, no result found in the folder or registry |
-| target_transform | LightGBM and ExtraTrees with 3 targets | per-protein z, clipped z (2nd percentile to max), rank-gauss |
-| omni_plus_features | Same two trees plus PCA of OMNI block-10 embeddings | PCA 0, 16, 64 components, rank-gauss target |
+All numbers are VAL (validation), seed 42, one run each, unless the TEST column says otherwise. Macro = mean per-protein Spearman (primary metric). Split B is the primary split. Source: `sweep_seed42.log`, `target_transform/results_B.json`, `omni_plus_features/results_B.json` and `MODEL/RESULTS/experiment_registry.csv`.
 
-## Results
+| Name | Idea | Key setting | B macro (VAL) | B pooled (VAL) | A macro (VAL) | E macro (VAL) | B macro (TEST) |
+|---|---|---|---|---|---|---|---|
+| ridge | Linear, L2 | alpha=10 | 0.366 | 0.267 | 0.358 | 0.283 | 0.343 (seed 42) |
+| elastic_net | Linear, L1+L2 | alpha=0.01, l1_ratio=0.3, max_iter=5000 | 0.361 | 0.256 | 0.358 | 0.288 | not run |
+| random_forest | Bagged trees | 300 trees, min_samples_leaf=3, max_features=0.3 | 0.380 | 0.363 | 0.412 | 0.289 | not run |
+| extra_trees | Random-split trees | 400 trees, min_samples_leaf=2, max_features=0.5 | 0.384 | 0.357 | 0.418 | 0.306 | not run |
+| lightgbm | Gradient boosting | 600 trees, lr 0.03, 31 leaves, subsample 0.8, colsample 0.5, lambda 1 | 0.368 | 0.332 | 0.391 | 0.267 | not run |
+| xgboost | Gradient boosting | 600 trees, lr 0.03, depth 6, subsample 0.8, colsample 0.5, hist | 0.357 | 0.316 | 0.397 | 0.273 | not run |
+| catboost | Gradient boosting | 800 iterations, lr 0.05, depth 6 | 0.374 | 0.345 | 0.382 | 0.275 | not run |
+| svr | Kernel regression | RBF, C=3, epsilon=0.1, gamma=scale | 0.365 | 0.403 | 0.407 | 0.302 | not run |
+| kernel_ridge | Kernel ridge, RBF | alpha=1; defined in the script | no result found in the folder or registry | - | - | - | - |
+| target_transform | LightGBM and ExtraTrees with 3 targets: per-protein z, clipped z (2nd percentile to max), rank-gauss | same settings as above | LightGBM / ExtraTrees: z 0.379 / 0.377; clipped z 0.385 / 0.380; rank-gauss 0.397 / 0.404 | - | - | - | ExtraTrees rank-gauss, 3 seeds: 0.376 +- 0.002 (VAL 0.402) |
+| omni_plus_features | Same two trees plus PCA of OMNI block-10 embeddings, rank-gauss target | PCA 16 or 64 components | LightGBM / ExtraTrees: PCA 16 0.392 / 0.400; PCA 64 0.380 / 0.399 | - | - | - | not run |
 
-All numbers below are VAL (validation), seed 42, one run each. Macro = mean per-protein Spearman (primary metric). Source: `sweep_seed42.log` and `MODEL/RESULTS/experiment_registry.csv`. Split B is the primary split.
+![Classical models, split B, VAL macro Spearman](figures/classical_val_B.png)
 
-| Model | B macro | B pooled | A macro | E macro |
-|---|---|---|---|---|
-| ridge | 0.366 | 0.267 | 0.358 | 0.283 |
-| elastic_net | 0.361 | 0.256 | 0.358 | 0.288 |
-| lightgbm | 0.368 | 0.332 | 0.391 | 0.267 |
-| xgboost | 0.357 | 0.316 | 0.397 | 0.273 |
-| catboost | 0.374 | 0.345 | 0.382 | 0.275 |
-| random_forest | 0.380 | 0.363 | 0.412 | 0.289 |
-| extra_trees | 0.384 | 0.357 | 0.418 | 0.306 |
-| svr | 0.365 | 0.403 | 0.407 | 0.302 |
+Figure: VAL macro Spearman on split B for the 8 classical models (seed 42); linear baselines are gray.
 
-C_* and D_* (held-out protein) macro values are in `sweep_seed42.log` (all between 0.34 and 0.42).
-
-Split B, VAL macro Spearman, seed 42, variants (`target_transform/results_B.json`, `omni_plus_features/results_B.json`):
-
-| Variant | LightGBM | ExtraTrees |
-|---|---|---|
-| per-protein z target | 0.379 | 0.377 |
-| clipped z target | 0.385 | 0.380 |
-| rank-gauss target | 0.397 | 0.404 |
-| rank-gauss + OMNI PCA 16 | 0.392 | 0.400 |
-| rank-gauss + OMNI PCA 64 | 0.380 | 0.399 |
-
-Locked TEST, split B, from `MODEL/RESULTS/FINAL_RESEARCH_REPORT.md` section 5.1 (macro Spearman): Ridge seed 42: 0.343 (VAL 0.366). ExtraTrees rank-gauss, 3 seeds: 0.376 +- 0.002 (VAL 0.402). Locked GNN single seed mean: 0.397; seed-averaged 0.407.
-
-Figure: [fig03_model_comparison_test.png](../RESULTS/figures/fig03_model_comparison_test.png) (test comparison of model families).
+Note: C_* and D_* (held-out protein) macro values are in `sweep_seed42.log` (all between 0.34 and 0.42). TEST numbers are locked, from `MODEL/RESULTS/FINAL_RESEARCH_REPORT.md` section 5.1. For comparison, the locked GNN on test B has a single-seed mean of 0.397 (seed-averaged 0.407). Project-wide test comparison: `MODEL/RESULTS/figures/fig03_model_comparison_test.png`.
 
 So what: trees beat linear models, but only by about 0.02 macro; rank-gauss target helps trees (+0.02); OMNI PCA gives no gain. All differences inside this folder are from one seed, so small gaps are noise-level.
 

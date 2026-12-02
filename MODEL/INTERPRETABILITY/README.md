@@ -6,40 +6,43 @@ All analyses use validation rows of split B only. Test labels and test predictio
 Importance is not causality. The RNAs are designed variants of three wild-type hairpins, so position, length, fold and design class are confounded.
 Narrative files: `FINAL_FINDINGS.md` (newest, Q-A to Q-D) and `FINDINGS.md` (first round: trees, errors, GNN attribution, embeddings).
 
-## Analyses
-| id | analysis | folder |
-|---|---|---|
-| 1 | Tree feature importance (permutation, SHAP) | `scripts/a1_trees.py` |
-| 2 | Error analysis and model complementarity | `scripts/a2_errors.py` |
-| 3 | GNN masking, substitution scan, edge ablation | `scripts/a3_gnn.py` |
-| 4 | Embeddings (PCA, t-SNE) | `scripts/a4_embed.py` |
-| 5 | Tree vs GNN comparison figures | `scripts/a5_figs.py` |
-| 6 | Fold novelty (share of val folds seen in training) | `fold_novelty/run.py` |
-| Q-A | Why per-protein rank-gauss helps | `final/scripts/qa_ranktransform.py` |
-| Q-B | Why the GNN works (ablation pairs, distance to training) | `final/scripts/qb_*.py` |
-| Q-C | Why external information did not help (probe, evidence table) | `final/scripts/qc_*.py` |
-| Q-D | Biology, descriptive only | summarised in `FINAL_FINDINGS.md` |
+## Analyses and findings
+All numbers are VALIDATION, split B, macro per-protein Spearman unless stated.
 
-## Key findings (all VALIDATION, split B, macro per-protein Spearman unless stated)
-| topic | finding | number |
-|---|---|---|
-| Trees | mfe is the top descriptor. Lower mfe gives higher prediction | raw Spearman -0.35 PP7, -0.27 MS2, -0.23 Qb |
-| Trees | SHAP profiles are almost the same across proteins | rank correlation 0.97 to 0.99 |
-| Trees | protein identity acts mostly as an offset | permutation drop 0.02 to 0.06 |
-| GNN edges at inference (3 seeds) | baseline 0.442; pair edges zeroed 0.210; backbone zeroed 0.321; all zeroed 0.134 | reliance, not necessity |
-| GNN edges retrained | base-pair edges add 0 to +0.03 when retrained; no-edge control is one seed | +0.068 no-edge to backbone (seed 42) |
-| Regions | per-nucleotide masking is largest at 5' overhang, lowest at bulge or internal loop | 0.15 to 0.17 vs 0.07 to 0.08 |
-| Tree vs GNN | agree at region level, weakly per position | 0.75 to 0.79 region |
-| Rank-gauss (Q-A) | gain is not just scale equalisation. Per-protein z gives no gain | z 0.3975, per-protein z 0.3978, rank-gauss 0.4427 (3 seeds each) |
-| Rank-gauss (Q-A) | paired cluster-bootstrap on 3-seed mean prediction | macro +0.029 (95% CI 0.012 to 0.046) |
-| Rank-gauss (Q-A) | no gain in original-scale error | RMSE 19.26 to 19.79 (worse in 3/3 seeds) |
-| Distance (Q-B) | performance falls with edit distance to nearest training sequence | 3 edits 0.532, 4: 0.430, 5: 0.404, 6+: 0.393; all 0.467 |
-| External info (Q-C) | no helpful variant found | GNN 0.443 vs CORAL 0.287 to 0.299, Omni 0.312 to 0.323; hybrids with GNN negative |
-| External info (Q-C) | external MS2 affinity feature | 0.409 vs 0.409 (3 seeds) |
-| External info (Q-C) | external -dG vs rscore on identical sequences | MS2 -0.04 (n=234), PP7 -0.08, Qb +0.01 |
-| Top binders | recall of true top 10% in predicted top 10% (chance 0.10) | 0.38 PP7, 0.18 MS2, 0.18 Qb |
-| Stable folds | skill collapses when mfe is below -10 | Spearman about 0 to 0.2 |
-| Embeddings | pooled GNN vector is protein independent; PC1 tracks within-protein rscore percentile | PC1 corr 0.36 to 0.37 |
+| id | analysis (script) | findings | numbers |
+|---|---|---|---|
+| 1 | Tree feature importance, permutation and SHAP (`scripts/a1_trees.py`) | mfe is the top descriptor; lower mfe gives higher prediction. SHAP profiles are almost the same across proteins. Protein identity acts mostly as an offset | raw Spearman with mfe -0.35 PP7, -0.27 MS2, -0.23 Qb; SHAP rank correlation 0.97 to 0.99; permutation drop 0.02 to 0.06 |
+| 2 | Error analysis and model complementarity (`scripts/a2_errors.py`) | Top binders are found only weakly. Skill collapses for stable folds | recall of true top 10% in predicted top 10% (chance 0.10): 0.38 PP7, 0.18 MS2, 0.18 Qb; Spearman about 0 to 0.2 when mfe is below -10 |
+| 3 | GNN masking, substitution scan, edge ablation (`scripts/a3_gnn.py`) | The GNN relies on edges at inference (reliance, not necessity). Masking is largest at the 5' overhang and lowest at a bulge or internal loop | baseline 0.442; pair edges zeroed 0.210; backbone zeroed 0.321; all zeroed 0.134 (3 seeds); region masking 0.15 to 0.17 vs 0.07 to 0.08 |
+| 4 | Embeddings, PCA and t-SNE (`scripts/a4_embed.py`) | Pooled GNN vector is protein independent; PC1 tracks within-protein rscore percentile | PC1 corr 0.36 to 0.37 |
+| 5 | Tree vs GNN comparison figures (`scripts/a5_figs.py`) | Agree at region level, weakly per position | 0.75 to 0.79 region |
+| 6 | Fold novelty (`fold_novelty/run.py`) | Most val folds were seen in training | 97.7% of val rows |
+| Q-A | Why per-protein rank-gauss helps (`final/scripts/qa_ranktransform.py`) | Gain is not just scale equalisation. Per-protein z gives no gain. No gain in original-scale error | z 0.3975, per-protein z 0.3978, rank-gauss 0.4427 (3 seeds each); paired cluster-bootstrap macro +0.029 (95% CI 0.012 to 0.046); RMSE 19.26 to 19.79 (worse in 3/3 seeds) |
+| Q-B | Why the GNN works: ablation pairs, distance to training (`final/scripts/qb_*.py`) | Base-pair edges add little when retrained (no-edge control is one seed). Performance falls with edit distance to nearest training sequence | +0 to +0.03 retrained; +0.068 no-edge to backbone (seed 42); 3 edits 0.532, 4: 0.430, 5: 0.404, 6+: 0.393; all 0.467 |
+| Q-C | Why external information did not help: probe, evidence table (`final/scripts/qc_*.py`) | No helpful variant found. Hybrids with the GNN are negative | GNN 0.443 vs CORAL 0.287 to 0.299, Omni 0.312 to 0.323; external MS2 affinity feature 0.409 vs 0.409 (3 seeds); external -dG vs rscore: MS2 -0.04 (n=234), PP7 -0.08, Qb +0.01 |
+| Q-D | Biology, descriptive only (summarised in `FINAL_FINDINGS.md`) | Not a numeric analysis | none |
+
+So what: the GNN uses structure (edges, stems, overhangs), rank-gauss helps ranking but not absolute error, and skill drops for sequences far from training.
+
+![Which descriptor groups carry the signal for LightGBM and ExtraTrees (permutation, validation B)](figures/trees_group_permutation.png)
+
+Figure 1: permutation drop per descriptor group for the tree models (analysis 1). Position-wise nucleotides matter most; protein identity is small.
+
+![GNN macro Spearman when edges are zeroed at inference](figures/gnn_edge_ablation.png)
+
+Figure 2: GNN with edges zeroed at inference, 3 seeds (analysis 3). Baseline 0.442 falls to 0.134 with no edges.
+
+![GNN sensitivity to masking whole structural regions](figures/gnn_region_masking.png)
+
+Figure 3: masking whole structural regions (analysis 3). Stems and overhangs change the output most; bulges and internal loops least.
+
+![Rank-gauss target distributions and weight of extreme rows](final/figures/fig_a_rscore_distributions_rankgauss.png)
+
+Figure 4: rscore before and after per-protein rank-gauss, and the weight of the 6% extreme rows (Q-A). Training rows, with validation GNN residual shares.
+
+![Performance versus distance to the training set](final/figures/fig_b_performance_vs_train_distance.png)
+
+Figure 5: validation Spearman falls with edit distance to the nearest training sequence (Q-B). Distance is confounded with length and mfe.
 
 ## Method step by step
 1. Trees. Input: train and val of B. Refit LightGBM and ExtraTrees (per-protein rank-gauss target, seed 42). Output: permutation drop per feature group (5 repeats) and LightGBM SHAP. ExtraTrees SHAP was dropped.

@@ -6,44 +6,38 @@
 - Later we added a per-protein rank-gauss target (folders `frozen_rg`, `intermediate_rg`) and a hybrid with the GNN (`hybrid_gnn`).
 - Outcome: intermediate blocks beat the original feature (about 0.33 to 0.38 Spearman on split B, VAL). Adapting blocks gave no gain. Everything stays well below the best GNN (0.497 Spearman, 0.413 macro, seed 42, VAL).
 
-## Models we tried
+## Models we tried and results
+
 All models use RNA input and protein input. The protein enters as its amino-acid sequence inside the Omni input text (`<protein>AA<EOS><RNA>SEQ<EOS>`, RNA written with T). It is not a protein id. There are no separate per-protein models, except the "per-protein output heads" variant (three output units).
 
-| Name | Folder | Idea | Key setting |
-|---|---|---|---|
-| B1 frozen | `frozen` | Final ln_f output, MLP head | first token (and first + RNA-mean) |
-| B2 frozen intermediate | `frozen_intermediate` | Features from one block | block 10 (best), block 22, concat blocks 4+10, learnable block weights |
-| B3 shallow adaptation | `intermediate` | Fine-tune 1 block, cold head | block 12, lr 1e-6, 94.4M trainable; control with lr 0 |
-| B4 deep adaptation | `deep_intermediate` | Fine-tune 2 or 4 blocks | blocks 11-12, blocks 9-12, lr 1e-6 |
-| B4 LoRA | `lora` | LoRA on 4 blocks | rank 16, alpha 32, blocks 9-12, lr 1e-4 |
-| B2 rank-gauss | `frozen_rg` | B2 block 10, new target | per-protein rank-gauss; variants base, hireg, vhireg, phead, phead_hireg |
-| B3 rank-gauss | `intermediate_rg` | B3 control with rank-gauss | block 12, lr 1e-6 vs lr 0 |
-| Hybrid | `hybrid_gnn` | GNN plus frozen Omni block-10 features | pre / concat / gated; results are in `MODEL/GNN/FINDINGS.md` |
-
-## Results
 All numbers are VAL (validation partition), split B. No test data was touched. Source: `FINDINGS.md` in this folder. Spearman = pooled; macro = mean of per-protein Spearman.
 
-| Model | Seeds | Spearman | Macro Spearman |
-|---|---|---|---|
-| B1 first token | 3 | 0.329 +- 0.007 | 0.268 |
-| B1 first + RNA-mean | 3 | 0.320 +- 0.023 | 0.261 |
-| B2 block 10, first + protein-mean + RNA-mean | 3 | 0.377 +- 0.005 | 0.312 |
-| B2 block 22, same pooling | 3 | 0.373 +- 0.005 | 0.306 |
-| B2 concat blocks 4+10 | 3 | 0.376 +- 0.006 | 0.306 |
-| B2 learnable weights, blocks 4,8,12,16,20 | 3 | 0.357 +- 0.029 | 0.298 |
-| B2 block 10, ensemble of 3 seeds | 3 | 0.392 | 0.322 |
-| B3 adapt block 12 (lr 1e-6) | 2 | 0.341 | 0.293 |
-| B3 control (lr 0) | 2 | 0.337 | 0.289 |
-| B4 adapt blocks 11-12 | 1 | 0.309 | 0.281 |
-| B4 adapt blocks 9-12 | 1 | 0.331 | 0.290 |
-| B4 LoRA r16, blocks 9-12 (2.75M trainable) | 1 | 0.334 | 0.279 |
-| B2 block 10, rank-gauss, low reg | 3 | 0.392 +- 0.009 | 0.323 |
-| B2 block 10, rank-gauss, per-protein heads | 3 | 0.392 +- 0.011 | 0.318 |
-| B2 block 10, rank-gauss, hireg | 3 | 0.377 | 0.313 |
-| B2 block 10, rank-gauss, very strong reg | 3 | 0.380 | 0.316 |
-| B3 block 12, rank-gauss (lr 1e-6 vs lr 0, 1 seed) | 1 | 0.363 vs 0.361 | 0.302 vs 0.308 |
-| Reference: LightGBM (seed 42) | 1 | 0.332 | 0.368 |
-| Reference: best GNN (seed 42) | 1 | 0.497 | 0.413 |
+| Name | Folder | Idea and key setting | Split / label | Seeds | Spearman | Macro Spearman |
+|---|---|---|---|---|---|---|
+| B1 first token | `frozen` | Final ln_f output, MLP head; first token | B, VAL | 3 | 0.329 +- 0.007 | 0.268 |
+| B1 first + RNA-mean | `frozen` | Same, first + RNA-mean | B, VAL | 3 | 0.320 +- 0.023 | 0.261 |
+| B2 block 10, first + protein-mean + RNA-mean | `frozen_intermediate` | Features from block 10 (best) | B, VAL | 3 | 0.377 +- 0.005 | 0.312 |
+| B2 block 22, same pooling | `frozen_intermediate` | Block 22 | B, VAL | 3 | 0.373 +- 0.005 | 0.306 |
+| B2 concat blocks 4+10 | `frozen_intermediate` | Concat of two blocks | B, VAL | 3 | 0.376 +- 0.006 | 0.306 |
+| B2 learnable weights, blocks 4,8,12,16,20 | `frozen_intermediate` | Learnable block weights | B, VAL | 3 | 0.357 +- 0.029 | 0.298 |
+| B2 block 10, ensemble of 3 seeds | `frozen_intermediate` | Average of 3 seeds | B, VAL | 3 | 0.392 | 0.322 |
+| B3 adapt block 12 (lr 1e-6) | `intermediate` | Fine-tune 1 block, cold head, 94.4M trainable | B, VAL | 2 | 0.341 | 0.293 |
+| B3 control (lr 0) | `intermediate` | Same pipeline, block lr 0 | B, VAL | 2 | 0.337 | 0.289 |
+| B4 adapt blocks 11-12 | `deep_intermediate` | Fine-tune 2 blocks, lr 1e-6 | B, VAL | 1 | 0.309 | 0.281 |
+| B4 adapt blocks 9-12 | `deep_intermediate` | Fine-tune 4 blocks, lr 1e-6 | B, VAL | 1 | 0.331 | 0.290 |
+| B4 LoRA r16, blocks 9-12 (2.75M trainable) | `lora` | LoRA rank 16, alpha 32, lr 1e-4 | B, VAL | 1 | 0.334 | 0.279 |
+| B2 block 10, rank-gauss, low reg | `frozen_rg` | B2 block 10, per-protein rank-gauss target | B, VAL | 3 | 0.392 +- 0.009 | 0.323 |
+| B2 block 10, rank-gauss, per-protein heads | `frozen_rg` | Same, variant phead | B, VAL | 3 | 0.392 +- 0.011 | 0.318 |
+| B2 block 10, rank-gauss, hireg | `frozen_rg` | Same, variant hireg | B, VAL | 3 | 0.377 | 0.313 |
+| B2 block 10, rank-gauss, very strong reg | `frozen_rg` | Same, variant vhireg | B, VAL | 3 | 0.380 | 0.316 |
+| B3 block 12, rank-gauss (lr 1e-6 vs lr 0) | `intermediate_rg` | B3 control with rank-gauss | B, VAL | 1 | 0.363 vs 0.361 | 0.302 vs 0.308 |
+| Hybrid GNN + Omni block-10 | `hybrid_gnn` | pre / concat / gated; results are in `MODEL/GNN/FINDINGS.md` | B, VAL | 3 | see GNN FINDINGS | see GNN FINDINGS |
+| Reference: LightGBM | none | Tree model | B, VAL | 1 (seed 42) | 0.332 | 0.368 |
+| Reference: best GNN | none | Graph model | B, VAL | 1 (seed 42) | 0.497 | 0.413 |
+
+![Macro Spearman (VAL, split B) for the OMNI variants and the references](figures/omni_macro_val.png)
+
+Figure: macro Spearman on split B, VAL, for the OMNI rows above (blue) and the LightGBM and GNN references (gray).
 
 Other splits, rank-gauss block 10, seed 42, VAL, Spearman / macro: A 0.398/0.352, D_PP7 0.378/0.288, D_MS2 0.348/0.333, D_Qb 0.405/0.347, C_PP7 0.379/0.288, C_MS2 0.346/0.342, C_Qb 0.409/0.356, E 0.330/0.249.
 

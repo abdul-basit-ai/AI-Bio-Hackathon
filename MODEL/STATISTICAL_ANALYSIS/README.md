@@ -19,8 +19,8 @@ The same rule is applied to all six metrics. Macro Spearman is the primary metri
 - Sensitivity run grouped by `sequence_id` (not counted in the multiple-comparison count).
 - Independent metric recomputation, and a replicate-reliability recheck.
 
-## Results
-All rows below are locked TEST, split B, macro Spearman, grouped by `cluster_id`, 2000 resamples. Source: `MODEL/RESULTS/statistical_uncertainty.csv`. Seeds 42, 123, 2026 unless stated (T7 uses 42, 123, 7).
+## Comparisons and results
+All rows are locked TEST, split B, macro Spearman, grouped by `cluster_id`, 2000 resamples. Source: `MODEL/RESULTS/statistical_uncertainty.csv`. Seeds 42, 123, 2026 unless stated (T7 uses 42, 123, 7).
 
 | comparison (A vs B) | diff | 95% CI | seeds A>B | verdict | BH q |
 |---|---|---|---|---|---|
@@ -39,6 +39,18 @@ All rows below are locked TEST, split B, macro Spearman, grouped by `cluster_id`
 Over all 70 primary units: 34 supported, 15 suggestive, 21 not supported. 45 of 70 have BH q < 0.05. Supported or suggestive units with q at or above 0.05 include T1 on A (0.050) and B (0.060), T8c (0.051), T9 on D_Qb (0.067).
 
 The earlier validation dry run (B, 3 seeds) gave the same direction for T1, T2, T3, T5, T6 (negative), T7 (null) and T8. T4 depended on the configuration (+0.037 for rel big, about 0 for the two id-both pairs). Values are in `results/val_dryrun_statistical_uncertainty.csv`.
+
+![Model comparison with paired bootstrap CIs on TEST](../PRESENTATION/figures/fig03_model_comparison_test.png)
+
+Figure: TEST scores with 95% cluster-bootstrap CIs for the models compared above (A, B, E top; C, D bottom).
+
+![External information paired differences on TEST](../PRESENTATION/figures/fig08_external_information.png)
+
+Figure: paired differences for T5 to T7 on TEST split B (left); hybrids with CORAL are clearly worse, the others include zero.
+
+![Rank-gauss vs original target, paired on TEST](../PRESENTATION/figures/fig06_rankgauss_ablation.png)
+
+Figure: T1 on A, B and E with paired CIs (rel architecture, not the locked sage). Ranking improves on A and B; E is not supported.
 
 ## Step by step
 1. Build the bootstrap (`paired_bootstrap.py`). Input: two prediction files, group ids. Method: draw clusters with replacement, recompute metrics per draw (tie-aware weighted ranks, tested against scipy; `tests/`). Output: difference, CI, fraction of draws with A better.

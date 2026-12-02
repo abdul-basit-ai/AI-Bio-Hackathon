@@ -6,31 +6,31 @@ We added all 11 to the row scalars (16 in total), with no selection and no tunin
 This was a one-time post-hoc TEST run: v1 test results were already known. Test was run once after the addendum manifest was locked.
 Outcome: no reliable gain on A, B, E (seen proteins). Gain on held-out protein only for C_MS2 (+0.016) and C_Qb (+0.039); D shows no supported gain.
 
-## Models we tried
-| name | idea | key setting |
-|---|---|---|
-| sage_big_rg_scal_prior (id form) | v1 recipe plus 11 `tmpl_*` features | splits A, B, E; protein-id embedding; 16 row scalars; 181,193 to 184,009 params |
-| agnostic_rg_unseen_pooled_prior (agnostic form) | v1 agnostic recipe plus the same 11 features | splits C_*, D_*; `rel` layers; no protein-id embedding; target `rg_unseen_pooled`; 242,585 to 245,401 params |
+## Models we tried and results
 
-Baselines for comparison (untouched, in MODEL/GNN): v1 `sage_big_rg_scal` and v1 `agnostic_rg_unseen_pooled`.
-
-## Results
 All numbers are locked TEST, macro Spearman (C/D: Spearman within the held-out protein), 3 seeds (42, 123, 2026), mean +- sd, and 3-seed ensemble. Source: `FINDINGS.md`, `results/test_metrics.csv`. Difference = ensemble GNN_prior minus ensemble v1, paired cluster bootstrap (2000 resamples).
-| split | v1 mean +- sd | GNN_prior mean +- sd | v1 ens | GNN_prior ens | diff (ens) [95% CI] | verdict |
-|---|---|---|---|---|---|---|
-| A | 0.4406 +- 0.0052 | 0.4340 +- 0.0051 | 0.4492 | 0.4456 | -0.004 [-0.015, 0.007] | not supported |
-| B | 0.3966 +- 0.0125 | 0.4073 +- 0.0146 | 0.4068 | 0.4232 | +0.016 [0.001, 0.032] | suggestive |
-| E | 0.3919 +- 0.0139 | 0.3889 +- 0.0051 | 0.4151 | 0.4046 | -0.011 [-0.025, 0.005] | not supported |
-| C_PP7 | 0.3710 +- 0.0077 | 0.3840 +- 0.0196 | 0.3838 | 0.3917 | +0.008 [-0.002, 0.017] | not supported |
-| C_MS2 | 0.3245 +- 0.0110 | 0.3476 +- 0.0106 | 0.3418 | 0.3575 | +0.016 [0.004, 0.027] | supported |
-| C_Qb | 0.3880 +- 0.0096 | 0.4186 +- 0.0096 | 0.3929 | 0.4315 | +0.039 [0.025, 0.053] | supported |
-| D_PP7 | 0.2710 +- 0.0046 | 0.2782 +- 0.0089 | 0.2813 | 0.2898 | +0.009 [-0.022, 0.040] | not supported |
-| D_MS2 | 0.3622 +- 0.0085 | 0.3503 +- 0.0178 | 0.3798 | 0.3722 | -0.008 [-0.043, 0.027] | not supported |
-| D_Qb | 0.3368 +- 0.0097 | 0.3601 +- 0.0172 | 0.3479 | 0.3628 | +0.015 [-0.012, 0.042] | not supported |
 
-Mean over folds: C 0.3612 (v1) to 0.3834 (prior); D 0.3233 to 0.3295. Validation sanity check (VAL, 3 seeds, `results/val_sanity.csv`): A -0.004, B -0.001, E -0.001, C/D +0.001 to +0.023.
-Only C_Qb survives a Bonferroni correction (0.05/9).
-So what: the features add nothing reliable when the protein is known. They help a little for a held-out protein, but that uses crystal knowledge of that protein, so it is not a like-for-like gain.
+| model | key setting | split | v1 mean +- sd | GNN_prior mean +- sd | v1 ens | GNN_prior ens | diff (ens) [95% CI] | verdict |
+|---|---|---|---|---|---|---|---|---|
+| `sage_big_rg_scal_prior` (id form) | v1 recipe plus 11 `tmpl_*` features; protein-id embedding; 16 row scalars; 181,193 to 184,009 params | A | 0.4406 +- 0.0052 | 0.4340 +- 0.0051 | 0.4492 | 0.4456 | -0.004 [-0.015, 0.007] | not supported |
+| | | B | 0.3966 +- 0.0125 | 0.4073 +- 0.0146 | 0.4068 | 0.4232 | +0.016 [0.001, 0.032] | suggestive |
+| | | E | 0.3919 +- 0.0139 | 0.3889 +- 0.0051 | 0.4151 | 0.4046 | -0.011 [-0.025, 0.005] | not supported |
+| `agnostic_rg_unseen_pooled_prior` (agnostic form) | v1 agnostic recipe plus the same 11 features; `rel` layers; no protein-id embedding; target `rg_unseen_pooled`; 242,585 to 245,401 params | C_PP7 | 0.3710 +- 0.0077 | 0.3840 +- 0.0196 | 0.3838 | 0.3917 | +0.008 [-0.002, 0.017] | not supported |
+| | | C_MS2 | 0.3245 +- 0.0110 | 0.3476 +- 0.0106 | 0.3418 | 0.3575 | +0.016 [0.004, 0.027] | supported |
+| | | C_Qb | 0.3880 +- 0.0096 | 0.4186 +- 0.0096 | 0.3929 | 0.4315 | +0.039 [0.025, 0.053] | supported |
+| | | D_PP7 | 0.2710 +- 0.0046 | 0.2782 +- 0.0089 | 0.2813 | 0.2898 | +0.009 [-0.022, 0.040] | not supported |
+| | | D_MS2 | 0.3622 +- 0.0085 | 0.3503 +- 0.0178 | 0.3798 | 0.3722 | -0.008 [-0.043, 0.027] | not supported |
+| | | D_Qb | 0.3368 +- 0.0097 | 0.3601 +- 0.0172 | 0.3479 | 0.3628 | +0.015 [-0.012, 0.042] | not supported |
+
+![GNN_prior versus v1 on locked TEST, per split](figures/gnn_prior_vs_v1_test.png)
+
+Figure: 3-seed ensemble TEST macro Spearman for v1 (gray) and GNN_prior (blue) on each split.
+
+Notes:
+- v1 baselines are untouched, in MODEL/GNN: `sage_big_rg_scal` and `agnostic_rg_unseen_pooled`.
+- Mean over folds: C 0.3612 (v1) to 0.3834 (prior); D 0.3233 to 0.3295. Validation sanity check (VAL, 3 seeds, `results/val_sanity.csv`): A -0.004, B -0.001, E -0.001, C/D +0.001 to +0.023.
+- Only C_Qb survives a Bonferroni correction (0.05/9).
+- So what: the features add nothing reliable when the protein is known. They help a little for a held-out protein, but that uses crystal knowledge of that protein, so it is not a like-for-like gain.
 
 ### Earlier validation-only test (GNN_templatefeat, folder not present locally)
 From `MODEL/RESULTS/FINAL_RESEARCH_REPORT.md` section 27 B4: the same 11 features added to the locked GNN, 5 seeds, with a shuffled-feature control, validation only.

@@ -10,65 +10,56 @@
 
 Metric everywhere: macro Spearman (mean of the per-protein Spearman). VAL = validation, TEST = locked test. Seeds 42, 123, 2026 unless stated. Differences below about 0.01 are seed noise.
 
-## Models we tried
+## Models we tried and results
 
-| group / name | one-line idea | key setting |
-|---|---|---|
-| `backbone_only/*` | GNN with chain edges only | 6 layer types (gcn, sage, gat, gin, rel, gine), mean pool, id embedding |
-| `backbone_only/rel_noedges_mean` | no edges at all (control) | nodes see only themselves |
-| `backbone_basepair/*` | chain edges plus base-pair edges | same models and sizes as above |
-| pooling variants (`rel_sum`, `rel_max`, `rel_meanmax`, `rel_attn`) | other graph pooling | seed 42 |
-| `backbone_structfeat/*` | paired/unpaired flag as node feature | rel, chain or chain+pair edges |
-| `protein_conditioned/rel_bbbp_{none,id,dist,aa}_*` | how protein info enters | none, id embedding, own-WT distance, amino-acid composition; at node, head or both |
-| `rel_bbbp_id_head_big` | bigger rel model | hidden 128, 4 layers, head 256, dropout 0.2 |
-| `..._big_pz`, `_rankgauss`, `_rg_mse`, `_rg_rank`, `_z_rank` | target and loss variants | per-protein z, rank-gauss, MSE, pairwise ranking loss |
-| `..._big_rg_scal` | rank-gauss plus 5 row scalars | mfe, three WT edit distances, own-WT distance |
-| `..._wide_rg`, `_rg_swa` | wider (192, 5 layers, dropout 0.3); weight averaging | no gain |
-| `ensemble_diversity/{sage,gat,gine}_big_rg_scal` | same recipe, other layer types | 3 seeds each |
-| `ensemble_diversity/sage_big_rg_scal` | LOCKED recipe | GraphSAGE, see below |
-| `top_tail/{rel_tailw,rel_aux,rel_stage2}` | fix weak top-binder ranking | tail-weighted loss, aux classifier head, two-stage |
-| `protein_holdout_proxy/{agnostic_scal,aacomp_scal}` and Omni variants | leave-one-protein-out proxy on B | no protein id |
-| `protein_agnostic_cd/agnostic_rg_unseen_pooled` (and `_global` control) | agnostic model for C and D | rel layers, no protein id |
-| `MODEL/OMNI/hybrid_gnn`, `MODEL/CORAL/hybrid_gnn` | GNN plus frozen Omni / CORAL vector | concat or gated, id at head |
+Split B, macro Spearman. VAL = validation, TEST = locked test. "n/a" = not run or not recorded here. Source: `FINDINGS.md`, `LOCKED_CONFIG.md`, `GNN_ARCHITECTURE_DETAILED.md`.
 
-Protein input per group: the ladder and locked model use a protein-id embedding (one model for all three proteins). The agnostic models and the `none` conditioning use no protein input. No separate per-protein GNNs (except a per-protein output head variant in `protein_conditioned`).
+| group / name | idea and key setting | seeds | VAL B | TEST B |
+|---|---|---|---|---|
+| `backbone_only/*` (six archs: gcn, sage, gat, gin, rel, gine) | chain edges only, mean pool, id embedding at node+head | 3 | 0.370 to 0.384 (rel best) | n/a |
+| `backbone_only/rel_noedges_mean` | no edges at all (control) | 1 | 0.333 | n/a |
+| `backbone_basepair/*` | chain plus base-pair edges, same six archs | 3 | 0.373 to 0.387 (rel best) | n/a |
+| `protein_conditioned/rel_bbbp_none_*` | rel, no protein info | 3 | 0.380 | n/a |
+| `rel_bbbp_id_head` | rel, protein id at head | 3 | 0.400 +- 0.012 (ens 0.412) | n/a |
+| `..._big` | hidden 128, 4 layers, head 256, dropout 0.2, z target | 3 | 0.3975 +- 0.0062 | n/a |
+| `..._big_pz` | per-protein z target | 3 | 0.3978 +- 0.0159 | n/a |
+| `..._big_rankgauss` | rank-gauss + Huber | 3 | 0.4427 +- 0.0057 (ens 0.452) | n/a |
+| `..._big_rg_mse` | rank-gauss + MSE | 3 | 0.4391 +- 0.0039 | n/a |
+| `..._big_rg_rank` | rank-gauss + pairwise rank loss | 3 | 0.4417 +- 0.0040 | n/a |
+| `..._big_rg_scal` (rel) | rank-gauss + 5 row scalars | 3 | 0.4511 +- 0.0017 (ens 0.4649) | n/a |
+| `..._wide_rg` / `_rg_swa` | wider (192, 5 layers, dropout 0.3) / weight averaging | 3 | 0.4391 / 0.4366 | n/a |
+| `ensemble_diversity/{gine,gat,sage}_big_rg_scal` | same recipe, other layer types | 3 each | 0.4386 / 0.4516 / 0.4581 | n/a |
+| **`sage_big_rg_scal` (LOCKED)** | GraphSAGE, rank-gauss, 5 scalars | 3 | **0.4581 +- 0.0029** | **0.397 +- 0.012** (seed mean pred 0.407, CI 0.367 to 0.448) |
+| locked, 3-seed ensemble | mean of 3 seeds | 3 | 0.4670 (CI 0.429 to 0.502) | n/a |
+| 4 GNNs ensemble (12 models) | 4 archs x 3 seeds | 3 each | 0.4696 | 0.418 (CI 0.378 to 0.458) |
+| `MODEL/OMNI/hybrid_gnn` | GNN + frozen Omni vector, concat / gated | 3 | 0.4047 / 0.4095 (GNN alone 0.4427) | n/a |
+| `MODEL/CORAL/hybrid_gnn` | GNN + frozen CORAL vector, concat / gated | 3 | 0.3476 / 0.3476 | n/a |
+| `top_tail/rel_tailw` | tail-weighted loss (top-binder fix) | 3 | 0.4326 (top-10% recall 0.292 vs 0.267) | n/a |
 
-## Results
+Pooling variants (`rel_sum`, `rel_max`, `rel_meanmax`, `rel_attn`; seed 42) and `backbone_structfeat/*` are in `FINDINGS.md`. `top_tail/{rel_aux,rel_stage2}` gave no fix.
 
-All numbers VAL, split B, unless stated. Source: `FINDINGS.md`, `LOCKED_CONFIG.md`, `GNN_ARCHITECTURE_DETAILED.md`.
+Notes:
+- Protein input: the ladder and locked model use a protein-id embedding (one model for all three proteins). Agnostic models and the `none` conditioning use no protein input.
+- Pooled Spearman (VAL) for the locked model: 0.5358 +- 0.0056.
+- Locked recipe TEST on other splits (single-seed means): A 0.441, E 0.392. VAL on other splits (macro): A 0.4734, E 0.3711, D_PP7 0.4221, D_MS2 0.4667, D_Qb 0.4508, C_PP7 0.4427, C_MS2 0.4869, C_Qb 0.4679. C and D VAL only contain the two seen proteins, so they do not measure unseen-protein transfer.
+- Unseen protein: leave-one-protein-out proxy on B (VAL, mean of PP7/MS2/Qb): agnostic + scalars 0.350 (0.332 / 0.331 / 0.388); + AA composition 0.340; + Omni protein-mean token 0.281 (Qb collapses); + Omni PCA-16 0.334; in-protein reference 0.436. Protein-agnostic C/D model (`agnostic_rg_unseen_pooled`) on TEST: C 0.361, D 0.323.
+- So what: structure helps little; the target transform helps most; ensembling adds a bit; the VAL to TEST gap on B is about 0.06.
 
-| model | seeds | macro Spearman | pooled |
-|---|---|---|---|
-| backbone only, six archs (id at node+head) | 3 | 0.370 to 0.384 (rel best) | not recorded here |
-| backbone+base-pair, six archs | 3 | 0.373 to 0.387 (rel best) | |
-| rel, no edges | 1 | 0.333 | |
-| rel bbbp, no protein info | 3 | 0.380 | |
-| rel bbbp, id at head (`rel_bbbp_id_head`) | 3 | 0.400 +- 0.012 (ens 0.412) | 0.465 |
-| big (128, 4 layers), z target | 3 | 0.3975 +- 0.0062 | 0.467 |
-| big, per-protein z | 3 | 0.3978 +- 0.0159 | 0.441 |
-| big, rank-gauss + Huber | 3 | 0.4427 +- 0.0057 (ens 0.452) | 0.5215 |
-| big, rank-gauss + MSE | 3 | 0.4391 +- 0.0039 | 0.510 |
-| big, rank-gauss + pairwise rank loss | 3 | 0.4417 +- 0.0040 | 0.520 |
-| big, rank-gauss + scalars (rel) | 3 | 0.4511 +- 0.0017 (ens 0.4649) | 0.5245 |
-| wide_rg / rg_swa | 3 | 0.4391 / 0.4366 | |
-| gine / gat / sage + rg + scalars | 3 | 0.4386 / 0.4516 / 0.4581 | |
-| **locked `sage_big_rg_scal`** | 3 | **0.4581 +- 0.0029** | 0.5358 +- 0.0056 |
-| locked, 3-seed ensemble | 3 | 0.4670 (CI 0.429 to 0.502) | |
-| 4 GNNs ensemble (12 models) | 3 each | 0.4696 | |
-| Omni + GNN concat / gated | 3 | 0.4047 / 0.4095 (GNN alone 0.4427) | 0.481 / 0.491 |
-| CORAL + GNN concat / gated | 3 | 0.3476 / 0.3476 | 0.421 / 0.417 |
-| tail-weighted loss (top-binder fix) | 3 | 0.4326 (top-10% recall 0.292 vs 0.267) | |
-| **locked, TEST split B** | 3 | **0.397 +- 0.012** (seed mean pred 0.407, CI 0.367 to 0.448) | |
-| locked, TEST A / E | single-seed means | 0.441 / 0.392 | |
-| 4-arch ensemble, TEST B | 3 each | 0.418 (CI 0.378 to 0.458) | |
+![Model comparison on the locked TEST partitions](../RESULTS/figures/fig03_model_comparison_test.png)
 
-Locked recipe VAL on other splits (macro): A 0.4734, E 0.3711, D_PP7 0.4221, D_MS2 0.4667, D_Qb 0.4508, C_PP7 0.4427, C_MS2 0.4869, C_Qb 0.4679. C and D VAL only contain the two seen proteins, so they do not measure unseen-protein transfer.
+Figure: locked GNN and the GNN ensemble against other model families on TEST (A, B, E, and C/D).
 
-Leave-one-protein-out proxy on B (VAL, held-out protein, mean of PP7/MS2/Qb): agnostic + scalars 0.350 (0.332 / 0.331 / 0.388); + AA composition 0.340; + Omni protein-mean token 0.281 (Qb collapses); + Omni PCA-16 0.334; in-protein reference 0.436. Protein-agnostic C/D model on TEST: C 0.361, D 0.323 (from `GNN_ARCHITECTURE_DETAILED.md`).
+![Per-protein rank-gauss target transform](architecture_figures/gnn_target_transform.png)
 
-Figures: [architecture](architecture_figures/gnn_architecture_detailed.png), [message passing](architecture_figures/gnn_message_passing_example.png), [target transform](architecture_figures/gnn_target_transform.png).
+Figure: the rank-gauss target, the step that gave the largest gain (about +0.045 VAL).
 
-So what: structure helps little; the target transform helps most; ensembling adds a bit; the VAL to TEST gap on B is about 0.06.
+![Locked GraphSAGE architecture](architecture_figures/gnn_architecture_detailed.png)
+
+Figure: data flow of the locked `sage_big_rg_scal` model with tensor shapes.
+
+![Message passing worked example](architecture_figures/gnn_message_passing_example.png)
+
+Figure: message passing on one worked RNA example.
 
 ## Model by model
 

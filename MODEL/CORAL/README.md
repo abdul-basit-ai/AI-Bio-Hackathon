@@ -9,56 +9,43 @@
 - Main lesson: only the RNA encoder (DNABERT-2) helps. The protein-RNA cross-attention adds nothing beyond protein identity.
 - All numbers here are validation (VAL). No locked TEST evaluation was run for CORAL.
 
-## Models we tried
+## Models we tried and results
 
 Input for all: RNA sequence (DNABERT-2 tokens) plus the protein, given as its protein sequence through ESM-2 (the protein identity, one of PP7/MS2/Qb). One shared model for all proteins. Dot-bracket structure is not used.
 
-| Name | Idea | Key setting |
-|---|---|---|
-| A1 pooler | Frozen CORAL pooled output + MLP head | 1.8M trainable (head) |
-| A2 s0 / s1 / s2 | Frozen features from before cross layers (s0), after cross 1 (s1), after cross 2 (s2), + MLP head | RNA mean/CLS/max, protein mean |
-| A2 variants | RNA only, protein only, s0+s1, s0+s1+s2 means | s1 RNA+prot and s0+s1 run with 3 seeds |
-| A3 | Adapt one cross layer, read after it | 23.1M trainable |
-| A4 cross | Adapt both cross layers | 42.0M |
-| A4 rna2 / rna2+prot2 | Both cross + last 2 RNA blocks (+ last 2 ESM-2 blocks) | 60.9M / 70.7M |
-| A4 LoRA | LoRA r8 on last 4 RNA blocks + cross | 5.1M |
-| A4 rna4_only | Adapt last 4 DNABERT-2 blocks only | 42.0M, 3 seeds |
-| A4 rna8_only | Last 8 RNA blocks | 79.8M |
-| A4 rna4_cross0 (best) | Last 4 RNA blocks + cross layer 1, read after it | 60.9M, 3 seeds |
-| Rank-gauss (rg) versions | A2 s1 and A4 rna4_cross0 with per-protein rank-gauss target | folders `*_rg` |
-| Hybrid GNN + CORAL | GNN with frozen CORAL s1 features (pre, concat, gated) | `hybrid_gnn/`, split B, 3 seeds |
+All VAL, split B (primary), Spearman pooled / macro per protein. Source: `FINDINGS.md`. Seed 42 unless 3 seeds (42/123/2026, mean +- std).
 
-## Results
+| Name | Idea and key setting | Split / label | Seeds | Pooled Spearman | Macro Spearman |
+|---|---|---|---|---|---|
+| A1 pooler | Frozen CORAL pooled output + MLP head; 1.8M trainable (head) | B, VAL | 1 | 0.188 | 0.170 |
+| A2 s0 RNA only | Frozen features before cross layers (s0), + MLP head | B, VAL | 1 | 0.280 | 0.277 |
+| A2 s1 RNA only | Frozen features after cross 1 (s1) | B, VAL | 1 | 0.275 | 0.291 |
+| A2 s1 protein only | Frozen s1, protein only | B, VAL | 1 | 0.279 | 0.220 |
+| A2 s1 RNA+prot | Frozen s1, RNA mean/CLS/max + protein mean | B, VAL | 3 | 0.317 +- 0.011 | 0.287 +- 0.011 |
+| A2 s2 RNA+prot | Frozen features after cross 2 (s2) | B, VAL | 1 | 0.312 | 0.265 |
+| A2 s0+s1 | Frozen s0 + s1 means | B, VAL | 3 | 0.321 +- 0.020 | 0.282 +- 0.010 |
+| A3 cross layer 1 adapted | Adapt one cross layer, read after it; 23.1M trainable | B, VAL | 1 | 0.313 | 0.256 |
+| A3 cross layer 2 adapted | Adapt cross layer 2 | B, VAL | 1 | 0.281 | 0.238 |
+| A4 both cross layers | Adapt both cross layers; 42.0M | B, VAL | 1 | 0.287 | 0.195 |
+| A4 both cross + last 2 RNA | rna2; 60.9M | B, VAL | 1 | 0.336 | 0.279 |
+| A4 + last 2 ESM-2 | rna2+prot2; 70.7M | B, VAL | 1 | 0.332 | 0.282 |
+| A4 LoRA r8 | LoRA r8 on last 4 RNA blocks + cross; 5.1M | B, VAL | 1 | 0.337 | 0.271 |
+| A4 last 4 RNA only | rna4_only; adapt last 4 DNABERT-2 blocks; 42.0M | B, VAL | 3 | 0.351 +- 0.012 | 0.299 +- 0.010 |
+| A4 last 8 RNA only | rna8_only; 79.8M | B, VAL | 1 | 0.329 | 0.276 |
+| A4 last 4 RNA + cross 1 (best) | rna4_cross0, read after cross layer 1; 60.9M | B, VAL | 3 | 0.347 +- 0.004 | 0.299 +- 0.014 |
+| A2 s1 RNA+prot, rank-gauss | Per-protein rank-gauss target (folders `*_rg`) | B, VAL | 3 | 0.346 +- 0.003 | 0.279 +- 0.005 |
+| A4 rna4_cross0, rank-gauss | Per-protein rank-gauss target (folders `*_rg`) | B, VAL | 3 | 0.366 +- 0.009 | 0.306 +- 0.010 |
+| Hybrid GNN + CORAL pre-only MLP | `hybrid_gnn/`, frozen CORAL s1 features; mean of README rows | B, VAL | 3 | 0.331 | 0.271 |
+| Hybrid concat | `hybrid_gnn/`, mean | B, VAL | 3 | 0.421 | 0.348 |
+| Hybrid gated | `hybrid_gnn/`, mean | B, VAL | 3 | 0.417 | 0.348 |
+| Reference: LightGBM | Tree model, registry | B, VAL | 1 | 0.332 | 0.368 |
+| Reference: best GNN | Graph model, registry; about | B, VAL | 1 | about 0.52 | about 0.44 |
 
-All VAL, split B (primary), Spearman pooled / macro per protein. Source: `FINDINGS.md`. Seed 42 unless "3 seeds" (42/123/2026, mean +- std).
+![Macro Spearman (VAL, split B) for the CORAL variants and the references](figures/coral_macro_val.png)
 
-| Model | Pooled | Macro |
-|---|---|---|
-| A1 pooler | 0.188 | 0.170 |
-| A2 s0 RNA only | 0.280 | 0.277 |
-| A2 s1 RNA only | 0.275 | 0.291 |
-| A2 s1 protein only | 0.279 | 0.220 |
-| A2 s1 RNA+prot (3 seeds) | 0.317 +- 0.011 | 0.287 +- 0.011 |
-| A2 s2 RNA+prot | 0.312 | 0.265 |
-| A2 s0+s1 (3 seeds) | 0.321 +- 0.020 | 0.282 +- 0.010 |
-| A3 cross layer 1 adapted | 0.313 | 0.256 |
-| A3 cross layer 2 adapted | 0.281 | 0.238 |
-| A4 both cross layers | 0.287 | 0.195 |
-| A4 both cross + last 2 RNA | 0.336 | 0.279 |
-| A4 + last 2 ESM-2 | 0.332 | 0.282 |
-| A4 LoRA r8 | 0.337 | 0.271 |
-| A4 last 4 RNA only (3 seeds) | 0.351 +- 0.012 | 0.299 +- 0.010 |
-| A4 last 8 RNA only | 0.329 | 0.276 |
-| A4 last 4 RNA + cross 1 (3 seeds) | 0.347 +- 0.004 | 0.299 +- 0.014 |
-| A2 s1 RNA+prot, rank-gauss (3 seeds) | 0.346 +- 0.003 | 0.279 +- 0.005 |
-| A4 rna4_cross0, rank-gauss (3 seeds) | 0.366 +- 0.009 | 0.306 +- 0.010 |
-| Hybrid GNN + CORAL pre-only MLP (3 seeds, mean of README rows) | 0.331 | 0.271 |
-| Hybrid concat (3 seeds, mean) | 0.421 | 0.348 |
-| Hybrid gated (3 seeds, mean) | 0.417 | 0.348 |
+Figure: macro Spearman on split B, VAL, for the CORAL rows above (blue) and the LightGBM and GNN references (gray).
 
-Reference (same split B val, registry): LightGBM 0.332 / 0.368; best GNN about 0.52 / 0.44.
-
-Other splits (A4 rna4_cross0, seed 42, VAL, macro, z target to rank-gauss): A 0.332 to 0.345, D_PP7 0.266 to 0.284, D_MS2 0.312 to 0.318, D_Qb 0.325 to 0.324, C_PP7 0.270 to 0.316, C_MS2 0.316 to 0.324, C_Qb 0.317 to 0.340, E 0.231 to 0.255. Full table in `FINDINGS.md`. No figure PNG exists in this folder.
+Other splits (A4 rna4_cross0, seed 42, VAL, macro, z target to rank-gauss): A 0.332 to 0.345, D_PP7 0.266 to 0.284, D_MS2 0.312 to 0.318, D_Qb 0.325 to 0.324, C_PP7 0.270 to 0.316, C_MS2 0.316 to 0.324, C_Qb 0.317 to 0.340, E 0.231 to 0.255. Full table in `FINDINGS.md`.
 
 So what: CORAL stays well below the GNN and tree models. Adapting the RNA encoder gives about +0.03 over frozen heads, which is near seed noise.
 

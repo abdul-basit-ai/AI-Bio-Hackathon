@@ -12,25 +12,35 @@
 - Ensembles are an equal-weight mean of member predictions. No fitted weights.
 - C and D use only protein-agnostic models (no protein id), because the held-out protein id was never trained.
 
-## Results (locked TEST, macro Spearman, from `MODEL/RESULTS/final_test_metrics.csv`)
-Locked model `sage_big_rg_scal`, mean +- sd over seeds 42, 123, 2026. Validation shown for contrast (validation was used for early stopping and selection, so it is optimistic).
+## What was evaluated and results
+All numbers are locked TEST macro Spearman, from `MODEL/RESULTS/final_test_metrics.csv`.
 
-| split | test rows | TEST mean +- sd | validation mean |
-|---|---|---|---|
-| A (RNA-site) | 3771 | 0.441 +- 0.005 | 0.473 |
-| B (neighbourhood, primary) | 3434 | 0.397 +- 0.012 | 0.458 |
-| E (WT-distance) | 4038 | 0.392 +- 0.014 | 0.371 |
+Locked model `sage_big_rg_scal`, mean +- sd over seeds 42, 123, 2026. Validation is shown for contrast (it was used for early stopping and selection, so it is optimistic). Ensembles are an equal-weight mean of member predictions, with no fitted weights. They give one value, no seed sd.
 
-Ensembles on test (single value, no seed sd): 3-seed sage ensemble A 0.449, B 0.407, E 0.415. 4-architecture x 3-seed ensemble, B only: 0.418.
+| model or group | split | test rows | TEST | validation mean | note |
+|---|---|---|---|---|---|
+| locked GNN `sage_big_rg_scal` | A (RNA-site) | 3771 | 0.441 +- 0.005 | 0.473 | 3 seeds |
+| locked GNN | B (neighbourhood, primary) | 3434 | 0.397 +- 0.012 | 0.458 | 3 seeds |
+| locked GNN | E (WT-distance) | 4038 | 0.392 +- 0.014 | 0.371 | 3 seeds |
+| 3-seed sage ensemble | A | 3771 | 0.449 | | |
+| 3-seed sage ensemble | B | 3434 | 0.407 | | |
+| 3-seed sage ensemble | E | 4038 | 0.415 | | |
+| 4-architecture x 3-seed ensemble | B only | 3434 | 0.418 | | members chosen on B validation |
+| agnostic GNN (pooled rank-gauss) | C, mean over PP7/MS2/Qb folds | | 0.361 | | protein-agnostic, 3 seeds |
+| agnostic GNN (pooled rank-gauss) | D, mean over folds | | 0.323 | | protein-agnostic, 3 seeds |
+| agnostic ExtraTrees (global z) | C | | 0.352 | | protein-agnostic |
+| agnostic ExtraTrees (global z) | D | | 0.335 | | protein-agnostic |
 
-C and D (held-out protein, test, protein-agnostic models, 3 seeds, mean over PP7/MS2/Qb folds):
-
-| model | C mean | D mean |
-|---|---|---|
-| agnostic GNN (pooled rank-gauss) | 0.361 | 0.323 |
-| agnostic ExtraTrees (global z) | 0.352 | 0.335 |
-
+The test index holds 28 models: the locked GNN, other GNNs (gat, gine, rel), ridge, ExtraTrees, CNN, CORAL, OmniBinder heads, GNN+CORAL and GNN+Omni hybrids, the external-affinity pair, the protein-agnostic models for C and D, and two ensembles. C and D use only protein-agnostic models (no protein id), because the held-out protein id was never trained.
 For C and D the macro Spearman is the Spearman within the held-out protein. MAE, RMSE and R2 there depend on calibration and should not be interpreted.
+
+![Model comparison on the locked TEST partitions](../PRESENTATION/figures/fig03_model_comparison_test.png)
+
+Figure: all final models on TEST with 95% CIs (top A, B, E; bottom C and D per held-out protein).
+
+![Generalisation across protocols A to E on TEST](../PRESENTATION/figures/fig09_generalisation_test.png)
+
+Figure: TEST scores and the locked GNN validation-to-test gap on A, B and E.
 
 ## Independent leakage audit (summary)
 - Verdict: PASS WITH LIMITATIONS, given before test access. No leakage of test labels into training, scaling, quantile fitting, early stopping or checkpoint choice was found.

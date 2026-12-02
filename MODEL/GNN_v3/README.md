@@ -5,31 +5,25 @@ We asked whether richer structure and context inputs can improve the locked GNN 
 A selection rule was fixed before training: a version enters a bundle only if its seed-averaged macro Spearman gain over v1 is above +0.005 and positive in at least 2 of 3 seeds.
 Outcome: null. No version qualified, no bundle was trained, v1 stays locked. Test was never read.
 
-## Models we tried
-All use RNA input (sequence and dot-bracket graph) and the protein-id embedding at the head (one model for all three proteins).
-| name | idea | key setting |
-|---|---|---|
-| v1 (reproduced) | locked recipe in this code path | 181,193 params |
-| v3a_roles | structural role features per node | +9 node inputs: role one-hot (stem, hairpin loop, bulge, internal/multi loop, 5' and 3' overhang), distance to hairpin apex, position features; 182,345 params |
-| v3b_softpairs | soft base-pair probabilities | ViennaRNA 2.7.2 pair probabilities; unpaired probability as node input; extra relation weighted by probability (>0.05); 246,857 params |
-| v3c_wtstruct | structure difference to the protein's WT site | 5 extra row scalars (pair count diff, longest stem diff, loop size diff, shared pairs after alignment, aligned edit distance); 182,473 params |
-| v3d_typededges | typed edges | 5 extra relations (GC, AU, GU, other pair, stack) with learned per-relation gating; 249,289 params |
-| v3e_flank | flank context | 4-d embeddings of suffix (T / CT / none) and site-length bucket at the head; 183,273 params |
-| v3x_bundle | combination of qualifying versions | not built |
+## Models we tried and results
+All use RNA input (sequence and dot-bracket graph) and the protein-id embedding at the head (one model for all three proteins). VAL only, split B, 3 seeds (42, 123, 2026), 3507 rows, 1312 clusters. Diff = version minus v1. Source: `FINDINGS.md`, `results/b_selection_paired.csv`. Ens diff = 3-seed mean predictions, 95% paired cluster bootstrap.
 
-## Results
-VAL only, split B, 3 seeds (42, 123, 2026), 3507 rows, 1312 clusters. Diff = version minus v1. Source: `FINDINGS.md`, `results/b_selection_paired.csv`. Ens diff = 3-seed mean predictions, 95% paired cluster bootstrap.
-| model | macro Spearman (mean +- sd) | seed-avg diff | ens diff [95% CI] | qualifies | verdict |
-|---|---|---|---|---|---|
-| v1 | 0.4581 +- 0.0028 | | | | |
-| v3a_roles | 0.4529 +- 0.0110 | -0.0052 | -0.0050 [-0.0173, +0.0075] | no | not supported |
-| v3b_softpairs | 0.4504 +- 0.0136 | -0.0077 | -0.0053 [-0.0169, +0.0074] | no | not supported |
-| v3c_wtstruct | 0.4558 +- 0.0079 | -0.0023 | -0.0017 [-0.0137, +0.0097] | no | not supported |
-| v3d_typededges | 0.4508 +- 0.0144 | -0.0073 | -0.0045 [-0.0159, +0.0073] | no | not supported |
-| v3e_flank | 0.4600 +- 0.0022 | +0.0019 | +0.0079 [-0.0030, +0.0198] | no | not supported |
+| name | idea | key setting | macro Spearman (mean +- sd) | seed-avg diff | ens diff [95% CI] | qualifies | verdict |
+|---|---|---|---|---|---|---|---|
+| v1 (reproduced) | locked recipe in this code path | 181,193 params | 0.4581 +- 0.0028 | | | | |
+| v3a_roles | structural role features per node | +9 node inputs: role one-hot (stem, hairpin loop, bulge, internal/multi loop, 5' and 3' overhang), distance to hairpin apex, position features; 182,345 params | 0.4529 +- 0.0110 | -0.0052 | -0.0050 [-0.0173, +0.0075] | no | not supported |
+| v3b_softpairs | soft base-pair probabilities | ViennaRNA 2.7.2 pair probabilities; unpaired probability as node input; extra relation weighted by probability (>0.05); 246,857 params | 0.4504 +- 0.0136 | -0.0077 | -0.0053 [-0.0169, +0.0074] | no | not supported |
+| v3c_wtstruct | structure difference to the protein's WT site | 5 extra row scalars (pair count diff, longest stem diff, loop size diff, shared pairs after alignment, aligned edit distance); 182,473 params | 0.4558 +- 0.0079 | -0.0023 | -0.0017 [-0.0137, +0.0097] | no | not supported |
+| v3d_typededges | typed edges | 5 extra relations (GC, AU, GU, other pair, stack) with learned per-relation gating; 249,289 params | 0.4508 +- 0.0144 | -0.0073 | -0.0045 [-0.0159, +0.0073] | no | not supported |
+| v3e_flank | flank context | 4-d embeddings of suffix (T / CT / none) and site-length bucket at the head; 183,273 params | 0.4600 +- 0.0022 | +0.0019 | +0.0079 [-0.0030, +0.0198] | no | not supported |
+| v3x_bundle | combination of qualifying versions | not built | | | | | |
 
 v1 reproduction: 0.4580 / 0.4610 / 0.4553, same as the registry runs (max diff 0.0001).
 So what: all differences are within seed noise. The four structure additions are slightly negative. No evidence to replace v1.
+
+![GNN_v3 VAL macro Spearman for v1 and the five twins, split B](figures/readme_figure.png)
+
+Figure: VAL macro Spearman (3-seed mean, split B) for v1 (grey) and the five v3 twins.
 
 ## Model by model
 Shared base (all versions): dense GraphSAGE, 4 residual blocks, hidden 128, mean pooling, protein-id embedding at the head, 5 row scalars, per-protein rank-gauss target, Huber loss, AdamW lr 2e-3, 60 epochs, patience 12 (`VERSION.md`). Protein: id embedding. RNA: sequence and dot-bracket graph. Each block below states the one change.

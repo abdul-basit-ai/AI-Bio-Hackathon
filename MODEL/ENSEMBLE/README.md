@@ -6,28 +6,24 @@ We took the best run of each family from the registry and blended their validati
 Headline (VAL, split B): the blend of all families (0.424 macro) is worse than the best single family, the GNN (0.456). A positive ridge stack with grouped CV gives 0.437, also below the GNN alone. So the family blend did not help.
 The ensembles that matter for the final model (seed ensembles and the 4-architecture GNN ensemble) are reported elsewhere, see below.
 
-## Models we tried
+## Models we tried and results
 
-| Name | Idea | Key setting |
-|---|---|---|
-| mean_all_families | Average of per-protein z-scored predictions of the best run of each family | equal weights |
-| ridge_stack_groupcv | Positive-weight ridge on the z-scored predictions | alpha=10, positive weights, 5-fold GroupKFold on `cluster_id`, out-of-fold scores |
-| single_<family> | Each family alone, same z-scoring, for comparison | none |
+VAL only, split B, validation rows (3507), one blend run (`results/blend_B.json`). No test data used. Single families use the same z-scoring, for comparison.
 
-## Results
+| Name | Idea | Key setting | Macro Spearman (VAL) | Pooled Spearman (VAL) |
+|---|---|---|---|---|
+| single_GNN | One family alone | none | 0.456 | 0.507 |
+| ridge_stack_groupcv | Positive-weight ridge on the z-scored predictions | alpha=10, positive weights, 5-fold GroupKFold on `cluster_id`, out-of-fold scores | 0.437 | 0.464 |
+| mean_all_families | Average of per-protein z-scored predictions of the best run of each family | equal weights | 0.424 | 0.448 |
+| single_DEEP_LEARNING | One family alone | none | 0.420 | 0.445 |
+| single_TRANSFER_LEARNING | One family alone | none | 0.406 | 0.414 |
+| single_CLASSICAL_ML (extra_trees) | One family alone | none | 0.384 | 0.404 |
+| single_OMNI | One family alone | none | 0.322 | 0.333 |
+| single_CORAL | One family alone | none | 0.301 | 0.314 |
 
-VAL only, split B, validation rows (3507), one blend run (`results/blend_B.json`). No test data used.
+![Family blends vs single families, split B, VAL](figures/ensemble_val_B.png)
 
-| Entry | Macro Spearman | Pooled Spearman |
-|---|---|---|
-| single GNN | 0.456 | 0.507 |
-| ridge_stack_groupcv | 0.437 | 0.464 |
-| mean_all_families | 0.424 | 0.448 |
-| single DEEP_LEARNING | 0.420 | 0.445 |
-| single TRANSFER_LEARNING | 0.406 | 0.414 |
-| single CLASSICAL_ML (extra_trees) | 0.384 | 0.404 |
-| single OMNI | 0.322 | 0.333 |
-| single CORAL | 0.301 | 0.314 |
+Figure: VAL macro Spearman on split B; blends are blue, single families are gray.
 
 Members chosen: CLS_extra_trees, CORAL_A4_rna4_cross0, DEEP_LEARNING_multitask_cnn_ss_separate_z_rank, GNN_protein_conditioned_rel_bbbp_id_head_big_rg_rank, OMNI_B2_b10_first-prot-rna, TL_V1_vienna.
 
