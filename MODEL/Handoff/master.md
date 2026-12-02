@@ -39,9 +39,9 @@ State of the repository checked on 2026-12-02 between 11:35 and 11:50 UTC (runni
 | GNN v3 feature versions v3a to v3e and bundle v3x | done, null result (no version met the pre-registered rule; v1 stays locked) | `MODEL/GNN_v3/` | `MODEL/GNN_v3/FINDINGS.md`, `results/b_selection_paired.csv`; registry family `GNN_V3`; section 3.13 | Validation only, test closed. Nothing to wait for. Keep v1 locked. The test command exists but is not recommended and needs the owner's approval. |
 | S3 copy of `experiment_registry.csv` | done | `MODEL/RESULTS/experiment_registry.csv` | `s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/experiment_registry.csv` | Full `finalRUN/` sync completed after all agents finished; dry run listed 0 files left. |
 | S3 archive of `GNN_templatefeat/` and `GNN_prior/` | done | `MODEL/GNN_templatefeat/`, `MODEL/GNN_prior/` | `s3://.../finalRUN/MODEL/GNN_templatefeat/`, `.../GNN_prior/` | Both verified by their agents (1259 and 250 files) and covered by the final sync. |
-| `MODEL/RESULTS/s3_artifacts_manifest.json`, `model_comparison.csv`, `best_models.md` | intentionally not regenerated (validation-only tables; use `final_*.csv` for TEST) | `MODEL/RESULTS/` | same files | The manifest was listed before it was uploaded and before the two new folders existed; `model_comparison.csv` and `best_models.md` are validation-only tables that were deliberately not regenerated (errata item 17). Use `final_*.csv` for TEST. |
+| `MODEL/RESULTS/s3_artifacts_manifest.json`, `model_comparison.csv`, `_superseded/best_models.md` | intentionally not regenerated (validation-only tables; use `final_*.csv` for TEST) | `MODEL/RESULTS/` | same files | The manifest was listed before it was uploaded and before the two new folders existed; `model_comparison.csv` and `_superseded/best_models.md` are validation-only tables that were deliberately not regenerated (errata item 17). Use `final_*.csv` for TEST. |
 | `worklog.md` section "Unfinished work" | done | `worklog.md` | same file | Rewritten after all agents finished. |
-| `MODEL/GNN/LOCKED_CONFIG.md`, `RESEARCH_REPORT.md`, `researchreportsimple.md` early sections | validation-era text, pointers added | those files | same files | Quote TEST numbers only from `FINAL_RESEARCH_REPORT.md` and `final_*.csv`. |
+| `MODEL/GNN/LOCKED_CONFIG.md`, `FINAL_RESEARCH_REPORT.md`, `FINAL_RESEARCH_REPORT.md (Appendix A)` early sections | validation-era text, pointers added | those files | same files | Quote TEST numbers only from `FINAL_RESEARCH_REPORT.md` and `final_*.csv`. |
 | Fold-novel split | blocked, needs the owner's approval | not created | would be a new `Splitdata/` version | Do not create it without approval (section 0.4). |
 | TEST evaluation of any new GNN version | blocked, needs the owner's approval | not created | would use `MODEL/FINAL_EVALUATION/` procedure | Do not run test predictions for the running experiments without approval. |
 
@@ -1249,7 +1249,7 @@ Priority order: test CSVs, `leakage_audit.md`, `SPLIT_AND_LEAKAGE_GUIDE.md`, cor
 | conflict | resolution |
 |---|---|
 | `GNN/LOCKED_CONFIG.md` and `GNN/FINDINGS.md` say test was not touched and give VAL as the headline (0.458, 0.470) | test was evaluated once after the lock; quote TEST (0.397, 0.418) |
-| `RESULTS/RESEARCH_REPORT.md` and early `researchreportsimple.md` ordering GNN > CNN > trees | on TEST the CNN is below ExtraTrees on A and B |
+| `RESULTS/FINAL_RESEARCH_REPORT.md` and early `FINAL_RESEARCH_REPORT.md (Appendix A)` ordering GNN > CNN > trees | on TEST the CNN is below ExtraTrees on A and B |
 | audit text describes ridge-stacked ensemble weights | the locked ensembles use equal weights (`final_evaluation_manifest.json`) |
 | `Splitdata/v1/README.md` says PP7 designs make up 25% of E test against 9% for MS2 | those are shares of each family's sequences in test; composition is PP7 57.7%, Qb 24.6%, MS2 17.2% (guide errata 1) |
 | 97.7% against 97.76% of B VAL sequences sharing a fold | 97.76% sequence level (guide), 97.7% row level |
@@ -1260,7 +1260,7 @@ Priority order: test CSVs, `leakage_audit.md`, `SPLIT_AND_LEAKAGE_GUIDE.md`, cor
 | `INTERPRETABILITY/FINDINGS.md` "roughly 96% of val folds in training" | 97.76% of B VAL sequences (errata 6) |
 | `aptamer_id`/`variant_id` 48 against 24 repeated sequences (EDA text) | 24 sequences, 55 replicate groups (section 1.8) |
 | EDA split B against v1 split B sizes | different splits; v1 is authoritative (section 2.6) |
-| `model_comparison.csv`, `best_models.md` hold TEST values in `val_*` columns after the final run | not regenerated; use `final_*.csv` (errata 17) |
+| `model_comparison.csv`, `_superseded/best_models.md` hold TEST values in `val_*` columns after the final run | not regenerated; use `final_*.csv` (errata 17) |
 | `worklog.md` "Unfinished work" lists agents as running | stale |
 | the 11 against 10 of 55 replicate groups (EDA text) | see section 1.8 |
 

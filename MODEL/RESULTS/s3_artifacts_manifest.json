@@ -90,8 +90,8 @@
    "EXECUTIVE_SUMMARY.md": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/EXECUTIVE_SUMMARY.md",
    "limitations.md": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/limitations.md",
    "scientific_findings.md": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/scientific_findings.md",
-   "researchreportsimple.md": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/researchreportsimple.md",
-   "RESEARCH_REPORT.md": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/RESEARCH_REPORT.md",
+   "FINAL_RESEARCH_REPORT.md (Appendix A)": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/FINAL_RESEARCH_REPORT.md (Appendix A)",
+   "FINAL_RESEARCH_REPORT.md": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/FINAL_RESEARCH_REPORT.md",
    "leakage_audit.md": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/leakage_audit.md",
    "experiment_registry.csv": "s3://interfacehack-a51-905180523122-us-west-2/finalRUN/MODEL/RESULTS/experiment_registry.csv"
   },

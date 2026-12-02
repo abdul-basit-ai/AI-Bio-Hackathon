@@ -656,3 +656,108 @@ Macro Spearman; A minus B; seed-matched = per-seed point differences; q = Benjam
 - The pooled-quantile fallback for a protein without training rows exists only in `protein_agnostic_cd/agnostic_cd.py`; `core.make_target` would pass an unseen protein through unmapped.
 - The SAGE layer adds no self loop (the node's own state enters through a separate matrix); dot-bracket symbols are not node features (the structure enters only through the edges); no mixed precision is used; the residual block is post-norm; the OneCycle schedule spans all 60 epochs even when early stopping ends training sooner.
 - The locked recipe has no component-by-component matched ablation: the backbone-only vs base-pair and row-scalar results come from related `rel`-architecture runs.
+
+
+## 27. Addendum (2026-12-02, after the main evaluation): model families, GNN_prior, template features v2
+
+### B1. Status of this addendum
+Everything here comes after the locked manifest. GNN_prior was specified after the baseline test numbers were known, so its test numbers are post-hoc (addendum manifest `final_evaluation_manifest_gnn_prior_addendum.json`, locked 2026-12-02T12:20:12Z, original manifest unchanged). The locked model stays `sage_big_rg_scal`.
+
+### B2. Model family comparison on TEST
+All numbers are macro per-protein Spearman on the locked test partitions unless stated. "Single-seed mean" is the mean over seeds 42, 123, 2026. "3-seed ensemble" averages the three seeds' predictions.
+
+### 1. Seen proteins (A: new RNA sites, B: neighbourhood split, primary, E: far from wild type)
+
+| Model | A | B | E |
+|---|---|---|---|
+| Sequence+structure CNN (cnn_ss, separate heads, rank-gauss) | 0.375 | 0.315 | 0.328 |
+| GNN baseline `sage_big_rg_scal`, single-seed mean | 0.441 | 0.397 | 0.392 |
+| GNN baseline, 3-seed ensemble | 0.449 | 0.407 | 0.415 |
+| GNN_prior (baseline + 11 template priors), single-seed mean | 0.434 | 0.407 | 0.389 |
+| GNN_prior, 3-seed ensemble | 0.446 | 0.423 | 0.405 |
+| GNN + frozen OmniBinder features (gated) | – | 0.377 | – |
+| GNN + frozen CORAL features (gated) | – | 0.324 | – |
+
+Other metrics on B test (single-seed mean, except where noted):
+
+| Model | Pooled Spearman | R2 | RMSE |
+|---|---|---|---|
+| CNN cnn_ss | 0.379 | 0.061 | 21.83 |
+| GNN baseline | 0.487 | 0.181 | 20.38 |
+| GNN baseline, 3-seed ensemble | 0.503 | 0.218 | 19.91 |
+| GNN_prior | 0.495 | 0.180 | 20.39 |
+| GNN_prior, 3-seed ensemble | 0.512 | 0.203 | 20.11 |
+| GNN + Omni features | 0.453 | 0.157 | 20.68 |
+| GNN + CORAL features | 0.382 | 0.051 | 21.94 |
+
+### 2. Held-out protein (C: unseen protein, familiar RNAs; D: unseen protein and new RNAs), 3-seed ensemble
+
+| Model | C_PP7 | C_MS2 | C_Qb | C mean | D_PP7 | D_MS2 | D_Qb | D mean |
+|---|---|---|---|---|---|---|---|---|
+| GNN baseline (protein-agnostic form) | 0.384 | 0.342 | 0.393 | 0.361 | 0.281 | 0.380 | 0.348 | 0.323 |
+| GNN_prior | 0.392 | 0.358 | 0.432 | 0.383 | 0.290 | 0.372 | 0.363 | 0.330 |
+
+### 3. Reading the table
+
+- GNN beats the sequence+structure CNN by about 0.07 to 0.09 macro Spearman on B and A.
+- GNN_prior versus the baseline: the paired bootstrap supports a gain only on C_MS2 and C_Qb. B is suggestive (+0.016, CI 0.001 to 0.032, one seed negative). A, E and D are not supported. GNN_prior was run after the baseline test numbers were known, so it is a post-hoc addendum.
+- Pretrained features did not help: GNN + Omni (0.377) and GNN + CORAL (0.324) are below the plain GNN (0.397) on B test. These add frozen pretrained features through a gate. They do not replace the learned nucleotide embedding, and a GNN with the learned embedding swapped for a pretrained one was not run as a separate model.
+- The hybrids were tested on B only. The CNN has no C/D rows in this table.
+- Sources: `final_test_metrics.csv`, `MODEL/GNN_prior/results/test_metrics.csv`, `MODEL/GNN_prior/FINDINGS.md`.
+
+### B3. GNN_prior TEST results (macro Spearman; C/D = Spearman within the held-out protein)
+Mean +- sd over 3 seeds, and the 3-seed ensemble (equal-weight mean of rscore predictions). Full table including pooled Spearman, Pearson, R2, MAE, RMSE, n measurements, n unique RNA sites, parameters: `results/test_metrics.csv`; per protein: `results/test_per_protein.csv`.
+| split | n meas. | n sites | v1 mean +- sd | GNN_prior mean +- sd | v1 ens | GNN_prior ens |
+|---|---|---|---|---|---|---|
+| A | 3771 | 1480 | 0.4406 +- 0.0052 | 0.4340 +- 0.0051 | 0.4492 | 0.4456 |
+| B | 3434 | 1354 | 0.3966 +- 0.0125 | 0.4073 +- 0.0146 | 0.4068 | 0.4232 |
+| E | 4038 | 1584 | 0.3919 +- 0.0139 | 0.3889 +- 0.0051 | 0.4151 | 0.4046 |
+| C_PP7 | 8542 | 8507 | 0.3710 +- 0.0077 | 0.3840 +- 0.0196 | 0.3838 | 0.3917 |
+| C_MS2 | 8526 | 8492 | 0.3245 +- 0.0110 | 0.3476 +- 0.0106 | 0.3418 | 0.3575 |
+| C_Qb | 7995 | 7964 | 0.3880 +- 0.0096 | 0.4186 +- 0.0096 | 0.3929 | 0.4315 |
+| D_PP7 | 1159 | 1159 | 0.2710 +- 0.0046 | 0.2782 +- 0.0089 | 0.2813 | 0.2898 |
+| D_MS2 | 1174 | 1173 | 0.3622 +- 0.0085 | 0.3503 +- 0.0178 | 0.3798 | 0.3722 |
+| D_Qb | 1101 | 1100 | 0.3368 +- 0.0097 | 0.3601 +- 0.0172 | 0.3479 | 0.3628 |
+Mean over the three folds: C 0.3612 (v1) to 0.3834 (GNN_prior); D 0.3233 to 0.3295. R2, MAE and RMSE for C and D are calibration dependent (scale not identifiable for an unseen protein) and should not be read as absolute accuracy.
+
+### B4. Template-feature v2 (validation only)
+Adding the same 11 crystal-template features to the locked GNN (5 seeds, shuffled-feature control): not supported on B (+0.003), A (-0.005), E (-0.015) and the unseen-protein stand-in (+0.001). Supported gains only in the protein-agnostic C and D validation folds (D_MS2, D_Qb, C_PP7, C_MS2, +0.016 to +0.032), which a shuffled control partly reproduces. Details: `MODEL/GNN_templatefeat/FINDINGS.md`. No test run was authorised for v2.
+
+### B5. Failed and skipped experiments
+- OMNI_B3_aborted_nocache_warm_bs32_lr1e5 | B | seed 42 | Failed | e12_a12 first attempt, killed by host OOM during epoch 1
+- OMNI_B3_aborted_cold_nocache | B | seed 42 | Skipped | cold head from scratch with live block, lr 3e-4 head, killed: head undertrained (val 0.10-0.15 after 1.5 epochs)
+- OMNI_B3_aborted_bs128_warm | B | seed 42 | Skipped | warm head bs128 lr 1e-6/3e-5, killed after 0.5 epoch at val 0.274 once head-only control showed same drop
+- OMNI_B3_aborted_hf_lr1e6 | B | seed 42 | Skipped | head frozen block lr 1e-6, killed at val 0.29
+- OMNI_B3_aborted_cold_lr3e6 | B | seed 42 | Skipped | planned lr 3e-6 sweep point, dropped to save time (I/O bound)
+- OMNI_B2_aborted_wsum_oom | B | seed 42 | Failed | wsum over 5-6 layers killed by host OOM before memory-lean loader; rerun succeeded as OMNI_B2_wsum_spread
+
+## Appendix A. Plain-language guide (data, splits, metrics)
+
+### A1. The data in plain words
+- Each row is one experiment: a short RNA hairpin (14 to 27 letters) tested against one of three coat proteins (PP7, MS2 or Qb).
+- 25,063 rows, 9,850 different RNAs, many RNAs measured against more than one protein.
+- The number we predict is `rscore`: how strongly the RNA switches off a fluorescent reporter in the cell assay. It is not a binding strength and not a probability. Higher means more repression. About 6% of rows are strongly negative (below -50), which makes the numbers very skewed.
+- Inputs: the RNA sequence, its folded shape (dot-bracket), its folding energy (mfe), how many letters differ from each protein's natural (wild-type) RNA, and which protein.
+
+### A2. Why splits matter
+If similar RNAs are in both training and evaluation, a model can look good just by memorising. So each split decides what the model never sees. We use the saved split files in `Splitdata/v1/`. They were frozen and never changed after being made. Each split has three parts:
+- train: the model learns from these rows.
+- val (validation): we measure and choose between models on these rows. This is where every number below comes from.
+- test: used once, in the locked final evaluation (sections 1 to 26).
+Some rows are excluded on purpose, as a safety gap between train and val/test.
+
+| Split | What we train on | What we predict (validation) | What this tests | Size (rows: train / val / test) |
+|---|---|---|---|---|
+| **B (main)** | RNAs from some "families" of similar sequences | RNAs that are at least 3 letters different from every training RNA | Does the model work on genuinely new RNA sequences? | 16,148 / 3,507 / 3,434 (1,974 excluded) |
+| **A** | A random 70% of RNA sequences | Other RNA sequences (exact copies never shared, but near-copies can be) | Easiest check. Can leak through near-duplicates, so scores look high | 17,543 / 3,749 / 3,771 |
+| **C** (3 versions) | Two proteins' data (for example MS2 and PP7) | In validation: new RNAs for those same two proteins. The third protein (for example Qb) is only in test | Held-out protein. Validation does not measure it | C_Qb: 14,131 / 2,388 / 7,995 |
+| **D** (3 versions) | Two proteins, with RNAs far from the held-out ones | Same as C in validation. Test is a new protein with new RNA neighbourhoods | Hardest: new RNA and new protein together | D_Qb: 11,002 / 2,388 / 1,101 (10,572 excluded) |
+| **E** | RNAs at most 8 letters from the wild type | RNAs exactly 9 letters away (test: 10 or more) | Can the model extrapolate to RNAs far from nature? | 19,369 / 1,656 / 4,038 |
+
+Important: in C and D, the validation part only contains the proteins the model was trained on. So the C and D numbers in this report measure "new RNAs, familiar proteins", not "unseen protein". Only the test part shows unseen-protein behaviour (sections 1 to 26). For a fair look at unseen proteins, we made a stand-in (section 5).
+
+### A3. How to read the scores
+- **Spearman**: how well the model puts the RNAs in the right order, from -1 to 1. 0 is guessing, 1 is perfect. This is our main number.
+- **Macro Spearman**: Spearman worked out for each protein separately, then averaged. Fairer than a single pooled number, which also rewards telling the proteins apart.
+- How good is good? Only 55 RNA-protein pairs were measured more than once (155 measurements). How well repeats agree depends on how you count: 0.47 (one random pair per group) to 0.89 (all pairs, dominated by a few groups with 6 to 8 repeats), with wide uncertainty. The audit fixed the numbers: first two measurements 0.66, random single pair 0.47, all pairs 0.79 (the 0.89 above was an unsymmetrised version), leave-one-out 0.64, from 55 groups, 155 measurements and only 24 distinct RNAs. Repeat agreement is an indicative reliability guide, not a hard limit.
+- Differences below about 0.02 to 0.03 are noise (seeds, or "random starts", change results by that much).

@@ -1,22 +1,68 @@
 # GNN_v3
 
-Five single-change twins of the locked GNN on split B validation. Result and decision rule in FINDINGS.md (null result).
+## What we did and why
+We asked whether richer structure and context inputs can improve the locked GNN (`sage_big_rg_scal`, v1). We built five twins of v1, each with ONE change, and trained them on split B validation (3 seeds).
+A selection rule was fixed before training: a version enters a bundle only if its seed-averaged macro Spearman gain over v1 is above +0.005 and positive in at least 2 of 3 seeds.
+Outcome: null. No version qualified, no bundle was trained, v1 stays locked. Test was never read.
 
-Python: `/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python`, from `/home/ec2-user/SageMaker/finalRUN`. Use `OMP_NUM_THREADS=1`.
+## Models we tried
+All use RNA input (sequence and dot-bracket graph) and the protein-id embedding at the head (one model for all three proteins).
+| name | idea | key setting |
+|---|---|---|
+| v1 (reproduced) | locked recipe in this code path | 181,193 params |
+| v3a_roles | structural role features per node | +9 node inputs: role one-hot (stem, hairpin loop, bulge, internal/multi loop, 5' and 3' overhang), distance to hairpin apex, position features; 182,345 params |
+| v3b_softpairs | soft base-pair probabilities | ViennaRNA 2.7.2 pair probabilities; unpaired probability as node input; extra relation weighted by probability (>0.05); 246,857 params |
+| v3c_wtstruct | structure difference to the protein's WT site | 5 extra row scalars (pair count diff, longest stem diff, loop size diff, shared pairs after alignment, aligned edit distance); 182,473 params |
+| v3d_typededges | typed edges | 5 extra relations (GC, AU, GU, other pair, stack) with learned per-relation gating; 249,289 params |
+| v3e_flank | flank context | 4-d embeddings of suffix (T / CT / none) and site-length bucket at the head; 183,273 params |
+| v3x_bundle | combination of qualifying versions | not built |
 
+## Results
+VAL only, split B, 3 seeds (42, 123, 2026), 3507 rows, 1312 clusters. Diff = version minus v1. Source: `FINDINGS.md`, `results/b_selection_paired.csv`. Ens diff = 3-seed mean predictions, 95% paired cluster bootstrap.
+| model | macro Spearman (mean +- sd) | seed-avg diff | ens diff [95% CI] | qualifies | verdict |
+|---|---|---|---|---|---|
+| v1 | 0.4581 +- 0.0028 | | | | |
+| v3a_roles | 0.4529 +- 0.0110 | -0.0052 | -0.0050 [-0.0173, +0.0075] | no | not supported |
+| v3b_softpairs | 0.4504 +- 0.0136 | -0.0077 | -0.0053 [-0.0169, +0.0074] | no | not supported |
+| v3c_wtstruct | 0.4558 +- 0.0079 | -0.0023 | -0.0017 [-0.0137, +0.0097] | no | not supported |
+| v3d_typededges | 0.4508 +- 0.0144 | -0.0073 | -0.0045 [-0.0159, +0.0073] | no | not supported |
+| v3e_flank | 0.4600 +- 0.0022 | +0.0019 | +0.0079 [-0.0030, +0.0198] | no | not supported |
+
+v1 reproduction: 0.4580 / 0.4610 / 0.4553, same as the registry runs (max diff 0.0001).
+So what: all differences are within seed noise. The four structure additions are slightly negative. No evidence to replace v1.
+
+## Model by model
+Shared base (all versions): dense GraphSAGE, 4 residual blocks, hidden 128, mean pooling, protein-id embedding at the head, 5 row scalars, per-protein rank-gauss target, Huber loss, AdamW lr 2e-3, 60 epochs, patience 12 (`VERSION.md`). Protein: id embedding. RNA: sequence and dot-bracket graph. Each block below states the one change.
+- v3a_roles: node input +9 (role one-hot, distance to apex/27, position from 3' end/27, position/(length-1)). Result: 0.4529.
+- v3b_softpairs: partition-function pair probabilities as node input and as weighted extra relation in every layer; MFE edges kept. Result: 0.4504.
+- v3c_wtstruct: 5 extra row scalars vs WT site of the row's protein (from RBPs.csv), standardised on train rows. Result: 0.4558.
+- v3d_typededges: 5 typed relations with per-relation gating vectors and one shared projection per layer; v1 aggregation kept. Result: 0.4508.
+- v3e_flank: suffix and length-bucket embeddings (5 buckets: <=18, 19-20, 21-24, 25, >=26; 8188 rows have no suffix). Result: 0.4600.
+For the agnostic and unseen-protein protocols the base would be the agnostic recipe (`rel` layers, no protein id), but these were not run.
+
+## Files
+| file or folder | what it does |
+|---|---|
+| `features_v3.py` | builds feature cache `cache/features_v3.npz` |
+| `model_v3.py` | the model with the five switchable changes |
+| `run_v3.py` | twin configs; hooks into `MODEL/GNN/core.py` without changing it |
+| `analysis_v3.py` | paired comparison using `MODEL/STATISTICAL_ANALYSIS/paired_bootstrap.py` |
+| `predict_partition_v3.py` | inference on a partition (test refused unless manifest is locked and `GNN_V3_TEST_AUTHORISED=yes`) |
+| `results/`, `runs/`, `logs/` | tables and `bundle_members.json` (empty); checkpoints; logs |
+| `FINDINGS.md`, `VERSION.md` | pre-registration and results; version table |
+
+Rerun (from `/home/ec2-user/SageMaker/finalRUN`, `OMP_NUM_THREADS=1`):
 ```
 PY=/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python
 $PY MODEL/GNN_v3/features_v3.py
 $PY MODEL/GNN_v3/run_v3.py --version v1 v3a_roles v3b_softpairs v3c_wtstruct v3d_typededges v3e_flank --split B --seed 42 123 2026
 $PY MODEL/GNN_v3/analysis_v3.py b
 ```
-Files: `features_v3.py` (feature cache), `model_v3.py` (model), `run_v3.py` (twin configs, hooks into `MODEL/GNN/core.py` without modifying it), `analysis_v3.py` (paired comparison with `MODEL/STATISTICAL_ANALYSIS/paired_bootstrap.py`), `predict_partition_v3.py` (inference on a partition), `results/` (tables, `bundle_members.json`), `logs/`.
+A bundle, if ever built: `run_v3.py --version v3x_bundle --split A B E D_PP7 D_MS2 D_Qb C_PP7 C_MS2 C_Qb Bproxy_PP7 Bproxy_MS2 Bproxy_Qb`, then `analysis_v3.py all`. A test run is not recommended and needs explicit authorisation.
 
-If a bundle is ever built (members listed in `results/bundle_members.json`): `run_v3.py --version v3x_bundle --split A B E D_PP7 D_MS2 D_Qb C_PP7 C_MS2 C_Qb Bproxy_PP7 Bproxy_MS2 Bproxy_Qb`, then `analysis_v3.py all` (all protocols plus unseen-protein stand-in against `agnostic_rg_unseen_pooled` and `protein_holdout_proxy/agnostic_scal`).
-
-## Test evaluation recipe (NOT run; needs explicit user authorisation)
-`predict_partition_v3.py` refuses the test partition unless `MODEL/RESULTS/final_evaluation_manifest.json` has `"locked": true` (it does not create or modify that file) AND `GNN_V3_TEST_AUTHORISED=yes` is set. Per version, split and seed:
-```
-GNN_V3_TEST_AUTHORISED=yes $PY MODEL/GNN_v3/predict_partition_v3.py --version <version> --split <split> --seed <seed> --partition test --out MODEL/GNN_v3/test_predictions/<version>/<split>_seed<seed>_test.csv
-```
-then score with `MODEL/FINAL_EVALUATION/code/compute_metrics.py` conventions and `paired_bootstrap.py --partition test`. Since no version beat v1 on validation, a test run of any v3 version is not recommended.
+## Caveats
+- B validation only, 3 seeds. Seed sd is 0.003 to 0.014, so effects below about 0.01 cannot be resolved. Five variants were tried (multiplicity).
+- Each idea was tried once with one implementation choice. A null result means these implementations did not help, not that the information is useless.
+- Selection rule ambiguity: under the other reading (difference of 3-seed mean predictions), v3e would read +0.0079 and qualify. Its CI includes zero and its Pearson and R2 are worse than v1, so no real gain either way. Nothing was re-interpreted after seeing results.
+- v3b and v3d add about 65-68k parameters (+36 to 38 percent). v3c uses the protein the row was measured with (label-free).
+- Test partitions were not read; no test predictions exist.

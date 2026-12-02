@@ -1,18 +1,71 @@
 # INTERPRETABILITY
 
-Validation rows of split B only (frozen manifest via MODEL/COMMON/data.py). Test and excluded rows are never read.
-Python: /home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python. Run from `scripts/`.
+## What we did and why
+We asked what the models use and why the final recipe works. We looked at tree models, errors, the GNN (masking, edge removal), embeddings, and four "why" questions (Q-A to Q-D).
+All analyses use validation rows of split B only. Test labels and test predictions are never read. Training rows are used only for target statistics and probe fitting.
+Importance is not causality. The RNAs are designed variants of three wild-type hairpins, so position, length, fold and design class are confounded.
+Narrative files: `FINAL_FINDINGS.md` (newest, Q-A to Q-D) and `FINDINGS.md` (first round: trees, errors, GNN attribution, embeddings).
 
-| step | command | outputs |
+## Analyses
+| id | analysis | folder |
 |---|---|---|
-| 1 trees: permutation + SHAP | `python a1_trees.py` (about 10 min on a quiet machine) | results/tree_importance.json, results/shap_values.npz |
-| 2 error analysis, model complementarity | `python a2_errors.py` | results/err_*.csv, results/error_summary.json, figures/err_*.png |
-| 3 GNN masking, substitution, edge ablation (GPU, under 1 GB) | `python a3_gnn.py` | results/gnn_*.csv/json/npz |
-| 4 embeddings (PCA, t-SNE) | `python a4_embed.py` | results/embedding_summary.json, figures/embedding_gnn.png |
-| 5 tree vs GNN figures | `python a5_figs.py` | figures/trees_*.png, position_*, region_*, nucleotide_*, gnn_* |
+| 1 | Tree feature importance (permutation, SHAP) | `scripts/a1_trees.py` |
+| 2 | Error analysis and model complementarity | `scripts/a2_errors.py` |
+| 3 | GNN masking, substitution scan, edge ablation | `scripts/a3_gnn.py` |
+| 4 | Embeddings (PCA, t-SNE) | `scripts/a4_embed.py` |
+| 5 | Tree vs GNN comparison figures | `scripts/a5_figs.py` |
+| 6 | Fold novelty (share of val folds seen in training) | `fold_novelty/run.py` |
+| Q-A | Why per-protein rank-gauss helps | `final/scripts/qa_ranktransform.py` |
+| Q-B | Why the GNN works (ablation pairs, distance to training) | `final/scripts/qb_*.py` |
+| Q-C | Why external information did not help (probe, evidence table) | `final/scripts/qc_*.py` |
+| Q-D | Biology, descriptive only | summarised in `FINAL_FINDINGS.md` |
 
-Order: 1, 3, 4, 2 (independent), then 5.
-Inputs: saved predictions and checkpoints under MODEL/GNN/protein_conditioned/rel_bbbp_id_head_big_rg_rank/B_seed{42,123,2026}, MODEL/DEEP_LEARNING/multitask/cnn_ss_separate_z_rank, MODEL/CLASSICAL_ML/extra_trees, MODEL/OMNI/frozen_intermediate/b10_all3, MODEL/CORAL/deep_intermediate/results/CORAL_A4_rna4_cross0.
-The tree models are refit here (LightGBM and ExtraTrees, same hyperparameters as CLASSICAL_ML/target_transform/run.py, per-protein rank-gauss targets fit on train rows, seed 42).
-Checkpoint reproduction check: per-seed macro Spearman recomputed from best.pt equals the stored value to 4 decimals (0.4447, 0.4433, 0.4372).
-UMAP is not installed in the venv, so t-SNE (after PCA to 10 components) is used.
+## Key findings (all VALIDATION, split B, macro per-protein Spearman unless stated)
+| topic | finding | number |
+|---|---|---|
+| Trees | mfe is the top descriptor. Lower mfe gives higher prediction | raw Spearman -0.35 PP7, -0.27 MS2, -0.23 Qb |
+| Trees | SHAP profiles are almost the same across proteins | rank correlation 0.97 to 0.99 |
+| Trees | protein identity acts mostly as an offset | permutation drop 0.02 to 0.06 |
+| GNN edges at inference (3 seeds) | baseline 0.442; pair edges zeroed 0.210; backbone zeroed 0.321; all zeroed 0.134 | reliance, not necessity |
+| GNN edges retrained | base-pair edges add 0 to +0.03 when retrained; no-edge control is one seed | +0.068 no-edge to backbone (seed 42) |
+| Regions | per-nucleotide masking is largest at 5' overhang, lowest at bulge or internal loop | 0.15 to 0.17 vs 0.07 to 0.08 |
+| Tree vs GNN | agree at region level, weakly per position | 0.75 to 0.79 region |
+| Rank-gauss (Q-A) | gain is not just scale equalisation. Per-protein z gives no gain | z 0.3975, per-protein z 0.3978, rank-gauss 0.4427 (3 seeds each) |
+| Rank-gauss (Q-A) | paired cluster-bootstrap on 3-seed mean prediction | macro +0.029 (95% CI 0.012 to 0.046) |
+| Rank-gauss (Q-A) | no gain in original-scale error | RMSE 19.26 to 19.79 (worse in 3/3 seeds) |
+| Distance (Q-B) | performance falls with edit distance to nearest training sequence | 3 edits 0.532, 4: 0.430, 5: 0.404, 6+: 0.393; all 0.467 |
+| External info (Q-C) | no helpful variant found | GNN 0.443 vs CORAL 0.287 to 0.299, Omni 0.312 to 0.323; hybrids with GNN negative |
+| External info (Q-C) | external MS2 affinity feature | 0.409 vs 0.409 (3 seeds) |
+| External info (Q-C) | external -dG vs rscore on identical sequences | MS2 -0.04 (n=234), PP7 -0.08, Qb +0.01 |
+| Top binders | recall of true top 10% in predicted top 10% (chance 0.10) | 0.38 PP7, 0.18 MS2, 0.18 Qb |
+| Stable folds | skill collapses when mfe is below -10 | Spearman about 0 to 0.2 |
+| Embeddings | pooled GNN vector is protein independent; PC1 tracks within-protein rscore percentile | PC1 corr 0.36 to 0.37 |
+
+## Method step by step
+1. Trees. Input: train and val of B. Refit LightGBM and ExtraTrees (per-protein rank-gauss target, seed 42). Output: permutation drop per feature group (5 repeats) and LightGBM SHAP. ExtraTrees SHAP was dropped.
+2. Errors. Input: saved val predictions of GNN (3-seed mean), CNN, ExtraTrees, CORAL, Omni. Output: Spearman by WT distance, mfe, length, design class, strong vs weak rows, residual correlations.
+3. GNN attribution. Input: checkpoints of `rel_bbbp_id_head_big_rg_rank`, 3 seeds. Mask one nucleotide, one region or one base pair, or zero a whole edge type, and measure the output change. Substitution scan sets one position to each base. No retraining.
+4. Embeddings. PCA to 10 components, then t-SNE (UMAP not installed). Check nearest-neighbour protein share and PC1 against rscore percentile.
+5. Q-A. Matched pairs (same architecture, only the target differs), 3 seeds. Loss share of rows below -50, paired seed differences, cluster bootstrap over cluster_id (1000 resamples).
+6. Q-B. Retrained ablation pairs from the registry. Levenshtein distance (rapidfuzz) of each val sequence to the nearest training sequence, then Spearman per bin with cluster-bootstrap CI.
+7. Q-C. Evidence table from registry and earlier results. Linear probe: PCA-128 fit on train, ridge with grouped CV on train, evaluated on val.
+
+## Files and rerun
+Python: `/home/ec2-user/SageMaker/cml_work/work/venv_coral/bin/python`.
+| file | use |
+|---|---|
+| `scripts/` | Run from `scripts/` in order 1, 3, 4, 2, then 5. Step 1 takes about 10 min. Step 3 needs GPU (under 1 GB). |
+| `results/`, `figures/` | outputs of steps 1 to 5 |
+| `final/README.md` | exact commands for Q-A to Q-C (run from `final/` with `OMP_NUM_THREADS=2`) |
+| `final/results/qa_*.csv`, `qb_*.csv`, `qc_*` | tables behind Q-A to Q-C |
+| `final/figures/fig_a` to `fig_d` (PNG, SVG) | figures for Q-A to Q-C |
+| `fold_novelty/fold_novelty_B.json` | 97.7% of val rows have a dot-bracket fold seen in training |
+Inputs: predictions and checkpoints of the GNN, CNN, ExtraTrees, Omni and CORAL runs (paths in the earlier steps of this folder's scripts).
+Checkpoint check: per-seed macro Spearman recomputed from `best.pt` matches the stored value to 4 decimals (0.4447, 0.4433, 0.4372).
+
+## Caveats
+- One validation fold (3,507 rows). Some bins are small (n as low as 28).
+- Correlation only. Correlated features share SHAP credit.
+- Inference-time edge zeroing is out of distribution. Retraining without pair edges costs at most about 0.03.
+- 97.7% of val folds appear in training (80 unseen-fold rows, macro 0.393), so fold-level generalisation was not tested.
+- `FINAL_FINDINGS.md` lists earlier claims that could not be verified (for example GNN/FINDINGS.md 0.384 vs seed-42 0.401, and the Omni "calibration" explanation, not reproduced by the probe). Where `FINDINGS.md` and `FINAL_FINDINGS.md` differ, use `FINAL_FINDINGS.md`.

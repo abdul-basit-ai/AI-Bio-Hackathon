@@ -1,28 +1,69 @@
-# FINAL_EVALUATION (Priority 2): locked held-out test evaluation
+# FINAL_EVALUATION: locked test evaluation
 
-Authorised by the user after the audit (`MODEL/RESULTS/leakage_audit.md`, PASS WITH LIMITATIONS). Manifest locked before any test prediction: `MODEL/RESULTS/final_evaluation_manifest.json` (version 1, never amended; contains the sha256 of the 9 split manifests, `sequence_table.csv`, `split_config.json`, all checkpoints, hyperparameters, seeds, ensemble members and weights, and the hash of the evaluation code at lock time; `make_ensembles.py`, `compute_metrics.py`, `ablations.py`, `register_final.py` were written after the lock and touch no model).
+## What we did and why
+- We scored all final models once on the held-out TEST rows of the frozen splits (A, B, C, D, E).
+- Before any test prediction, we wrote and locked a manifest (`MODEL/RESULTS/final_evaluation_manifest.json`, version 1, locked at 2026-12-02T09:36:19Z UTC). It fixes the data hashes, checkpoints, hyperparameters, seeds and ensemble rule.
+- After the lock, no model, transform, hyperparameter or ensemble weight was allowed to change because of test numbers.
+- Before the lock, an independent leakage audit was done (`MODEL/RESULTS/leakage_audit.md`). Verdict: PASS WITH LIMITATIONS.
+- Models without a saved checkpoint were retrained with the same recipe and seed. Their validation score was compared with the registry value.
 
-## Outputs
-- `predictions/<model>/<split>_seed<seed>_{test,val}.csv` (row_id, protein, y_true, y_pred on the rscore scale, sequence_id, cluster_id); ensembles use seed token `ens`.
-- `prediction_index.json` (test), `prediction_index_val.json` (val), `prediction_index_full.json` (with split/seed/partition).
-- `run_log.jsonl` (one line per run: source, params, rerun val macro Spearman, registry val value), `retrained_checkpoints/` and `retrained_checkpoints_sha256.json` (checkpoints produced by retraining), `logs/`.
-- `MODEL/RESULTS/`: `final_test_metrics.csv` (long: per model, split, fold, seed / mean_sd_over_seeds / ensemble, test and val), `final_model_comparison.csv`, `final_model_comparison_wide_{test,val}_{macro_spearman,rmse}.csv`, `per_protein_results.csv`, `ablation_results.csv`, `final_seed_reconciliation.csv`.
+## What was run
+- 28 models in the test index: locked GNN `sage_big_rg_scal`, other GNNs (gat, gine, rel), ridge, ExtraTrees, CNN, CORAL, OmniBinder heads, GNN+CORAL and GNN+Omni hybrids, external-affinity pair, protein-agnostic models for C and D, and two ensembles.
+- Ensembles are an equal-weight mean of member predictions. No fitted weights.
+- C and D use only protein-agnostic models (no protein id), because the held-out protein id was never trained.
 
-## How each model was obtained
-- Saved checkpoint reused (inference only, statistics from train rows of the same split; val predictions reproduce the registry exactly): sage/gat/gine/rel big_rg_scal, rel_bbbp_id_head_big (z) and _rankgauss on the seeds that exist, backbone_only / backbone_basepair rel_mean on B, cnn_ss_separate_rankgauss and cnn_ss_agnostic where present, GNN+Omni and GNN+CORAL hybrids (selected variant per val: gated for both), protein-agnostic GNNs for C/D.
-- Retrained on partition train with early stopping on val, same recipe and seed: ridge, ExtraTrees (per-protein rank-gauss for A,B,E; global z with held-out one-hot zeroed for C,D), CORAL A4 rna4_cross0_rg, OmniBinder frozen block-10 heads (z; rank-gauss for A,B,E only), matched external-affinity pair (B, seeds 42/123/7, strict overlap removal, learner chosen per seed by val macro Spearman, all learner-specific outputs also saved), and GNN/CNN instances missing a checkpoint (A and E seeds for the structure and target pairs, extra seeds of cnn_ss_agnostic).
-- Ensembles: equal-weight mean of rscore-scale member predictions (no fitted weights). `gnn_ensemble_4arch_x3seed` (sage, gat, gine, rel; seeds 42/123/2026; B only); `gnn_sage_3seed_ensemble` (A, B, E). The 4-architecture ensemble is not available for A and E because only the sage recipe has checkpoints there.
-- C and D use only protein-agnostic models (ridge, trees with global z, CNN agnostic, CORAL with pooled-quantile fallback, Omni z heads, protein-agnostic GNN pooled and global). No id-embedding or per-protein-head model was applied to C or D. Held-out protein contributes nothing to any statistic.
-- Not run: id-embedding GNN/CNN, hybrids, external-affinity pair, OMNI_RG on C/D (invalid); 4-arch ensemble on A and E; CORAL on A,E,C,D has seed 42 only (cost); external-affinity pair on A,C,D,E (strict removal run for B only).
+## Results (locked TEST, macro Spearman, from `MODEL/RESULTS/final_test_metrics.csv`)
+Locked model `sage_big_rg_scal`, mean +- sd over seeds 42, 123, 2026. Validation shown for contrast (validation was used for early stopping and selection, so it is optimistic).
 
-## Retraining check
-Every retrained or reloaded model with a registry entry reproduced its registry val macro Spearman within 0.005 (none above the 0.02 flag; ridge, TL, Omni, CORAL, CNN, GNN reproduce to 4 decimals). New instances without a registry entry (extra seeds, A/E ablations, ExtraTrees rank-gauss on A,E) are in `run_log.jsonl` without comparison.
+| split | test rows | TEST mean +- sd | validation mean |
+|---|---|---|---|
+| A (RNA-site) | 3771 | 0.441 +- 0.005 | 0.473 |
+| B (neighbourhood, primary) | 3434 | 0.397 +- 0.012 | 0.458 |
+| E (WT-distance) | 4038 | 0.392 +- 0.014 | 0.371 |
 
-## Seed reconciliation
-`MODEL/RESULTS/final_seed_reconciliation.csv`. 3 seeds (42,123,2026) on all of A,B,E: ExtraTrees rank-gauss, CNN separate rank-gauss, backbone-only, backbone+base-pair, rel big z, rel big rank-gauss, sage_big_rg_scal, Omni z/rg. 3 seeds on B only: gat, gine, rel_big_rg_scal, hybrids, CORAL (B only 3 seeds), TL pair (seeds 42,123,7). 3 seeds on every C and D fold: protein-agnostic GNN pooled, agnostic CNN, agnostic trees, Omni z. Single seed: ridge (deterministic), global-transform GNN control (seed 42), CORAL on A,E,C,D.
+Ensembles on test (single value, no seed sd): 3-seed sage ensemble A 0.449, B 0.407, E 0.415. 4-architecture x 3-seed ensemble, B only: 0.418.
 
-## Limitations to quote with the numbers
-M1: every test set shares rows with train or val rows of other protocols, recipe and ensemble selection used B validation, and B test equals the union of the D test folds. M4: 80-81% of C test RNAs are present in training (against another protein); D is the stricter test. M3: MAE, RMSE, R2 for C/D are calibration-dependent. m4: ensemble members chosen on B val. C/D validation partitions contain only seen proteins and are not comparable with C/D test. For C/D the macro Spearman equals the Spearman within the held-out protein.
+C and D (held-out protein, test, protein-agnostic models, 3 seeds, mean over PP7/MS2/Qb folds):
+
+| model | C mean | D mean |
+|---|---|---|
+| agnostic GNN (pooled rank-gauss) | 0.361 | 0.323 |
+| agnostic ExtraTrees (global z) | 0.352 | 0.335 |
+
+For C and D the macro Spearman is the Spearman within the held-out protein. MAE, RMSE and R2 there depend on calibration and should not be interpreted.
+
+## Independent leakage audit (summary)
+- Verdict: PASS WITH LIMITATIONS, given before test access. No leakage of test labels into training, scaling, quantile fitting, early stopping or checkpoint choice was found.
+- Split hashes match; `validate.py` passed 166/166.
+- Critical issue C1: existing protein-id GNNs cannot be used on the held-out protein of C and D (its id embedding is untrained). Fixed by new protein-agnostic models. A label-scramble test showed predictions did not depend on held-out labels.
+- Main limitations: M1 (test sets share rows with train/val of other protocols; recipe chosen on B validation; B test equals the union of the three D tests), M2 (rank-gauss tree runs had absolute-error metrics on the wrong scale in the registry; fixed by mapping back), M3 (absolute scale of an unseen protein is not identifiable), M4 (80-81% of C test RNAs appear in training against another protein; D is stricter).
+- Audit scripts and outputs: `audit/` (see `audit/README.md`).
+
+## Step by step
+1. Audit (`audit/`). Input: splits, registry, training code. Output: verdict and conditions. Method: hash checks, split checks, code reading, contamination matrices, checkpoint tests.
+2. Lock manifest (`code/build_manifest.py`). Input: split files, checkpoints, settings. Output: manifest with sha256 hashes and `locked: true`.
+3. Predictions (`code/run_*.py`). Input: manifest, checkpoints or retraining on train rows with early stopping on val. Output: `predictions/<model>/<split>_seed<seed>_{test,val}.csv` on the rscore scale.
+4. Retraining check. Every reloaded or retrained model with a registry entry reproduced its registry val macro Spearman within 0.005 (see `run_log.jsonl`).
+5. Ensembles and metrics (`make_ensembles.py`, `compute_metrics.py`, `ablations.py`, `register_final.py`). Output: CSV files in `MODEL/RESULTS/`.
+6. Statistics: see `MODEL/STATISTICAL_ANALYSIS/README.md`.
+
+## Files
+| path | content |
+|---|---|
+| `code/` | all evaluation scripts |
+| `predictions/` | per-model prediction CSVs (test and val) |
+| `prediction_index*.json` | index of prediction files (test, val, full) |
+| `run_log.jsonl` | one line per run, with rerun val vs registry val |
+| `retrained_checkpoints/`, `retrained_checkpoints_sha256.json` | retrained checkpoints and hashes |
+| `audit/` | leakage audit scripts and evidence |
+| `MODEL/RESULTS/final_test_metrics.csv`, `final_model_comparison.csv`, `per_protein_results.csv`, `ablation_results.csv`, `final_seed_reconciliation.csv` | metric tables |
+
+## Caveats
+- Seeds: 3 seeds (42, 123, 2026) for the locked recipe on A, B, E. Several other models have 3 seeds on B only. CORAL on A, E, C, D and the ridge have one seed.
+- The 4-architecture ensemble exists for B only. Its members were chosen on B validation.
+- Test numbers carry the limitations M1 to M4 above. Test sets are not fully independent of development.
+- C and D validation partitions hold only seen proteins and cannot be compared with C and D test.
+- External-affinity strict overlap removal was run for B only.
 
 ## Reproduce
 ```
