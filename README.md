@@ -24,6 +24,9 @@
 > **Problem.** Given an RNA hairpin (sequence + secondary structure) and a phage coat protein (PP7, MS2 or Qβ), predict how strongly they bind (`rscore`), and test whether **outside information** (pretrained foundation models, external affinity data, folding software) beats models trained on the hackathon data alone.
 >
 > **Answer.** A **structure-aware graph neural network** trained on the hackathon data wins. Pretrained foundation models and external data did **not** reliably help.
+>
+> The graph captures which RNA bases pair in the folded hairpin. Including those connections improved validation ranking by 0.016 Spearman.  
+> On held-out RNA sequence neighbourhoods, the graph model ranked binding strength better than ExtraTrees (0.407 vs 0.377 Spearman). [See the results](MODEL/RESULTS/model_family_comparison.md).
 
 <p align="center">
   <img src="MODEL/PRESENTATION/deck_v2/figures/final.png" width="100%" alt="All model families on the locked test set">
