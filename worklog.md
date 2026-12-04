@@ -53,6 +53,8 @@ Build the final A51 hackathon submission from scratch in `finalRUN/`: design spl
 
 ## State
 
+- Codex added and verified two lines after the README answer. The first reports the validation gain from base-pair edges. The second links the locked split B comparison to scope the generalization claim to held-out RNA sequence neighbourhoods.
+
 - S3 backup (2026-12-01): `finalRUN/` without `.venv` is synced to `s3://interfacehack-a51-905180523122-us-west-2/finalRUN/` (51 objects, 32.9 MB). Not uploaded, because they can be re-downloaded: virtual environments, pip/HuggingFace caches, public weights (`cml_work/work/omni_w`, `coral_weights`, `dnabert2_w`).
 
 - `finalRUN/rawdata/`: `interactions.csv` (sha256 966779257b538aef9f8f114bc660fb66cc0e11d96b560702eb4e6aee6e1e9ed7) and `RBPs.csv`, both byte-identical to the S3 originals.
