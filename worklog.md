@@ -43,7 +43,7 @@ Build the final A51 hackathon submission from scratch in `finalRUN/`: design spl
 
 - [x] Publish and verify the README media placement.
 
-- [ ] Publish and verify the larger GNN animation.
+- [x] Publish and verify the larger GNN animation.
 
 ## Decisions
 
@@ -115,3 +115,5 @@ GNN_templatefeat (template-feature twin experiment, validation only): v1 twin vs
 - README media changes drafted. The architecture GIF and MP4 paths are tracked and their proposed positions have been checked.
 
 - README media changes published on `main`. Verified the 320 px GNN preview at the top, the 240 px full project video thumbnail immediately before Data splits, and the tracked GIF and MP4 paths. YouTube playback could not be checked with the web tool.
+
+- Verified the 720 px GNN animation and 240 px project-story thumbnail on `main`.
