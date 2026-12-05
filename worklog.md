@@ -21,6 +21,8 @@ Build the final A51 hackathon submission from scratch in `finalRUN/`: design spl
 
 - Keep the 15-second architecture clip in the former YouTube position. Place a compact preview of the full project video immediately before Data splits.
 
+- Enlarge the GNN animation and preserve the approved project-story preview.
+
 ## Owners
 
 - User: research direction, split choice, final decisions.
@@ -41,6 +43,8 @@ Build the final A51 hackathon submission from scratch in `finalRUN/`: design spl
 
 - [x] Publish and verify the README media placement.
 
+- [ ] Publish and verify the larger GNN animation.
+
 ## Decisions
 
 - 2026-12-01: The raw dataset is limited to the two files the hackathon provided. Derived files (bp distance, one-hot encodings, splits) are excluded. Consequence: everything derived is regenerated inside `finalRUN/`.
@@ -60,6 +64,8 @@ Build the final A51 hackathon submission from scratch in `finalRUN/`: design spl
 - 2026-12-02 reflection 3: all planned agents are done. Outside information gives no reliable gain; best is the locked GNN recipe `sage_big_rg_scal` (B macro 0.458, ensembles about 0.47). Residual open issues: top-binder ranking, E extrapolation, fold-level generalisation (97.7% of B val folds are seen in train; needs the user-approved fold-novel split) and unseen-protein transfer (test fold closed). Reports: `MODEL/RESULTS/RESEARCH_REPORT.md` and `researchreportsimple.md`.
 
 - Reuse the repository’s GIF and MP4 for the inline architecture preview and the existing YouTube URL and thumbnail for the project story. Fixed widths keep both previews compact, and the GIF appears only once.
+
+- Set the GNN animation to 720 px to make it easier to see. Keep using the same linked MP4 and leave the 240 px project-story preview as approved.
 
 ## State
 
