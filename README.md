@@ -14,11 +14,11 @@
 </div>
 
 <p align="center">
-  <a href="https://youtu.be/UTiiLsoFF9Q">
-    <img src="https://img.youtube.com/vi/UTiiLsoFF9Q/maxresdefault.jpg" width="72%" alt="Video story of the project on YouTube">
+  <a href="MODEL/PRESENTATION/video/out/pp7_gnn_template_15s.mp4">
+    <img src="MODEL/PRESENTATION/video/out/pp7_gnn_template_15s_preview.gif" width="320" alt="Animated preview of an RNA structure becoming the graph used by the GNN">
   </a>
   <br>
-  <a href="https://youtu.be/UTiiLsoFF9Q"><img src="https://img.shields.io/badge/%E2%96%B6%20Watch-the%20video%20story%20of%20the%20project-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch on YouTube"></a>
+  <sub><b>GNN architecture in 15 seconds.</b> <a href="MODEL/PRESENTATION/video/out/pp7_gnn_template_15s.mp4">Open the MP4</a></sub>
 </p>
 
 > **Problem.** Given an RNA hairpin (sequence + secondary structure) and a phage coat protein (PP7, MS2 or Qβ), predict how strongly they bind (`rscore`), and test whether **outside information** (pretrained foundation models, external affinity data, folding software) beats models trained on the hackathon data alone.
@@ -32,6 +32,16 @@
   <img src="MODEL/PRESENTATION/deck_v2/figures/final.png" width="100%" alt="All model families on the locked test set">
 </p>
 <p align="center"><sub><b>Left:</b> every model family on the locked held-out test set (split B, macro per-protein Spearman, 95% CI). <b>Right:</b> how each GNN design step adds performance (split B validation).</sub></p>
+
+<p align="center">
+  <a href="https://youtu.be/UTiiLsoFF9Q">
+    <img src="https://img.youtube.com/vi/UTiiLsoFF9Q/maxresdefault.jpg" width="240" alt="Play the full hackathon project story on YouTube">
+  </a>
+  <br>
+  <a href="https://youtu.be/UTiiLsoFF9Q"><b>Watch the full project story</b></a>
+  <br>
+  <sub>From the hackathon question to the model comparison and final results.</sub>
+</p>
 
 ---
 
@@ -86,13 +96,6 @@ Each RNA becomes a graph: one node per nucleotide, with **backbone edges** and *
 | 🥈 | **GNN naive** (v1, locked) | `sage_big_rg_scal`; protein-agnostic form for C/D | 0.407 | **0.449** | **0.415** | 0.361 | 0.323 |
 
 #### 🏗️ GNN architecture
-
-<p align="center">
-  <a href="MODEL/PRESENTATION/video/out/pp7_gnn_template_15s.mp4">
-    <img src="MODEL/PRESENTATION/video/out/pp7_gnn_template_15s_preview.gif" width="85%" alt="Animation: PP7 crystal template turned into the RNA graph used by the GNN">
-  </a>
-</p>
-<p align="center"><sub>🎞️ <b>From crystal to graph (15 s).</b> PP7 bound to its RNA hairpin (crystal 2QUX), nucleotides coloured by protein contacts. The hairpin becomes a graph (nucleotide nodes, backbone and base-pair edges, plus the protein-contact footprint), and message passing pools it into one RNA vector. <a href="MODEL/PRESENTATION/video/out/pp7_gnn_template_15s.mp4">Full-quality MP4</a></sub></p>
 
 <p align="center">
   <img src="MODEL/PRESENTATION/video/out/fig7_gnn_template_pipeline.png" width="100%" alt="GNN_prior architecture pipeline">
@@ -203,14 +206,13 @@ Limitations: [`MODEL/RESULTS/limitations.md`](MODEL/RESULTS/limitations.md). For
 
 ## ⚙️ Reproduce
 
+Validate the frozen splits, train the locked GNN on split B, and run the protein-agnostic model for held-out proteins. Repeat training on split B with seeds 42, 123, and 2026.
+
 ```bash
-# verify the frozen splits
 python code/splitting/validate.py
 
-# train the locked GNN on split B (repeat for seeds 42, 123, 2026)
 python MODEL/GNN/sweep.py --name sage_big_rg_scal --split B --seed 42 --force
 
-# protein-agnostic GNN for held-out proteins (C and D)
 python MODEL/GNN/protein_agnostic_cd/agnostic_cd.py --name agnostic_rg_unseen_pooled --split C_PP7 --seed 42 --force
 ```
 
