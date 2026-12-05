@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="MODEL/PRESENTATION/video/out/pp7_gnn_template_15s.mp4">
-    <img src="MODEL/PRESENTATION/video/out/pp7_gnn_template_15s_preview.gif" width="320" alt="Animated preview of an RNA structure becoming the graph used by the GNN">
+    <img src="MODEL/PRESENTATION/video/out/pp7_gnn_template_15s_preview.gif" width="720" alt="Animated preview of an RNA structure becoming the graph used by the GNN">
   </a>
   <br>
   <sub><b>GNN architecture in 15 seconds.</b> <a href="MODEL/PRESENTATION/video/out/pp7_gnn_template_15s.mp4">Open the MP4</a></sub>
